@@ -87,7 +87,52 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "start": [
+            "symfony serve"
+        ],
+        "test:phpcs": [
+            "php-cs-fixer fix --dry-run"
+        ],
+        "fix:phpcs": [
+            "php-cs-fixer fix"
+        ],
+        "test:twigcs": [
+            "twig-cs-fixer fix"
+        ],
+        "fix:twigcs": [
+            "twig-cs-fixer fix"
+        ],
+        "test": [
+            "@test:phpcs",
+            "@test:twigcs",
+            "@test:codeception"
+        ],
+        "fix": [
+            "@fix:phpcs",
+            "@fix:twigcs"
+        ],
+        "test:codeception": [
+            "codecept clean",
+            "php vendor/bin/codecept run"
+        ],
+        "db": [
+            "bin/console doctrine:database:drop --force --if-exists",
+            "bin/console doctrine:database:create",
+            "bin/console doctrine:migrations:migrate --no-interaction",
+            "bin/console doctrine:fixtures:load --no-interaction"
         ]
+    },
+    "scripts-descriptions": {
+        "start" : "Lance le serveur web symfony",
+        "fix:phpcs": "corrige le code avec php cs fixer",
+        "test:phpcs" : "teste le code avec php cs fixer",
+        "test:twigcs": "teste le code avec twig cs fixer",
+        "fix:twigcs": "corrige le code avec twig cs fixer",
+        "test" : "lance tous les tests du code",
+        "fix" : "lance les corrections du code",
+        "test:codeception": "lance les tests du code avec codeception",
+        "db": "Lance la génération de la bd : destruction de la bd, création de la bd, application des migrations successives puis génération des données factices"
     },
     "conflict": {
         "symfony/symfony": "*"

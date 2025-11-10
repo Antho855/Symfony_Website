@@ -28,3 +28,9 @@
 ###< friendsofphp/php-cs-fixer ###
 
 *.xml
+/tests/Support/_generated/.gitignore
+/tests/_output/.gitignore
+/tests/Support/_generated/.gitignore
+/tests/Support/Data/.gitkeep
+/tests/_output/.gitignore
+/tests/Support/_generated/.gitignore

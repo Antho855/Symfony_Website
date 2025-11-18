@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\LogementRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -49,6 +51,17 @@ class Logement
 
     #[ORM\Column(length: 255)]
     private ?string $CP = null;
+
+    /**
+     * @var Collection<int, PhotoLogement>
+     */
+    #[ORM\OneToMany(targetEntity: PhotoLogement::class, mappedBy: 'logement')]
+    private Collection $photoLogement;
+
+    public function __construct()
+    {
+        $this->photoLogement = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -195,6 +208,36 @@ class Logement
     public function setCP(string $CP): static
     {
         $this->CP = $CP;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PhotoLogement>
+     */
+    public function getPhotoLogement(): Collection
+    {
+        return $this->photoLogement;
+    }
+
+    public function addPhotoLogement(PhotoLogement $photoLogement): static
+    {
+        if (!$this->photoLogement->contains($photoLogement)) {
+            $this->photoLogement->add($photoLogement);
+            $photoLogement->setLogement($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhotoLogement(PhotoLogement $photoLogement): static
+    {
+        if ($this->photoLogement->removeElement($photoLogement)) {
+            // set the owning side to null (unless already changed)
+            if ($photoLogement->getLogement() === $this) {
+                $photoLogement->setLogement(null);
+            }
+        }
 
         return $this;
     }

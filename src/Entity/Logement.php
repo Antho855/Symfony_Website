@@ -64,6 +64,9 @@ class Logement
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'logement')]
     private Collection $reservations;
 
+    #[ORM\OneToOne(mappedBy: 'logementPropose', cascade: ['persist', 'remove'])]
+    private ?Utilisateur $propositeur = null;
+
     public function __construct()
     {
         $this->photoLogement = new ArrayCollection();
@@ -275,6 +278,28 @@ class Logement
                 $reservation->setLogement(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getPropositeur(): ?Utilisateur
+    {
+        return $this->propositeur;
+    }
+
+    public function setPropositeur(?Utilisateur $propositeur): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($propositeur === null && $this->propositeur !== null) {
+            $this->propositeur->setLogementPropose(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($propositeur !== null && $propositeur->getLogementPropose() !== $this) {
+            $propositeur->setLogementPropose($this);
+        }
+
+        $this->propositeur = $propositeur;
 
         return $this;
     }

@@ -23,6 +23,14 @@ class Message
     #[ORM\Column(length: 255)]
     private ?string $statut = null;
 
+    #[ORM\ManyToOne(inversedBy: 'messageEnvoi')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Utilisateur $expediteur = null;
+
+    #[ORM\ManyToOne(inversedBy: 'messageRecu')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Utilisateur $receveur = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -60,6 +68,30 @@ class Message
     public function setStatut(string $statut): static
     {
         $this->statut = $statut;
+
+        return $this;
+    }
+
+    public function getExpediteur(): ?Utilisateur
+    {
+        return $this->expediteur;
+    }
+
+    public function setExpediteur(?Utilisateur $expediteur): static
+    {
+        $this->expediteur = $expediteur;
+
+        return $this;
+    }
+
+    public function getReceveur(): ?Utilisateur
+    {
+        return $this->receveur;
+    }
+
+    public function setReceveur(?Utilisateur $receveur): static
+    {
+        $this->receveur = $receveur;
 
         return $this;
     }

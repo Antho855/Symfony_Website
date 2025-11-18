@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UtilisateurRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -46,6 +48,24 @@ class Utilisateur
 
     #[ORM\Column]
     private ?bool $statutVerif = null;
+
+    /**
+     * @var Collection<int, Message>
+     */
+    #[ORM\OneToMany(targetEntity: Message::class, mappedBy: 'expediteur')]
+    private Collection $messageEnvoi;
+
+    /**
+     * @var Collection<int, Message>
+     */
+    #[ORM\OneToMany(targetEntity: Message::class, mappedBy: 'receveur')]
+    private Collection $messageRecu;
+
+    public function __construct()
+    {
+        $this->messageEnvoi = new ArrayCollection();
+        $this->messageRecu = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -180,6 +200,66 @@ class Utilisateur
     public function setStatutVerif(bool $statutVerif): static
     {
         $this->statutVerif = $statutVerif;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Message>
+     */
+    public function getMessageEnvoi(): Collection
+    {
+        return $this->messageEnvoi;
+    }
+
+    public function addMessageEnvoi(Message $messageEnvoi): static
+    {
+        if (!$this->messageEnvoi->contains($messageEnvoi)) {
+            $this->messageEnvoi->add($messageEnvoi);
+            $messageEnvoi->setExpediteur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeMessageEnvoi(Message $messageEnvoi): static
+    {
+        if ($this->messageEnvoi->removeElement($messageEnvoi)) {
+            // set the owning side to null (unless already changed)
+            if ($messageEnvoi->getExpediteur() === $this) {
+                $messageEnvoi->setExpediteur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Message>
+     */
+    public function getMessageRecu(): Collection
+    {
+        return $this->messageRecu;
+    }
+
+    public function addMessageRecu(Message $messageRecu): static
+    {
+        if (!$this->messageRecu->contains($messageRecu)) {
+            $this->messageRecu->add($messageRecu);
+            $messageRecu->setReceveur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeMessageRecu(Message $messageRecu): static
+    {
+        if ($this->messageRecu->removeElement($messageRecu)) {
+            // set the owning side to null (unless already changed)
+            if ($messageRecu->getReceveur() === $this) {
+                $messageRecu->setReceveur(null);
+            }
+        }
 
         return $this;
     }

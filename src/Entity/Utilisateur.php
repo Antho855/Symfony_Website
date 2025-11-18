@@ -73,8 +73,6 @@ class Utilisateur
     #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'utilisateur')]
     private Collection $avis;
 
-    #[ORM\OneToOne(inversedBy: 'propositeur', cascade: ['persist', 'remove'])]
-    private ?Logement $logementPropose = null;
 
     public function __construct()
     {
@@ -337,18 +335,6 @@ class Utilisateur
                 $avi->setUtilisateur(null);
             }
         }
-
-        return $this;
-    }
-
-    public function getLogementPropose(): ?Logement
-    {
-        return $this->logementPropose;
-    }
-
-    public function setLogementPropose(?Logement $logementPropose): static
-    {
-        $this->logementPropose = $logementPropose;
 
         return $this;
     }

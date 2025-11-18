@@ -61,10 +61,17 @@ class Utilisateur
     #[ORM\OneToMany(targetEntity: Message::class, mappedBy: 'receveur')]
     private Collection $messageRecu;
 
+    /**
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'utilisateur')]
+    private Collection $reservation;
+
     public function __construct()
     {
         $this->messageEnvoi = new ArrayCollection();
         $this->messageRecu = new ArrayCollection();
+        $this->reservation = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -258,6 +265,36 @@ class Utilisateur
             // set the owning side to null (unless already changed)
             if ($messageRecu->getReceveur() === $this) {
                 $messageRecu->setReceveur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getReservation(): Collection
+    {
+        return $this->reservation;
+    }
+
+    public function addReservation(Reservation $reservation): static
+    {
+        if (!$this->reservation->contains($reservation)) {
+            $this->reservation->add($reservation);
+            $reservation->setUtilisateur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReservation(Reservation $reservation): static
+    {
+        if ($this->reservation->removeElement($reservation)) {
+            // set the owning side to null (unless already changed)
+            if ($reservation->getUtilisateur() === $this) {
+                $reservation->setUtilisateur(null);
             }
         }
 

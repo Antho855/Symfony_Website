@@ -73,6 +73,9 @@ class Utilisateur
     #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'utilisateur')]
     private Collection $avis;
 
+    #[ORM\ManyToOne(inversedBy: 'habitation')]
+    private ?Logement $habitation = null;
+
 
     public function __construct()
     {
@@ -335,6 +338,18 @@ class Utilisateur
                 $avi->setUtilisateur(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getHabitation(): ?Logement
+    {
+        return $this->habitation;
+    }
+
+    public function setHabitation(?Logement $habitation): static
+    {
+        $this->habitation = $habitation;
 
         return $this;
     }

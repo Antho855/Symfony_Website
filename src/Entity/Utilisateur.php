@@ -76,6 +76,9 @@ class Utilisateur
     #[ORM\ManyToOne(inversedBy: 'habitation')]
     private ?Logement $habitation = null;
 
+    #[ORM\OneToOne(mappedBy: 'proprietaire', cascade: ['persist', 'remove'])]
+    private ?Logement $propriete = null;
+
 
     public function __construct()
     {
@@ -350,6 +353,28 @@ class Utilisateur
     public function setHabitation(?Logement $habitation): static
     {
         $this->habitation = $habitation;
+
+        return $this;
+    }
+
+    public function getPropriete(): ?Logement
+    {
+        return $this->propriete;
+    }
+
+    public function setPropriete(?Logement $propriete): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($propriete === null && $this->propriete !== null) {
+            $this->propriete->setProprietaire(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($propriete !== null && $propriete->getProprietaire() !== $this) {
+            $propriete->setProprietaire($this);
+        }
+
+        $this->propriete = $propriete;
 
         return $this;
     }

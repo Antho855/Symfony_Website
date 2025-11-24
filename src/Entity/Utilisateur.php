@@ -73,8 +73,6 @@ class Utilisateur
     #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'utilisateur')]
     private Collection $avis;
 
-    #[ORM\ManyToOne(inversedBy: 'habitation')]
-    private ?Logement $habitation = null;
 
     public function __construct()
     {
@@ -319,36 +317,24 @@ class Utilisateur
         return $this->avis;
     }
 
-    public function addAvis(Avis $avis): static
+    public function addAvis(Avis $avi): static
     {
-        if (!$this->avis->contains($avis)) {
-            $this->avis->add($avis);
-            $avis->setUtilisateur($this);
+        if (!$this->avis->contains($avi)) {
+            $this->avis->add($avi);
+            $avi->setUtilisateur($this);
         }
 
         return $this;
     }
 
-    public function removeAvis(Avis $avis): static
+    public function removeAvis(Avis $avi): static
     {
-        if ($this->avis->removeElement($avis)) {
+        if ($this->avis->removeElement($avi)) {
             // set the owning side to null (unless already changed)
-            if ($avis->getUtilisateur() === $this) {
-                $avis->setUtilisateur(null);
+            if ($avi->getUtilisateur() === $this) {
+                $avi->setUtilisateur(null);
             }
         }
-
-        return $this;
-    }
-
-    public function getHabitation(): ?Logement
-    {
-        return $this->habitation;
-    }
-
-    public function setHabitation(?Logement $habitation): static
-    {
-        $this->habitation = $habitation;
 
         return $this;
     }

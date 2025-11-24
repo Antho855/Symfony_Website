@@ -64,6 +64,10 @@ class Logement
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'logement')]
     private Collection $reservations;
 
+    #[ORM\ManyToOne(inversedBy: 'propriete')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Utilisateur $proprietaire = null;
+
 
     public function __construct()
     {
@@ -276,6 +280,18 @@ class Logement
                 $reservation->setLogement(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getProprietaire(): ?Utilisateur
+    {
+        return $this->proprietaire;
+    }
+
+    public function setProprietaire(?Utilisateur $proprietaire): static
+    {
+        $this->proprietaire = $proprietaire;
 
         return $this;
     }

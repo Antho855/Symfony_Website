@@ -73,6 +73,12 @@ class Utilisateur
     #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'utilisateur')]
     private Collection $avis;
 
+    /**
+     * @var Collection<int, Logement>
+     */
+    #[ORM\OneToMany(targetEntity: Logement::class, mappedBy: 'proprietaire')]
+    private Collection $propriete;
+
 
     public function __construct()
     {
@@ -80,6 +86,7 @@ class Utilisateur
         $this->messageRecu = new ArrayCollection();
         $this->reservation = new ArrayCollection();
         $this->avis = new ArrayCollection();
+        $this->propriete = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -333,6 +340,36 @@ class Utilisateur
             // set the owning side to null (unless already changed)
             if ($avi->getUtilisateur() === $this) {
                 $avi->setUtilisateur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Logement>
+     */
+    public function getPropriete(): Collection
+    {
+        return $this->propriete;
+    }
+
+    public function addPropriete(Logement $propriete): static
+    {
+        if (!$this->propriete->contains($propriete)) {
+            $this->propriete->add($propriete);
+            $propriete->setProprietaire($this);
+        }
+
+        return $this;
+    }
+
+    public function removePropriete(Logement $propriete): static
+    {
+        if ($this->propriete->removeElement($propriete)) {
+            // set the owning side to null (unless already changed)
+            if ($propriete->getProprietaire() === $this) {
+                $propriete->setProprietaire(null);
             }
         }
 

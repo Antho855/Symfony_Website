@@ -70,9 +70,6 @@ class Logement
     #[ORM\OneToMany(targetEntity: Utilisateur::class, mappedBy: 'habitation')]
     private Collection $habitation;
 
-    #[ORM\OneToOne(inversedBy: 'propriete', cascade: ['persist', 'remove'])]
-    private ?Utilisateur $proprietaire = null;
-
     public function __construct()
     {
         $this->photoLogement = new ArrayCollection();
@@ -319,15 +316,4 @@ class Logement
         return $this;
     }
 
-    public function getProprietaire(): ?Utilisateur
-    {
-        return $this->proprietaire;
-    }
-
-    public function setProprietaire(?Utilisateur $proprietaire): static
-    {
-        $this->proprietaire = $proprietaire;
-
-        return $this;
-    }
 }

@@ -76,10 +76,6 @@ class Utilisateur
     #[ORM\ManyToOne(inversedBy: 'habitation')]
     private ?Logement $habitation = null;
 
-    #[ORM\OneToOne(mappedBy: 'proprietaire', cascade: ['persist', 'remove'])]
-    private ?Logement $propriete = null;
-
-
     public function __construct()
     {
         $this->messageEnvoi = new ArrayCollection();
@@ -323,22 +319,22 @@ class Utilisateur
         return $this->avis;
     }
 
-    public function addAvi(Avis $avi): static
+    public function addAvis(Avis $avis): static
     {
-        if (!$this->avis->contains($avi)) {
-            $this->avis->add($avi);
-            $avi->setUtilisateur($this);
+        if (!$this->avis->contains($avis)) {
+            $this->avis->add($avis);
+            $avis->setUtilisateur($this);
         }
 
         return $this;
     }
 
-    public function removeAvi(Avis $avi): static
+    public function removeAvis(Avis $avis): static
     {
-        if ($this->avis->removeElement($avi)) {
+        if ($this->avis->removeElement($avis)) {
             // set the owning side to null (unless already changed)
-            if ($avi->getUtilisateur() === $this) {
-                $avi->setUtilisateur(null);
+            if ($avis->getUtilisateur() === $this) {
+                $avis->setUtilisateur(null);
             }
         }
 
@@ -357,25 +353,4 @@ class Utilisateur
         return $this;
     }
 
-    public function getPropriete(): ?Logement
-    {
-        return $this->propriete;
-    }
-
-    public function setPropriete(?Logement $propriete): static
-    {
-        // unset the owning side of the relation if necessary
-        if ($propriete === null && $this->propriete !== null) {
-            $this->propriete->setProprietaire(null);
-        }
-
-        // set the owning side of the relation if necessary
-        if ($propriete !== null && $propriete->getProprietaire() !== $this) {
-            $propriete->setProprietaire($this);
-        }
-
-        $this->propriete = $propriete;
-
-        return $this;
-    }
 }

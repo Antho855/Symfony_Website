@@ -23,6 +23,10 @@ class Review
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $reviewDate = null;
 
+    #[ORM\ManyToOne(inversedBy: 'reviews')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Reservation $reservation = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -60,6 +64,18 @@ class Review
     public function setReviewDate(\DateTime $reviewDate): static
     {
         $this->reviewDate = $reviewDate;
+
+        return $this;
+    }
+
+    public function getReservation(): ?Reservation
+    {
+        return $this->reservation;
+    }
+
+    public function setReservation(?Reservation $reservation): static
+    {
+        $this->reservation = $reservation;
 
         return $this;
     }

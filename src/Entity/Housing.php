@@ -62,9 +62,16 @@ class Housing
     #[ORM\OneToMany(targetEntity: HousingPhoto::class, mappedBy: 'housing')]
     private Collection $photos;
 
+    /**
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'housing')]
+    private Collection $reservations;
+
     public function __construct()
     {
         $this->photos = new ArrayCollection();
+        $this->reservations = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -252,6 +259,36 @@ class Housing
             // set the owning side to null (unless already changed)
             if ($photo->getHousing() === $this) {
                 $photo->setHousing(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
+    }
+
+    public function addReservation(Reservation $reservation): static
+    {
+        if (!$this->reservations->contains($reservation)) {
+            $this->reservations->add($reservation);
+            $reservation->setHousing($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReservation(Reservation $reservation): static
+    {
+        if ($this->reservations->removeElement($reservation)) {
+            // set the owning side to null (unless already changed)
+            if ($reservation->getHousing() === $this) {
+                $reservation->setHousing(null);
             }
         }
 

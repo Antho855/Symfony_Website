@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\HousingRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -53,6 +55,17 @@ class Housing
     #[ORM\ManyToOne(inversedBy: 'property')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $owner = null;
+
+    /**
+     * @var Collection<int, HousingPhoto>
+     */
+    #[ORM\OneToMany(targetEntity: HousingPhoto::class, mappedBy: 'housing')]
+    private Collection $photos;
+
+    public function __construct()
+    {
+        $this->photos = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -211,6 +224,36 @@ class Housing
     public function setOwner(?User $owner): static
     {
         $this->owner = $owner;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, HousingPhoto>
+     */
+    public function getPhotos(): Collection
+    {
+        return $this->photos;
+    }
+
+    public function addPhoto(HousingPhoto $photo): static
+    {
+        if (!$this->photos->contains($photo)) {
+            $this->photos->add($photo);
+            $photo->setHousing($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhoto(HousingPhoto $photo): static
+    {
+        if ($this->photos->removeElement($photo)) {
+            // set the owning side to null (unless already changed)
+            if ($photo->getHousing() === $this) {
+                $photo->setHousing(null);
+            }
+        }
 
         return $this;
     }

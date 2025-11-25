@@ -17,6 +17,10 @@ class HousingPhoto
     #[ORM\Column(type: Types::BLOB)]
     private $photo;
 
+    #[ORM\ManyToOne(inversedBy: 'photos')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Housing $housing = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -30,6 +34,18 @@ class HousingPhoto
     public function setPhoto($photo): static
     {
         $this->photo = $photo;
+
+        return $this;
+    }
+
+    public function getHousing(): ?Housing
+    {
+        return $this->housing;
+    }
+
+    public function setHousing(?Housing $housing): static
+    {
+        $this->housing = $housing;
 
         return $this;
     }

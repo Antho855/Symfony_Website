@@ -2,12 +2,12 @@
 
 namespace App\Entity;
 
-use App\Repository\PhotoLogementRepository;
+use App\Repository\HousingPhotoRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: PhotoLogementRepository::class)]
-class PhotoLogement
+#[ORM\Entity(repositoryClass: HousingPhotoRepository::class)]
+class HousingPhoto
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -17,9 +17,9 @@ class PhotoLogement
     #[ORM\Column(type: Types::BLOB)]
     private $photo;
 
-    #[ORM\ManyToOne(inversedBy: 'photoLogement')]
+    #[ORM\ManyToOne(inversedBy: 'photos')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Logement $logement = null;
+    private ?Housing $housing = null;
 
     public function getId(): ?int
     {
@@ -38,14 +38,14 @@ class PhotoLogement
         return $this;
     }
 
-    public function getLogement(): ?Logement
+    public function getHousing(): ?Housing
     {
-        return $this->logement;
+        return $this->housing;
     }
 
-    public function setLogement(?Logement $logement): static
+    public function setHousing(?Housing $housing): static
     {
-        $this->logement = $logement;
+        $this->housing = $housing;
 
         return $this;
     }

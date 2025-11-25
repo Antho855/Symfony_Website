@@ -15,83 +15,83 @@ class Message
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $contenu = null;
+    private ?string $content = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $dateEnvoi = null;
+    private ?\DateTime $sentDate = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $statut = null;
+    private ?string $status = null;
 
-    #[ORM\ManyToOne(inversedBy: 'messageEnvoi')]
+    #[ORM\ManyToOne(inversedBy: 'sentMessage')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Utilisateur $expediteur = null;
+    private ?User $sender = null;
 
-    #[ORM\ManyToOne(inversedBy: 'messageRecu')]
+    #[ORM\ManyToOne(inversedBy: 'receivedMessage')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Utilisateur $receveur = null;
+    private ?User $receiver = null;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getContenu(): ?string
+    public function getContent(): ?string
     {
-        return $this->contenu;
+        return $this->content;
     }
 
-    public function setContenu(string $contenu): static
+    public function setContent(string $content): static
     {
-        $this->contenu = $contenu;
+        $this->content = $content;
 
         return $this;
     }
 
-    public function getDateEnvoi(): ?\DateTime
+    public function getSentDate(): ?\DateTime
     {
-        return $this->dateEnvoi;
+        return $this->sentDate;
     }
 
-    public function setDateEnvoi(\DateTime $dateEnvoi): static
+    public function setSentDate(\DateTime $sentDate): static
     {
-        $this->dateEnvoi = $dateEnvoi;
+        $this->sentDate = $sentDate;
 
         return $this;
     }
 
-    public function getStatut(): ?string
+    public function getStatus(): ?string
     {
-        return $this->statut;
+        return $this->status;
     }
 
-    public function setStatut(string $statut): static
+    public function setStatus(string $status): static
     {
-        $this->statut = $statut;
+        $this->status = $status;
 
         return $this;
     }
 
-    public function getExpediteur(): ?Utilisateur
+    public function getSender(): ?User
     {
-        return $this->expediteur;
+        return $this->sender;
     }
 
-    public function setExpediteur(?Utilisateur $expediteur): static
+    public function setSender(?User $sender): static
     {
-        $this->expediteur = $expediteur;
+        $this->sender = $sender;
 
         return $this;
     }
 
-    public function getReceveur(): ?Utilisateur
+    public function getReceiver(): ?User
     {
-        return $this->receveur;
+        return $this->receiver;
     }
 
-    public function setReceveur(?Utilisateur $receveur): static
+    public function setReceiver(?User $receiver): static
     {
-        $this->receveur = $receveur;
+        $this->receiver = $receiver;
 
         return $this;
     }

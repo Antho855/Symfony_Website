@@ -17,28 +17,28 @@ class Reservation
     private ?int $id = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $dateDeb = null;
+    private ?\DateTime $startDate = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $dateFin = null;
+    private ?\DateTime $endDate = null;
 
     #[ORM\ManyToOne(inversedBy: 'reservations')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Logement $logement = null;
-
-    #[ORM\ManyToOne(inversedBy: 'reservation')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Utilisateur $utilisateur = null;
+    private ?Housing $housing = null;
 
     /**
-     * @var Collection<int, Avis>
+     * @var Collection<int, Review>
      */
-    #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'reservation')]
-    private Collection $avis;
+    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'reservation')]
+    private Collection $reviews;
+
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
 
     public function __construct()
     {
-        $this->avis = new ArrayCollection();
+        $this->reviews = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -46,80 +46,80 @@ class Reservation
         return $this->id;
     }
 
-    public function getDateDeb(): ?\DateTime
+    public function getStartDate(): ?\DateTime
     {
-        return $this->dateDeb;
+        return $this->startDate;
     }
 
-    public function setDateDeb(\DateTime $dateDeb): static
+    public function setStartDate(\DateTime $startDate): static
     {
-        $this->dateDeb = $dateDeb;
+        $this->startDate = $startDate;
 
         return $this;
     }
 
-    public function getDateFin(): ?\DateTime
+    public function getEndDate(): ?\DateTime
     {
-        return $this->dateFin;
+        return $this->endDate;
     }
 
-    public function setDateFin(\DateTime $dateFin): static
+    public function setEndDate(\DateTime $endDate): static
     {
-        $this->dateFin = $dateFin;
+        $this->endDate = $endDate;
 
         return $this;
     }
 
-    public function getLogement(): ?Logement
+    public function getHousing(): ?Housing
     {
-        return $this->logement;
+        return $this->housing;
     }
 
-    public function setLogement(?Logement $logement): static
+    public function setHousing(?Housing $housing): static
     {
-        $this->logement = $logement;
-
-        return $this;
-    }
-
-    public function getUtilisateur(): ?Utilisateur
-    {
-        return $this->utilisateur;
-    }
-
-    public function setUtilisateur(?Utilisateur $utilisateur): static
-    {
-        $this->utilisateur = $utilisateur;
+        $this->housing = $housing;
 
         return $this;
     }
 
     /**
-     * @return Collection<int, Avis>
+     * @return Collection<int, Review>
      */
-    public function getAvis(): Collection
+    public function getReviews(): Collection
     {
-        return $this->avis;
+        return $this->reviews;
     }
 
-    public function addAvi(Avis $avi): static
+    public function addReview(Review $review): static
     {
-        if (!$this->avis->contains($avi)) {
-            $this->avis->add($avi);
-            $avi->setReservation($this);
+        if (!$this->reviews->contains($review)) {
+            $this->reviews->add($review);
+            $review->setReservation($this);
         }
 
         return $this;
     }
 
-    public function removeAvi(Avis $avi): static
+    public function removeReview(Review $review): static
     {
-        if ($this->avis->removeElement($avi)) {
+        if ($this->reviews->removeElement($review)) {
             // set the owning side to null (unless already changed)
-            if ($avi->getReservation() === $this) {
-                $avi->setReservation(null);
+            if ($review->getReservation() === $this) {
+                $review->setReservation(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
 
         return $this;
     }

@@ -50,6 +50,10 @@ class Housing
     #[ORM\Column(length: 255)]
     private ?string $postalCode = null;
 
+    #[ORM\ManyToOne(inversedBy: 'property')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $owner = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -195,6 +199,18 @@ class Housing
     public function setPostalCode(string $postalCode): static
     {
         $this->postalCode = $postalCode;
+
+        return $this;
+    }
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
 
         return $this;
     }

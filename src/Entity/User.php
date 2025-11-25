@@ -61,10 +61,17 @@ class User
     #[ORM\OneToMany(targetEntity: Message::class, mappedBy: 'receiver')]
     private Collection $receivedMessage;
 
+    /**
+     * @var Collection<int, Housing>
+     */
+    #[ORM\OneToMany(targetEntity: Housing::class, mappedBy: 'owner')]
+    private Collection $property;
+
     public function __construct()
     {
         $this->sentMessage = new ArrayCollection();
         $this->receivedMessage = new ArrayCollection();
+        $this->property = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -258,6 +265,36 @@ class User
             // set the owning side to null (unless already changed)
             if ($receivedMessage->getReceiver() === $this) {
                 $receivedMessage->setReceiver(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Housing>
+     */
+    public function getProperty(): Collection
+    {
+        return $this->property;
+    }
+
+    public function addProperty(Housing $property): static
+    {
+        if (!$this->property->contains($property)) {
+            $this->property->add($property);
+            $property->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removeProperty(Housing $property): static
+    {
+        if ($this->property->removeElement($property)) {
+            // set the owning side to null (unless already changed)
+            if ($property->getOwner() === $this) {
+                $property->setOwner(null);
             }
         }
 

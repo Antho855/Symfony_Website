@@ -36,18 +36,21 @@ final class UserFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        $lastname = self::faker()->lastName();
+        $firstname = self::faker()->firstName();
         return [
-            'bio' => self::faker()->text(255),
-            'educationLevel' => self::faker()->text(255),
-            'email' => self::faker()->text(255),
-            'firstName' => self::faker()->text(255),
-            'lastName' => self::faker()->text(255),
-            'password' => self::faker()->text(255),
-            'phone' => self::faker()->text(255),
-            'photo' => self::faker()->text(),
-            'role' => self::faker()->text(255),
-            'university' => self::faker()->text(255),
-            'verifStatus' => self::faker()->boolean(),
+            'bio' => self::faker()->text(200),
+            'educationLevel' => self::faker()->word(),
+            'email' => $this->normalizeName($firstname).'.'.
+                $this->normalizeName($lastname).'@'.self::faker()->domainName(),
+            'firstName' => $firstname,
+            'lastName' => $lastname,
+            'password' => self::faker()->sha256(),
+            'phone' => self::faker()->phoneNumber(),
+            'photo' => self::faker()->word(),
+            'role' => self::faker()->word(),
+            'university' => self::faker()->city(),
+            'verifStatus' => self::faker()->boolean(20),
         ];
     }
 

@@ -61,4 +61,10 @@ final class UserFactory extends PersistentProxyObjectFactory
             // ->afterInstantiate(function(User $user): void {})
         ;
     }
+    protected function normalizeName(string $name): string
+    {
+        return preg_replace('/[ -.]/', '-',
+            transliterator_transliterate($this->transliterator,
+                mb_strtolower($name)));
+    }
 }

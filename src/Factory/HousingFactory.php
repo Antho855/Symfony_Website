@@ -33,20 +33,21 @@ final class HousingFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        $nbRoom = self::faker()->randomNumber(2);
+        $nbBedroom = self::faker()->numberBetween(1, $nbRoom);
         return [
-            'address' => self::faker()->text(255),
-            'city' => self::faker()->text(255),
-            'creationDate' => self::faker()->dateTime(),
-            'description' => self::faker()->text(255),
-            'nbBedrooms' => self::faker()->randomNumber(),
-            'nbRooms' => self::faker()->randomNumber(),
-            'owner' => UserFactory::new(),
-            'postalCode' => self::faker()->text(255),
+            'address' => self::faker()->streetAddress(),
+            'city' => self::faker()->city(),
+            'creationDate' => \DateTime::createFromFormat('Y-m-d',self::faker()->date()),
+            'description' => self::faker()->text(250),
+            'nbBedrooms' => $nbBedroom,
+            'nbRooms' => $nbRoom,
+            'postalCode' => self::faker()->postcode(),
             'price' => self::faker()->randomFloat(),
-            'status' => self::faker()->text(255),
-            'surfaceArea' => self::faker()->randomFloat(),
-            'title' => self::faker()->text(255),
-            'type' => self::faker()->text(255),
+            'status' => self::faker()->Word(),
+            'surfaceArea' => self::faker()->randomFloat(2, 1),
+            'title' => self::faker()->word(),
+            'type' => self::faker()->word(),
         ];
     }
 

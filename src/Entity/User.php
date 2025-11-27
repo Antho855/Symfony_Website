@@ -37,7 +37,7 @@ class User
     #[ORM\Column(length: 255)]
     private ?string $bio = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 20)]
     private ?string $phone = null;
 
     #[ORM\Column(length: 255)]

@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HousingController!{% endblock %}
+
+{% block body %}
+    <style>
+        .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+        .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    </style>
+
+    <div class="example-wrapper">
+    <h1>Infos du logement <em>{{ housing.title|default('non disponible') }}</em></h1>
+        <dl>
+            {% for photo in housing.photos %}
+                <img
+                    src="{{ asset('uploads/images/' ~ photo.fileName) }}"
+                    alt="Photo du logement {{ housing.title }}"
+                >
+            {% endfor %}
+            <dt>Nom : </dt>
+            <dd>{{ housing.title }}</dd>
+
+            <dt>Type : </dt>
+            <dd>{{ housing.type }}</dd>
+
+            <dt>Prix : </dt>
+            <dd>{{ housing.price }}</dd>
+
+            <dt>Surface : </dt>
+            <dd>{{ housing.surfaceArea }}</dd>
+
+            <dt>Ville : </dt>
+            <dd>{{ housing.city }}</dd>
+
+            <dt>Code Postal : </dt>
+            <dd>{{ housing.postalCode }}</dd>
+
+            <dt>Adresse : </dt>
+            <dd>{{ housing.address }}</dd>
+
+            <dt>Nombre de pièces : </dt>
+            <dd>{{ housing.nbRooms }}</dd>
+
+            <dt>Nombre de chambres : </dt>
+            <dd>{{ housing.nbBedrooms }}</dd>
+        </dl>
+    </div>
+{% endblock %}

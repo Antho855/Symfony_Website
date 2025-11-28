@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Housing;
 use App\Repository\HousingRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,5 +18,11 @@ final class HousingController extends AbstractController
         return $this->render('housing/index.html.twig', [
             'housings' => $housings,
         ]);
+    }
+
+    #[Route('/housing/{id}', name: 'app_housing_show')]
+    public function show(Housing $housing): Response
+    {
+        return $this->render('housing/show.html.twig', ['housing' => $housing]);
     }
 }

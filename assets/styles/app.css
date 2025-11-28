@@ -43,3 +43,15 @@
     font-family: "Instrument Sans", sans-serif;
     font-weight: 600;
 }
+
+/*Twig view : index page*/
+.full-width-breakout {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    border-bottom-right-radius: 40px;
+    border-bottom-left-radius: 40px;
+}

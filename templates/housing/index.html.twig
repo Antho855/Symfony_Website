@@ -8,17 +8,17 @@
     <ul>
         {% for housing in housings %}
             <li>
-                <a>
+                <a href="{{ path('app_housing_show', {id: housing.id}) }}" class="d-flex flex-row p-1 gap-3 align-items-center text-reset text-decoration-none border border-secondary border-opacity-25 rounded-4">
                     <img alt="photo du logement" src="">
-                    <div>
+                    <div class="d-flex flex-column justify-content-center">
                         <span>{{ housing.title }}</span>
                         <span>{{ housing.city }}</span>
                     </div>
-                    <div>
+                    <div class="d-flex flex-column justify-content-center">
                         <span>{{ housing.price|round}}€</span>
                         <span>{{ housing.surfaceArea }}</span>
                     </div>
-                    <div>
+                    <div class="d-flex flex-column justify-content-center">
                         <span>{{ housing.type }}</span>
                         <span>{{ housing.nbBedrooms }}</span>
                     </div>

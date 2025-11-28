@@ -1,3 +1,57 @@
-body {
-    background-color: skyblue;
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/*General style*/
+:root {
+    font-family: Inter, sans-serif;
+}
+
+.text-primary {
+    color: #E87E35 !important;
+}
+
+.text-secondary {
+    color: #000 !important;
+}
+
+.text-muted {
+    color: #747474 !important;
+}
+
+.bg-primary {
+    background-color: #FFEDD5 !important;
+}
+
+.primary-button {
+    background-color: #F97316;
+
+    color: white;
+    border: none;
+
+    padding: 8px 20px;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.primary-button:hover {
+    background-color: #d16d2b;
+}
+
+/*Twig view : base layout*/
+.title {
+    font-family: "Instrument Sans", sans-serif;
+    font-weight: 600;
+}
+
+/*Twig view : index page*/
+.full-width-breakout {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    border-bottom-right-radius: 40px;
+    border-bottom-left-radius: 40px;
 }

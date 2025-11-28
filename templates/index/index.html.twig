@@ -1,12 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="">
-
-</div>
+{% block main %}
+<header class="d-flex gap-5 bg-primary full-width-breakout p-5 p-lg-0">
+    <div class="container d-flex py-2 gap-5 align-items-center">
+        <div>
+            <h1 class="title text-primary">CoLive - Partage ton espace, allège tes loyers, enrichis ton expérience.</h1>
+            <p class="text-muted">CoLive est la plateforme pensée pour les étudiants en alternance qui jonglent entre deux villes. Trouvez facilement une colocation, proposez votre espace et connectez-vous avec d’autres étudiants pour partager les loyers et vivre une expérience plus conviviale.</p>
+            <button class="primary-button">Découvrir les avis</button>
+        </div>
+        <img src="{{ asset('header-image.png') }}" alt="Image de presentation" class="d-none d-lg-block h-75 object-fit-contain" />
+    </div>
+</header>
 {% endblock %}

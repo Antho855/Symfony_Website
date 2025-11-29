@@ -27,14 +27,12 @@
                                 <button type="button"
                                         data-bs-target="#{{ carousel_id }}"
                                         data-bs-slide-to="{{ i }}"
-                                        class="{% if i == 0 %}active{% endif %}"
-                                        aria-current="{% if i == 0 %}true{% endif %}"
-                                        aria-label="Slide {{ i + 1 }}">
+                                        class="{% if i == 0 %}active{% endif %}">
                                 </button>
                             {% endfor %}
                         </div>
 
-                        <div class="carousel-inner rounded">
+                        <div class="carousel-inner rounded-3">
 
                             {% if is_empty %}
                                 {% for url in placeholders %}

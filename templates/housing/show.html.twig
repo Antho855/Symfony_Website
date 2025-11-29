@@ -3,41 +3,57 @@
 {% block title %}CoLive - {{ housing.title }}{% endblock %}
 
 {% block main %}
-    <div class="example-wrapper">
-    <h1>Infos du logement <em>{{ housing.title|default('non disponible') }}</em></h1>
-        <dl>
-            {% for photo in housing.photos %}
-                <img
-                    src="{{ asset('uploads/images/' ~ photo.fileName) }}"
-                    alt="Photo du logement {{ housing.title }}"
-                >
-            {% endfor %}
-            <dt>Nom : </dt>
-            <dd>{{ housing.title }}</dd>
+    <div class="d-flex flex-column container text-center justify-content-center gap-2">
+        {% for photo in housing.photos %}
+            <img
+                src="{{ asset('uploads/images/' ~ photo.fileName) }}"
+                alt="Photo du logement {{ housing.title }}"
+            >
+        {% endfor %}
+        <div>
+            <h2 class="title">{{ housing.title }}</h2>
+        </div>
 
-            <dt>Type : </dt>
-            <dd>{{ housing.type }}</dd>
+        <div class="d-flex flex-column">
+            <p class="text-muted d-flex flex-column"><span>{{ housing.type }}- {{ housing.city }}</span>
+            <span>{{ housing.nbBedrooms }} personnes - {{ housing.nbRooms }} pièces - {{ housing.surfaceArea }}m²</span> </p>
+        </div>
 
-            <dt>Prix : </dt>
-            <dd>{{ housing.price }}</dd>
+        <div class="row">
 
-            <dt>Surface : </dt>
-            <dd>{{ housing.surfaceArea }}</dd>
+            <div class="col-lg-8">
 
-            <dt>Ville : </dt>
-            <dd>{{ housing.city }}</dd>
+                <h3>Description</h3>
+                <p>{{ housing.description }}</p>
 
-            <dt>Code Postal : </dt>
-            <dd>{{ housing.postalCode }}</dd>
+                <div class="my-4 p-3 border rounded">
+                    {% if housing.owner %}
+                    <p class="card-text">
+                        Hôte :
+                        <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
+                        <br>
+                        Université : {{ housing.owner.university }}
+                    </p>
+                    {% endif %}
+                </div>
 
-            <dt>Adresse : </dt>
-            <dd>{{ housing.address }}</dd>
+            </div>
 
-            <dt>Nombre de pièces : </dt>
-            <dd>{{ housing.nbRooms }}</dd>
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="card p-4 shadow-sm position-sticky" style="top: 20px;">
+                    <h4 class="mb-3">{{ housing.price }} € / mois</h4>
+                    <p class="text-muted">Dates de réservation...</p>
+                    <button class="primary-button">Réserver</button>
+                </div>
+            </div>
 
-            <dt>Nombre de chambres : </dt>
-            <dd>{{ housing.nbBedrooms }}</dd>
-        </dl>
+        </div>
+    </div>
+
+    <div class="fixed-bottom bg-white border-top p-3 d-lg-none z-3">
+        <div class="d-flex justify-content-between align-items-center container">
+            <h5 class="m-0 text-decoration-underline">{{ housing.price }} € / mois</h5>
+            <button class="primary-button">Réserver</button>
+        </div>
     </div>
 {% endblock %}

@@ -6,12 +6,12 @@
     <div class="d-flex flex-column container text-center justify-content-center gap-2">
         {% for photo in housing.photos %}
             <img
-                src="{{ asset('uploads/images/' ~ photo.fileName) }}"
+                src="{{ asset('images/' ~ photo.fileName) }}"
                 alt="Photo du logement {{ housing.title }}"
             >
         {% endfor %}
 
-        <div class="row">
+        <div class="row justify-content-center align-item">
 
             <div class="col-lg-8">
 
@@ -24,16 +24,26 @@
                         <span>{{ housing.nbBedrooms }} personnes - {{ housing.nbRooms }} pièces - {{ housing.surfaceArea }}m²</span> </p>
                 </div>
 
-                <div class="d-flex p-3">
+                <div class="d-flex p-3 justify-content-between align-items-start">
+                    {# bloc en dessous a modifier pour utiliser la vraie moyenne des avis pour un logement #}
+                    <p class="mb-0 d-flex align-items-center flex-column">
+
+                        <span class="material-symbols-outlined text-warning">
+                        kid_star
+                        </span>
+                        <span class="fw-bold">4.6 / 5</span>
+
+                    </p>
                     <p class="mb-0 d-flex flex-column">
                         <span class="fw-bold text-primary">
                             {{ housing.reservations|length }}
                         </span>
-                        Nombre de réservations
+                        <span>Nombre de réservations</span>
                     </p>
                 </div>
 
                 <div class="my-4 p-3 border-top border-bottom rounded-1">
+                    {# Bloc en dessous a modifier pour ajouter la pdp de l'hote #}
                     {% if housing.owner %}
                         <p class="card-text">
                             Hôte :
@@ -47,13 +57,11 @@
                 <h3>Description</h3>
                 <p>{{ housing.description }}</p>
 
-
-
             </div>
 
-            <div class="col-lg-4 d-none d-lg-block">
-                <div class="card p-4 shadow-sm position-sticky" style="top: 20px;">
-                    <h4 class="mb-3">{{ housing.price }} € / mois</h4>
+            <div class="col-lg-4 d-none d-lg-block mt-5">
+                <div class="card p-4 shadow-sm position-sticky">
+                    <h4 class="mb-3 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h4>
                     <button class="primary-button">Réserver</button>
                 </div>
             </div>
@@ -63,7 +71,7 @@
 
     <div class="fixed-bottom bg-white border-top p-3 d-lg-none z-3">
         <div class="d-flex justify-content-between align-items-center container">
-            <h5 class="m-0 text-decoration-underline">{{ housing.price }} € / mois</h5>
+            <h5 class="m-0 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h5>
             <button class="primary-button">Réserver</button>
         </div>
     </div>

@@ -24,19 +24,30 @@
                         <span>{{ housing.nbBedrooms }} personnes - {{ housing.nbRooms }} pièces - {{ housing.surfaceArea }}m²</span> </p>
                 </div>
 
+                <div class="d-flex p-3">
+                    <p class="mb-0 d-flex flex-column">
+                        <span class="fw-bold text-primary">
+                            {{ housing.reservations|length }}
+                        </span>
+                        Nombre de réservations
+                    </p>
+                </div>
+
+                <div class="my-4 p-3 border-top border-bottom rounded-1">
+                    {% if housing.owner %}
+                        <p class="card-text">
+                            Hôte :
+                            <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
+                            <br>
+                            Université : {{ housing.owner.university }}
+                        </p>
+                    {% endif %}
+                </div>
+
                 <h3>Description</h3>
                 <p>{{ housing.description }}</p>
 
-                <div class="my-4 p-3 border rounded">
-                    {% if housing.owner %}
-                    <p class="card-text">
-                        Hôte :
-                        <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
-                        <br>
-                        Université : {{ housing.owner.university }}
-                    </p>
-                    {% endif %}
-                </div>
+
 
             </div>
 

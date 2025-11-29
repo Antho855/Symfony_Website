@@ -21,9 +21,7 @@
                     <button type="button"
                             data-bs-target="#{{ carousel_id }}"
                             data-bs-slide-to="{{ i }}"
-                            class="{% if i == 0 %}active{% endif %}"
-                            aria-current="{% if i == 0 %}true{% endif %}"
-                            aria-label="Slide {{ i + 1 }}">
+                            class="{% if i == 0 %}active{% endif %}">
                     </button>
                 {% endfor %}
             </div>
@@ -88,7 +86,7 @@
                         <span class="fw-bold">4.6 / 5</span>
 
                     </p>
-                    <p class="mb-0 d-flex flex-column">
+                    <p class="mb-0 d-flex flex-column text-center">
                         <span class="fw-bold text-primary">
                             {{ housing.reservations|length }}
                         </span>

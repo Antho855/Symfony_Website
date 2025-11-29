@@ -44,7 +44,7 @@
     font-weight: 600;
 }
 
-/*Twig view : index page*/
+/*Twig view : index/index.html.twig */
 .full-width-breakout {
     width: 100vw;
     position: relative;
@@ -54,4 +54,9 @@
     margin-right: -50vw;
     border-bottom-right-radius: 40px;
     border-bottom-left-radius: 40px;
+}
+
+/*Twig view : housing/show.html.twig */
+.carousel-housing{
+    max-width: 1000px;
 }

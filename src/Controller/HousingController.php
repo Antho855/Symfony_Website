@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Housing;
+use App\Repository\HousingRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class HousingController extends AbstractController
+{
+    #[Route('/housing', name: 'app_housing')]
+    public function index(HousingRepository $housingRepository): Response
+    {
+        $housings = $housingRepository->findBy([], ['title' => 'DESC']);
+
+        return $this->render('housing/index.html.twig', [
+            'housings' => $housings,
+        ]);
+    }
+
+    #[Route('/housing/{id}', name: 'app_housing_show')]
+    public function show(Housing $housing): Response
+    {
+        return $this->render('housing/show.html.twig', ['housing' => $housing]);
+    }
+}

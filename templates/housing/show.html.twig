@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CoLive - {{ housing.title }}{% endblock %}
+
+{% block main %}
+    {% set carousel_id = 'housingCarousel_' ~ housing.id %}
+    <div class="container-md mx-auto d-flex flex-column gap-2 mt-4 pb-5 pb-lg-0 mb-5">
+        {% set is_empty = housing.photos is empty %}
+        {% set total_items = is_empty ? 4 : photos|length %}
+        {% set placeholders = [
+            'https://placehold.co/600x400?text=Photo+du+logement1',
+            'https://placehold.co/600x400?text=Photo+du+logement2',
+            'https://placehold.co/600x400?text=Photo+du+logement3',
+            'https://placehold.co/600x400?text=Photo+du+logement4'
+        ] %}
+
+        <div id="{{ carousel_id }}" class="carousel slide mb-2 w-100 carousel-housing align-self-center">
+
+            <div class="carousel-indicators">
+                {% for i in 0..total_items - 1 %}
+                    <button type="button"
+                            data-bs-target="#{{ carousel_id }}"
+                            data-bs-slide-to="{{ i }}"
+                            class="{% if i == 0 %}active{% endif %}">
+                    </button>
+                {% endfor %}
+            </div>
+
+            <div class="carousel-inner rounded">
+
+                {% if is_empty %}
+                    {% for url in placeholders %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <img src="{{ url }}"
+                                 class="d-block w-100 img-fluid"
+                                 alt="Photo de test"
+                            >
+                        </div>
+                    {% endfor %}
+
+                {% else %}
+                    {% for photo in housing.photos %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <img src="{{ asset('uploads/images/' ~ photo.fileName) }}"
+                                 class="d-block w-100 img-fluid"
+                                 alt="Photo du logement"
+                            >
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+            </div>
+
+            {% if total_items > 1 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+            {% endif %}
+        </div>
+
+        <div class="row w-100 justify-content-center">
+
+            <div class="col-lg-8 text-start">
+
+                <div>
+                    <h2 class="title">{{ housing.title }}</h2>
+                </div>
+
+                <div class="d-flex flex-column">
+                    <p class="text-muted d-flex flex-column"><span>{{ housing.type }}- {{ housing.city }}</span>
+                        <span>{{ housing.nbBedrooms }} personnes - {{ housing.nbRooms }} pièces - {{ housing.surfaceArea }}m²</span> </p>
+                </div>
+
+                <div class="d-flex p-3 justify-content-between align-items-start">
+                    {# bloc en dessous a modifier pour utiliser la vraie moyenne des avis pour un logement #}
+                    <p class="mb-0 d-flex align-items-center flex-column">
+
+                        <span class="material-symbols-outlined text-warning">
+                        kid_star
+                        </span>
+                        <span class="fw-bold">4.6 / 5</span>
+
+                    </p>
+                    <p class="mb-0 d-flex flex-column text-center">
+                        <span class="fw-bold text-primary">
+                            {{ housing.reservations|length }}
+                        </span>
+                        <span>Nombre de réservations</span>
+                    </p>
+                </div>
+
+                <div class="my-4 p-3 border-top border-bottom rounded-1">
+                    {# Bloc en dessous a modifier pour ajouter la pdp de l'hote #}
+                    {% if housing.owner %}
+                        <p class="card-text">
+                            Hôte :
+                            <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
+                            <br>
+                            Université : {{ housing.owner.university }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <h3>Description</h3>
+                <p>{{ housing.description }}</p>
+
+            </div>
+
+            <div class="col-lg-4 d-none d-lg-block mt-5">
+                <div class="card p-4 shadow-sm position-sticky">
+                    <h4 class="mb-3 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h4>
+                    <button class="primary-button">Réserver</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="fixed-bottom bg-white border-top p-3 d-lg-none z-3">
+        <div class="d-flex justify-content-between align-items-center container">
+            <h5 class="m-0 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h5>
+            <button class="primary-button">Réserver</button>
+        </div>
+    </div>
+{% endblock %}

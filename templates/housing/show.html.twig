@@ -3,23 +3,71 @@
 {% block title %}CoLive - {{ housing.title }}{% endblock %}
 
 {% block main %}
-    <div class="d-flex flex-column container text-center justify-content-center gap-2">
-        {% for photo in housing.photos %}
-            <img
-                src="{{ asset('images/' ~ photo.fileName) }}"
-                alt="Photo du logement {{ housing.title }}"
-            >
-        {% else %}
-            <img
-                src="https://placehold.co/600x400?text=Photo+du+logement"
-                alt="Placeholder Photo"
-                class="img-fluid"
-            >
-        {% endfor %}
+    {% set carousel_id = 'housingCarousel_' ~ housing.id %}
+    <div class="container-md mx-auto d-flex flex-column gap-2 mt-4 pb-5 pb-lg-0 mb-5">
+        {% set is_empty = housing.photos is empty %}
+        {% set total_items = is_empty ? 4 : photos|length %}
+        {% set placeholders = [
+            'https://placehold.co/600x400?text=Photo+du+logement1',
+            'https://placehold.co/600x400?text=Photo+du+logement2',
+            'https://placehold.co/600x400?text=Photo+du+logement3',
+            'https://placehold.co/600x400?text=Photo+du+logement4'
+        ] %}
 
-        <div class="row justify-content-center align-item">
+        <div id="{{ carousel_id }}" class="carousel slide mb-2 w-100 carousel-housing align-self-center">
 
-            <div class="col-lg-8">
+            <div class="carousel-indicators">
+                {% for i in 0..total_items - 1 %}
+                    <button type="button"
+                            data-bs-target="#{{ carousel_id }}"
+                            data-bs-slide-to="{{ i }}"
+                            class="{% if i == 0 %}active{% endif %}"
+                            aria-current="{% if i == 0 %}true{% endif %}"
+                            aria-label="Slide {{ i + 1 }}">
+                    </button>
+                {% endfor %}
+            </div>
+
+            <div class="carousel-inner rounded">
+
+                {% if is_empty %}
+                    {% for url in placeholders %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <img src="{{ url }}"
+                                 class="d-block w-100 img-fluid"
+                                 alt="Photo de test"
+                            >
+                        </div>
+                    {% endfor %}
+
+                {% else %}
+                    {% for photo in housing.photos %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <img src="{{ asset('uploads/images/' ~ photo.fileName) }}"
+                                 class="d-block w-100 img-fluid"
+                                 alt="Photo du logement"
+                            >
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+            </div>
+
+            {% if total_items > 1 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+            {% endif %}
+        </div>
+
+        <div class="row w-100 justify-content-center">
+
+            <div class="col-lg-8 text-start">
 
                 <div>
                     <h2 class="title">{{ housing.title }}</h2>

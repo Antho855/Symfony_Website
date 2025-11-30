@@ -35,10 +35,11 @@ final class HousingFactory extends PersistentProxyObjectFactory
     {
         $nbRoom = self::faker()->randomNumber(1);
         $nbBedroom = self::faker()->numberBetween(1, $nbRoom);
+
         return [
             'address' => self::faker()->streetAddress(),
             'city' => self::faker()->city(),
-            'creationDate' => \DateTime::createFromFormat('Y-m-d',self::faker()->date()),
+            'creationDate' => \DateTime::createFromFormat('Y-m-d', self::faker()->date()),
             'description' => self::faker()->text(250),
             'nbBedrooms' => $nbBedroom,
             'nbRooms' => $nbRoom,

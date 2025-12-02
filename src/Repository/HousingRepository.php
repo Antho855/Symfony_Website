@@ -24,11 +24,14 @@ class HousingRepository extends ServiceEntityRepository
             $cityResults = $this->createQueryBuilder('h')
                 ->where('h.city = :city')
                 ->setParameter('city', $city)
+                ->orderBy('h.id', 'DESC')
                 ->setMaxResults(15)
                 ->getQuery()
                 ->getResult();
 
-            $results = array_merge($results, $cityResults);
+            if (!empty($cityResults)) {
+                $results[$city] = $cityResults;
+            }
         }
 
         return $results;

@@ -14,7 +14,7 @@ class HousingFixtures extends Fixture implements DependentFixtureInterface
     {
         HousingFactory::createMany(
             5,
-            static function (){
+            static function () {
                 return [
                     'owner' => UserFactory::random(),
                     'status' => 'Disponible',

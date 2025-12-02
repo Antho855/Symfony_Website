@@ -11,6 +11,7 @@ use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 final class UserFactory extends PersistentProxyObjectFactory
 {
     private \Transliterator $transliterator;
+
     /**
      * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
      *
@@ -38,6 +39,7 @@ final class UserFactory extends PersistentProxyObjectFactory
     {
         $lastname = self::faker()->lastName();
         $firstname = self::faker()->firstName();
+
         return [
             'bio' => self::faker()->text(200),
             'educationLevel' => self::faker()->word(),
@@ -64,6 +66,7 @@ final class UserFactory extends PersistentProxyObjectFactory
             // ->afterInstantiate(function(User $user): void {})
         ;
     }
+
     protected function normalizeName(string $name): string
     {
         return preg_replace('/[ -.]/', '-',

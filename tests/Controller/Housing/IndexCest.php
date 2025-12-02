@@ -52,4 +52,17 @@ final class IndexCest
             $I->see($text, '.row');
         }
     }
+
+    public function clickOnHousingCardRedirectsToShowPage(ControllerTester $I): void
+    {
+        $housing = HousingFactory::createOne([
+            'title' => 'Mon Super Coliving',
+            'owner' => UserFactory::createOne(),
+        ]);
+
+        $I->amOnPage('/housing');
+        $I->click('.row a');
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentRouteIs('app_housing_show', ['id' => $housing->getId()]);
+    }
 }

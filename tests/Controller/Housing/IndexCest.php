@@ -29,5 +29,27 @@ final class IndexCest
         $I->seeNumberOfElements('.row a[href*="/housing/"]', 3);
     }
 
+    public function housingCardDisplaysCorrectInfo(ControllerTester $I): void
+    {
+        HousingFactory::createOne([
+            'city' => 'Paris',
+            'nbBedrooms' => 4,
+            'price' => 850,
+            'type' => 'Appartement',
+            'owner' => UserFactory::createOne(),
+        ]);
 
+        $I->amOnPage('/housing');
+
+        $expectedData = [
+            'Appartement',
+            '4 Personnes',
+            'Paris',
+            '850€ / mois',
+        ];
+
+        foreach ($expectedData as $text) {
+            $I->see($text, '.row');
+        }
+    }
 }

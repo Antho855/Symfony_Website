@@ -9,13 +9,13 @@ use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
-    public function _before(ControllerTester $I): void
+    public function housingListIsEmpty(ControllerTester $I): void
     {
-        // Code here will be executed before each test.
+        $I->amOnPage('/housing');
+        $I->seeResponseCodeIs(200);
+        $I->see('Tous les espaces de co-living', 'h3');
+        $I->see('Pas de logements');
     }
 
-    public function tryToTest(ControllerTester $I): void
-    {
-        // Write your tests here. All `public` methods will be executed as tests.
-    }
+
 }

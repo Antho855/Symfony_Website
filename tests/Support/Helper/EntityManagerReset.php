@@ -11,21 +11,19 @@ use Doctrine\ORM\EntityManagerInterface;
 
 class EntityManagerReset extends Module
 {
-    /**
-     * Cette fonction s'exécute après chaque test.
-     * Elle vérifie si l'EntityManager de Doctrine est fermé (planté) et le relance si besoin.
-     */
     public function _after(TestInterface $test): void
     {
         try {
+            /** @var Symfony $symfony */
+            $symfony = $this->getModule('Symfony');
+
             /** @var EntityManagerInterface $em */
-            $em = $this->getModule('Symfony')->grabService('doctrine.orm.entity_manager');
+            $em = $symfony->grabService('doctrine.orm.entity_manager');
 
             if (!$em->isOpen()) {
-                $this->getModule('Symfony')->_reconfigure();
+                $symfony->_reconfigure([]);
             }
         } catch (\Exception $e) {
-            // Si le module Symfony ou le service n'est pas dispo, on ignore.
         }
     }
 }

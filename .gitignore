@@ -35,3 +35,5 @@
 /tests/Support/_generated/.gitignore
 /tests/_output/.gitignore
 /tests/Support/Data/.gitkeep
+
+.twig-cs-fixer.cache

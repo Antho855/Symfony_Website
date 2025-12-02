@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Housing;
 
+use App\Factory\HousingFactory;
 use App\Tests\Support\ControllerTester;
 
 final class IndexCest
@@ -17,5 +18,13 @@ final class IndexCest
         $I->see('Pas de logements');
     }
 
+    public function housingListContainsRightNumberOfItems(ControllerTester $I): void
+    {
+        HousingFactory::createMany(3);
+
+        $I->amOnPage('/housing');
+        $I->seeResponseCodeIs(200);
+        $I->seeNumberOfElements('.row a[href*="/housing/"]', 3);
+    }
 
 }

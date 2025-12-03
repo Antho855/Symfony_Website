@@ -36,4 +36,28 @@ final class ShowCest
             $I->assertEquals($expectedText, trim($I->grabTextFrom($selector)));
         }
     }
+
+    public function showPageDisplaysOwnerInfo(ControllerTester $I): void
+    {
+        $owner = UserFactory::createOne([
+            'firstName' => 'Jean',
+            'lastName' => 'Dupont',
+            'university' => 'IUT Lens',
+        ]);
+        $housing = HousingFactory::createOne([
+            'owner' => $owner,
+        ]);
+
+        $I->amOnPage('/housing/'.$housing->getId());
+
+        $expectedData = [
+            '.card-text span.fw-bold' => 'Jean DUPONT',
+        ];
+
+        foreach ($expectedData as $selector => $expectedText) {
+            $I->assertEquals($expectedText, trim($I->grabTextFrom($selector)));
+        }
+
+        $I->assertStringContainsString('Université : IUT Lens', $I->grabTextFrom('.card-text'));
+    }
 }

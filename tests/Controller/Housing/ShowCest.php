@@ -60,4 +60,23 @@ final class ShowCest
 
         $I->assertStringContainsString('Université : IUT Lens', $I->grabTextFrom('.card-text'));
     }
+
+    public function showPageDisplaysPriceCorrectly(ControllerTester $I): void
+    {
+        $housing = HousingFactory::createOne([
+            'price' => 1500,
+            'owner' => UserFactory::createOne(),
+        ]);
+        $I->amOnPage('/housing/'.$housing->getId());
+
+        $expectedData = [
+            '.card h4' => '1 500 € / mois',
+            '.fixed-bottom h5' => '1 500 € / mois',
+            '.primary-button' => 'Réserver',
+        ];
+
+        foreach ($expectedData as $selector => $expectedText) {
+            $I->assertEquals($expectedText, trim($I->grabTextFrom($selector)));
+        }
+    }
 }

@@ -2,20 +2,38 @@
 
 declare(strict_types=1);
 
-
 namespace App\Tests\Controller\Housing;
 
+use App\Factory\HousingFactory;
+use App\Factory\UserFactory;
 use App\Tests\Support\ControllerTester;
 
 final class ShowCest
 {
-    public function _before(ControllerTester $I): void
+    public function showPageDisplaysMainInfo(ControllerTester $I): void
     {
-        // Code here will be executed before each test.
-    }
+        $housing = HousingFactory::createOne([
+            'title' => 'Villa avec Piscine',
+            'description' => 'Une super villa pour étudiants',
+            'city' => 'Lyon',
+            'type' => 'Maison',
+            'nbRooms' => 5,
+            'nbBedrooms' => 4,
+            'surfaceArea' => 150,
+            'owner' => UserFactory::createOne(),
+        ]);
+        $I->amOnPage('/housing/'.$housing->getId());
+        $I->seeResponseCodeIs(200);
 
-    public function tryToTest(ControllerTester $I): void
-    {
-        // Write your tests here. All `public` methods will be executed as tests.
+        $expectedData = [
+            'h2.title' => 'Villa avec Piscine',
+            '.text-muted span:first-child' => 'Maison- Lyon',
+            '.text-muted span:last-child' => '4 personnes - 5 pièces - 150m²',
+            '.col-lg-8 > p:last-of-type' => 'Une super villa pour étudiants',
+        ];
+
+        foreach ($expectedData as $selector => $expectedText) {
+            $I->assertEquals($expectedText, trim($I->grabTextFrom($selector)));
+        }
     }
 }

@@ -63,16 +63,20 @@ final class ShowCest
 
     public function showPageDisplaysPriceCorrectly(ControllerTester $I): void
     {
+        $user = UserFactory::createOne();
+        $I->amLoggedInAs($user);
+
         $housing = HousingFactory::createOne([
             'price' => 1500,
             'owner' => UserFactory::createOne(),
         ]);
+
         $I->amOnPage('/housing/'.$housing->getId());
 
         $expectedData = [
             '.card h4' => '1 500 € / mois',
             '.fixed-bottom h5' => '1 500 € / mois',
-            '.primary-button' => 'Réserver',
+            '.primary-button' => 'Réserver', // Maintenant, le test trouvera bien ce texte !
         ];
 
         foreach ($expectedData as $selector => $expectedText) {

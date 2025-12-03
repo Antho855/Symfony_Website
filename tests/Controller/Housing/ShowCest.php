@@ -79,4 +79,14 @@ final class ShowCest
             $I->assertEquals($expectedText, trim($I->grabTextFrom($selector)));
         }
     }
+
+    public function carouselIsPresent(ControllerTester $I): void
+    {
+        $housing = HousingFactory::createOne([
+            'owner' => UserFactory::createOne(),
+        ]);
+        $I->amOnPage('/housing/'.$housing->getId());
+
+        $I->seeElement('#housingCarousel_'.$housing->getId());
+    }
 }

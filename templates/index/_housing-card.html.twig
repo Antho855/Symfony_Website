@@ -1,0 +1,26 @@
+<a href="{{ path('app_housing_show', {id: housing.id}) }}" class="container flex-shrink-0 text-reset text-decoration-none pointer-event" style="width: 200px;">
+    <div class="position-relative mb-1">
+        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+             class="rounded-3" alt="Appartement" style="width: 200px; height: 125px; object-fit: cover;">
+    </div>
+
+    <div class="px-0 py-1">
+        <h6 class="fw-semibold mb-1">{{ housing.title }} • {{ housing.nbRooms }} pièces • {{ housing.city }}</h6>
+        <p class="text-muted mb-1 small fw-medium">{{ housing.price }} € / Mois</p>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="font-weight-bold small d-flex align-items-center gap-1 text-muted fw-medium">
+                <img src="{{ asset('review-star.svg') }}" alt="Logo étoile"> 4.6
+            </span>
+
+            <div>
+                <div class="d-inline-flex align-items-center justify-content-center border rounded icon-box text-secondary ml-2">
+                    <i class="fa-solid fa-soap"></i>
+                </div>
+                <div class="d-inline-flex align-items-center justify-content-center border rounded icon-box text-secondary ml-2">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</a>

@@ -13,11 +13,32 @@ class HousingFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         HousingFactory::createMany(
-            5,
+            20,
             static function () {
                 return [
                     'owner' => UserFactory::random(),
                     'status' => 'Disponible',
+                    'city' => 'Paris',
+                ];
+            }
+        );
+        HousingFactory::createMany(
+            20,
+            static function () {
+                return [
+                    'owner' => UserFactory::random(),
+                    'status' => 'Disponible',
+                    'city' => 'Reims',
+                ];
+            }
+        );
+        HousingFactory::createMany(
+            20,
+            static function () {
+                return [
+                    'owner' => UserFactory::random(),
+                    'status' => 'Disponible',
+                    'city' => 'Lyon',
                 ];
             }
         );

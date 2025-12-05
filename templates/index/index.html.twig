@@ -6,9 +6,13 @@
         <div>
             <h1 class="title text-primary">CoLive - Partage ton espace, allège tes loyers, enrichis ton expérience.</h1>
             <p class="text-muted">CoLive est la plateforme pensée pour les étudiants en alternance qui jonglent entre deux villes. Trouvez facilement une colocation, proposez votre espace et connectez-vous avec d’autres étudiants pour partager les loyers et vivre une expérience plus conviviale.</p>
-            <button class="primary-button">Découvrir les avis</button>
+            <button class="primary-button">Découvrir les offres</button>
         </div>
         <img src="{{ asset('header-image.png') }}" alt="Image de presentation" class="d-none d-lg-block h-75 object-fit-contain" />
+
     </div>
 </header>
+{% for city, housing_city_list in recommendation_lists %}
+    {{ include('index/_recommendation.html.twig', {housing_city_list: housing_city_list, city: city}) }}
+{% endfor %}
 {% endblock %}

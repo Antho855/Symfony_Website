@@ -1,0 +1,6 @@
+<h3 class="title mb-3 mt-3">Espace de co-living • {{ city }}</h3>
+<div class="d-flex overflow-x-auto gap-3">
+    {% for housing in housing_city_list %}
+        {{ include('index/_housing-card.html.twig', {housing: housing}) }}
+    {% endfor %}
+</div>

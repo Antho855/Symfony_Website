@@ -16,6 +16,27 @@ class HousingRepository extends ServiceEntityRepository
         parent::__construct($registry, Housing::class);
     }
 
+    public function findRecommendation(array $cities)
+    {
+        $results = [];
+
+        foreach ($cities as $city) {
+            $cityResults = $this->createQueryBuilder('h')
+                ->where('h.city = :city')
+                ->setParameter('city', $city)
+                ->orderBy('h.id', 'DESC')
+                ->setMaxResults(15)
+                ->getQuery()
+                ->getResult();
+
+            if (!empty($cityResults)) {
+                $results[$city] = $cityResults;
+            }
+        }
+
+        return $results;
+    }
+
     //    /**
     //     * @return Housing[] Returns an array of Housing objects
     //     */

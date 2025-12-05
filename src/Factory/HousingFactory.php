@@ -33,7 +33,7 @@ final class HousingFactory extends PersistentProxyObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        $nbRoom = self::faker()->randomNumber(2);
+        $nbRoom = self::faker()->randomNumber(1);
         $nbBedroom = self::faker()->numberBetween(1, $nbRoom);
 
         return [
@@ -44,7 +44,7 @@ final class HousingFactory extends PersistentProxyObjectFactory
             'nbBedrooms' => $nbBedroom,
             'nbRooms' => $nbRoom,
             'postalCode' => self::faker()->postcode(),
-            'price' => self::faker()->randomFloat(),
+            'price' => self::faker()->randomFloat(2, 200, 1000),
             'status' => self::faker()->Word(),
             'surfaceArea' => self::faker()->randomFloat(2, 1),
             'title' => self::faker()->word(),

@@ -42,7 +42,6 @@ class HousingFixtures extends Fixture implements DependentFixtureInterface
                 ];
             }
         );
-
     }
 
     public function getDependencies(): array

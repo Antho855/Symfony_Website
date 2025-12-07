@@ -4,33 +4,34 @@
 
 {% block main %}
     <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6 text-center">
-                <div class="mb-4">
-                    <div
-                        class="rounded-circle bg-secondary d-flex align-items-center justify-content-center"
-                        style="width:150px; height:150px; margin:0 auto;"
-                    >
-                        <i class="bi bi-person text-white" style="font-size:60px;"></i>
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center">
+                <div class="rounded-circle overflow-hidden mx-auto"
+                     style="width:150px; height:150px; background:#ccc;">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h3 class="fw-bold">{{ user.firstName }} {{ user.lastName }}</h3>
+                <p class="mb-1">{{ user.university }}</p>
+                <p class="mb-1">{{ user.educationLevel }}</p>
+            </div>
+            <div class="col-md-5">
+                <div class="d-flex">
+                    <div class="border-end border-2 pe-4"></div>
+                    <div class="ps-4">
+                        <h4 class="fw-bold">Me contacter</h4>
+                        <p class="mb-1"><strong>Téléphone :</strong> {{ user.phone }}</p>
+                        <p class="mb-1"><strong>Email :</strong> {{ user.email }}</p>
                     </div>
                 </div>
-                <h2 class="fw-bold">{{ user.firstName }} {{ user.lastName }}</h2>
-                <p><strong>Email :</strong> {{ user.email }}</p>
-                <p><strong>Téléphone :</strong> {{ user.phone }}</p>
-                <p><strong>Université :</strong> {{ user.university }}</p>
-                <p><strong>Niveau d'étude :</strong> {{ user.educationLevel }}</p>
-                {% if user.bio %}
-                    <p class="mt-3"><strong>Bio :</strong> {{ user.bio }}</p>
-                {% endif %}
-                <p>
-                    <strong>Statut vérifié :</strong>
-                    {% if user.verifStatus %}
-                        <span class="text-success fw-bold">Vérifié</span>
-                    {% else %}
-                        <span class="text-danger fw-bold">Non vérifié</span>
-                    {% endif %}
-                </p>
-
+            </div>
+        </div>
+        <div class="row mt-4 mb-4">
+            <div class="col-12">
+                <div class="border rounded-5  p-4">
+                    <h4 class="fw-bold">Bio</h4>
+                    <p class="mt-3">{{ user.bio }}</p>
+                </div>
             </div>
         </div>
     </div>

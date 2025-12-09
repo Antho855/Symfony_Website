@@ -4,55 +4,37 @@
 
 {% block main %}
     <div class="container mt-5 mb-5">
-
-        <!-- BLOC PHOTO + INFOS + CONTACT -->
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-center gap-4">
-
-            <!-- PHOTO -->
             <div class="d-flex justify-content-center">
                 <div class="rounded-circle overflow-hidden"
                      style="width:150px; height:150px; background:#ccc;">
                 </div>
             </div>
-
-            <!-- INFOS UTILISATEUR -->
             <div class="d-flex flex-column text-center text-md-start">
                 <h3 class="fw-bold">{{ user.firstName }} {{ user.lastName }}</h3>
                 <p class="mb-1">{{ user.university }}</p>
                 <p class="mb-1">({{ user.educationLevel }})</p>
             </div>
-
-            <!-- SÉPARATEUR (visible seulement en desktop) -->
             <div class="d-none d-md-flex align-self-stretch">
                 <div class="border-end border-2 mx-3"></div>
             </div>
-
-            <!-- CONTACT -->
             <div class="d-flex flex-column text-center text-md-start">
                 <h4 class="fw-bold">Me contacter</h4>
                 <p class="mb-1"><strong>Téléphone :</strong> {{ user.phone }}</p>
                 <p class="mb-1"><strong>Email :</strong> {{ user.email }}</p>
             </div>
-
         </div>
-
-        <!-- BIO -->
         <div class="mt-4">
             <div class="border rounded-5 p-4">
                 <h4 class="fw-bold">Biographie</h4>
                 <p class="mt-3">{{ user.bio }}</p>
             </div>
         </div>
-
-        <!-- FAVORIS -->
         <div class="mt-4">
             <div class="p-4">
                 <h4 class="fw-bold">Mes favoris</h4>
                 <p class="mt-3">Pas de favoris</p>
             </div>
         </div>
-
     </div>
-
-
 {% endblock %}

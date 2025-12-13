@@ -20,7 +20,7 @@ final class HousingController extends AbstractController
         ]);
     }
 
-    #[Route('/housing/{id}', name: 'app_housing_show')]
+    #[Route('/housing/{id}', name: 'app_housing_show', requirements: ['id' => '\d+'])]
     public function show(Housing $housing): Response
     {
         return $this->render('housing/show.html.twig', ['housing' => $housing]);

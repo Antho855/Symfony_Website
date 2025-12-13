@@ -22,7 +22,25 @@
                         <img src="{{ asset('colive-logo.svg') }}" class="img-fluid" style="max-width:35%;" alt="Colive logo">
                         <a class="navbar-brand title text-primary" href="/">Colive</a>
                     </div>
-                    <button class="primary-button">Se connecter</button>
+                    <div class="d-flex align-items-center d-lg-none">
+                        <button class="primary-button me-2">Se connecter</button>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav p-1">
+                            <form action="{{ path('app_housing') }}" class="d-flex" role="search">
+                                <input class="form-control" type="search" placeholder="Rechercher ?" aria-label="Search" name="search" value="{{ search|default('') }}">
+                                <button class="btn" type="submit">
+                                    <span class="material-symbols-outlined">search</span>
+                                </button>
+                            </form>
+                        </ul>
+                        <div class="ms-auto d-none d-lg-block">
+                            <button class="primary-button">Se connecter</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         {% endblock %}

@@ -6,17 +6,19 @@ use App\Entity\Housing;
 use App\Repository\HousingRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class HousingController extends AbstractController
 {
     #[Route('/housing', name: 'app_housing')]
-    public function index(HousingRepository $housingRepository): Response
+    public function index(HousingRepository $housingRepository, #[MapQueryParameter] ?string $search): Response
     {
-        $housings = $housingRepository->findBy([], ['title' => 'DESC']);
+        $housings = $housingRepository->search($search);
 
         return $this->render('housing/index.html.twig', [
             'housings' => $housings,
+            'search' => $search,
         ]);
     }
 

@@ -12,13 +12,18 @@ use Symfony\Component\Routing\Attribute\Route;
 final class HousingController extends AbstractController
 {
     #[Route('/housing', name: 'app_housing')]
-    public function index(HousingRepository $housingRepository, #[MapQueryParameter] ?string $search): Response
+    public function index(HousingRepository $housingRepository,
+                          #[MapQueryParameter] ?string $search,
+                          #[MapQueryParameter] ?string $sort,
+                          #[MapQueryParameter] ?string $order): Response
     {
-        $housings = $housingRepository->search($search);
+        $housings = $housingRepository->search($search, $sort, $order ?? 'ASC');
 
         return $this->render('housing/index.html.twig', [
             'housings' => $housings,
             'search' => $search,
+            'sort' => $sort ?? '',
+            'order' => $order ?? 'ASC',
         ]);
     }
 

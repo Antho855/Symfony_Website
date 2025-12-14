@@ -15,6 +15,8 @@
         {% endblock %}
     </head>
     <body>
+    {% set sort   = app.request.query.get('sort') %}
+    {% set order  = app.request.query.get('order', 'ASC') %}
         {% block navbar %}
             <div class="navbar navbar-light bg-light">
                 <div class="container">
@@ -36,6 +38,18 @@
                         <ul class="navbar-nav p-1">
                             <form action="{{ path('app_housing') }}" class="d-flex" role="search">
                                 <input class="form-control" type="search" placeholder="Rechercher ?" aria-label="Search" name="search" value="{{ search|default('') }}">
+
+                                <select name="sort" class="form-select form-select-sm">
+                                    <option value="">Tri par défaut</option>
+                                    <option value="price" {{ sort == 'price' ? 'selected' : '' }}>Prix</option>
+                                    <option value="nbPlace" {{ sort == 'nbPlace' ? 'selected' : '' }}>Nombre de personnes</option>
+                                </select>
+
+                                <select name="order" class="form-select form-select-sm">
+                                    <option value="ASC" {{ order == 'ASC' ? 'selected' : '' }}>↑</option>
+                                    <option value="DESC" {{ order == 'DESC' ? 'selected' : '' }}>↓</option>
+                                </select>
+
                                 <button class="btn" type="submit">
                                     <span class="material-symbols-outlined">search</span>
                                 </button>

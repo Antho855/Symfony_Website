@@ -16,7 +16,7 @@ class HousingRepository extends ServiceEntityRepository
         parent::__construct($registry, Housing::class);
     }
 
-    public function findRecommendation(array $cities)
+    public function findRecommendation(array $cities): array
     {
         $results = [];
 
@@ -35,6 +35,39 @@ class HousingRepository extends ServiceEntityRepository
         }
 
         return $results;
+    }
+
+    public function search(?string $search,
+                            ?string $sort,
+                            string $order = 'ASC'): array
+    {
+        $qb = $this->createQueryBuilder('h')
+            ->leftJoin('h.photos', 'p')
+            ->addSelect('p');
+
+        if (!empty($search)) {
+            $qb->where('h.type LIKE :search')
+                ->orWhere('h.city like :search')
+                ->setParameter('search', "%$search%");
+        }
+
+        $order = strtoupper($order) === 'DESC' ? 'DESC' : 'ASC';
+        $sorts = ['price', 'nbPlace'];
+        $sort = in_array($sort, $sorts, true) ? $sort : null;
+
+        if ($sort === 'price') {
+            $qb->orderBy('h.price', $order);
+
+        } elseif ($sort === 'nbPlace') {
+            $qb->orderBy('h.nbBedrooms', $order);
+
+        } else {
+            $qb->orderBy('h.city', 'ASC');
+        }
+
+        $query = $qb->getQuery();
+
+        return $query->execute();
     }
 
     //    /**

@@ -37,12 +37,12 @@
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav p-1">
                             <form action="{{ path('app_housing') }}" class="d-flex gap-1" role="search">
-                                <input class="form-control flex-grow-1" type="search" placeholder="Rechercher ?" aria-label="Search" name="search" value="{{ search|default('') }}">
+                                <input class="form-control flex-grow-1 me-2" type="search" placeholder="Rechercher ?" aria-label="Search" name="search" value="{{ search|default('') }}">
 
-                                <select name="sort" class="form-select-sm form-select flex-grow-1">
-                                    <option value="">Tri par défaut</option>
+                                <select name="sort" class="form-select me-2" style="max-width: 130px;">
+                                    <option value="">Défaut</option>
                                     <option value="price" {{ sort == 'price' ? 'selected' : '' }}>Prix</option>
-                                    <option value="nbPlace" {{ sort == 'nbPlace' ? 'selected' : '' }}>Nombre de personnes</option>
+                                    <option value="nbPlace" {{ sort == 'nbPlace' ? 'selected' : '' }}>Personnes</option>
                                 </select>
 
                                 <select name="order" class="form-select-sm form-select flex-shrink-0 w-auto">

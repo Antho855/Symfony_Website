@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\User;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 
 /**
@@ -17,7 +18,7 @@ final class UserFactory extends PersistentProxyObjectFactory
      *
      * @todo inject services if required
      */
-    public function __construct()
+    public function __construct(private ?UserPasswordHasherInterface $passwordHasher = null)
     {
         parent::__construct();
         $this->transliterator = \Transliterator::create('Any-Latin; Latin-ASCII');
@@ -47,7 +48,7 @@ final class UserFactory extends PersistentProxyObjectFactory
                 $this->normalizeName($lastname).'@'.self::faker()->domainName(),
             'firstName' => $firstname,
             'lastName' => $lastname,
-            'password' => self::faker()->password(),
+            'password' => 'test',
             'phone' => self::faker()->phoneNumber(),
             'photo' => self::faker()->word(),
             'roles' => [],
@@ -63,7 +64,11 @@ final class UserFactory extends PersistentProxyObjectFactory
     protected function initialize(): static
     {
         return $this
-            // ->afterInstantiate(function(User $user): void {})
+            ->afterInstantiate(function (User $user) {
+                if (null !== $this->passwordHasher) {
+                    $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()));
+                }
+            })
         ;
     }
 

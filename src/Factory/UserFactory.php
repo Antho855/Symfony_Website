@@ -47,10 +47,10 @@ final class UserFactory extends PersistentProxyObjectFactory
                 $this->normalizeName($lastname).'@'.self::faker()->domainName(),
             'firstName' => $firstname,
             'lastName' => $lastname,
-            'password' => self::faker()->sha256(),
+            'password' => self::faker()->password(),
             'phone' => self::faker()->phoneNumber(),
             'photo' => self::faker()->word(),
-            'role' => self::faker()->word(),
+            'roles' => [],
             'university' => self::faker()->city(),
             'verifStatus' => self::faker()->boolean(20),
         ];

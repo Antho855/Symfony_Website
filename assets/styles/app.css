@@ -44,6 +44,11 @@
     font-weight: 600;
 }
 
+.tri {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
 /*Twig view : index/index.html.twig */
 .full-width-breakout {
     width: 100vw;
@@ -60,3 +65,4 @@
 .carousel-housing{
     max-width: 1000px;
 }
+

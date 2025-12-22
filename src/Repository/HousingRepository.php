@@ -37,10 +37,11 @@ class HousingRepository extends ServiceEntityRepository
         return $results;
     }
 
-    public function search(?string $search,
-                            ?string $sort,
-                            string $order = 'ASC'): array
-    {
+    public function search(
+        ?string $search,
+        ?string $sort,
+        string $order = 'ASC'
+    ): array {
         $qb = $this->createQueryBuilder('h')
             ->leftJoin('h.photos', 'p')
             ->addSelect('p');

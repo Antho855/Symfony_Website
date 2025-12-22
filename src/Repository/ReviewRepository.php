@@ -16,6 +16,15 @@ class ReviewRepository extends ServiceEntityRepository
         parent::__construct($registry, Review::class);
     }
 
+    public function findRandomReviews() : array
+    {
+        return $this->createQueryBuilder('r')
+            ->setMaxResults(15)
+            ->where('r.rating > 3.5')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Review[] Returns an array of Review objects
     //     */

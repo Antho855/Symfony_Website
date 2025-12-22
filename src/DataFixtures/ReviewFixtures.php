@@ -2,16 +2,22 @@
 
 namespace App\DataFixtures;
 
+use App\Factory\ReviewFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class ReviewFixtures extends Fixture
+class ReviewFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        // $product = new Product();
-        // $manager->persist($product);
+        ReviewFactory::createMany(10);
+    }
 
-        $manager->flush();
+    public function getDependencies(): array
+    {
+        return [
+            ReservationFixtures::class,
+        ];
     }
 }

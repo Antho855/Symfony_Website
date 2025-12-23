@@ -4,17 +4,23 @@
 {% form_theme form 'bootstrap_5_layout.html.twig' %}
 
 {% block main %}
-    {{ form_start(form) }}
-    {{ form_row(form.firstName, {label: 'Prénom'}) }}
-    {{ form_row(form.lastName, {label: 'Nom'}) }}
-    {{ form_row(form.email, {label: 'Email'}) }}
-    {{ form_row(form.phone, {label: 'N° Tel'}) }}
-    {{ form_row(form.university, {label: 'Université'}) }}
-    {{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}
-    {{ form_row(form.bio, {label: 'Biographie'}) }}
+    <div class="mx-auto mb-4 col-12 col-md-10">
+        <h1 class="my-4">
+            Édition de {{ user.lastname }}, {{ user.firstname }}
+        </h1>
 
-    <input class="btn btn-primary w-100"
-           type="submit" placeholder="Modifier"
-           value="Modifier"/>
-    {{ form_end(form) }}
+        {{ form_start(form) }}
+        {{ form_row(form.firstName, {label: 'Prénom'}) }}
+        {{ form_row(form.lastName, {label: 'Nom'}) }}
+        {{ form_row(form.email, {label: 'Email'}) }}
+        {{ form_row(form.phone, {label: 'N° Tel'}) }}
+        {{ form_row(form.university, {label: 'Université'}) }}
+        {{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}
+        {{ form_row(form.bio, {label: 'Biographie'}) }}
+
+        <input class="btn btn-primary w-100"
+               type="submit" placeholder="Modifier"
+               value="Modifier"/>
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

@@ -4,6 +4,10 @@ namespace App\Form;
 
 use App\Entity\User;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\TelType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -12,16 +16,44 @@ class UserType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('lastName')
-            ->add('firstName')
-            ->add('email')
+            ->add('lastName', TextType::class, [
+                    'empty_data' => '',
+                    'trim' => false,
+                ]
+            )
+            ->add('firstName', TextType::class, [
+                    'empty_data' => '',
+                    'trim' => false,
+                ]
+            )
+            ->add('email', EmailType::class, [
+                    'empty_data' => '',
+                    'trim' => false,
+                ]
+            )
             ->add('password')
             ->add('role')
             ->add('photo')
-            ->add('bio')
-            ->add('phone')
-            ->add('university')
-            ->add('educationLevel')
+            ->add('bio', TextareaType::class, [
+                    'empty_data' => '',
+                    'trim' => false,
+                ]
+            )
+            ->add('phone', TelType::class, [
+                    'empty_data' => '',
+                    'trim' => false,
+                ]
+            )
+            ->add('university', TextType::class, [
+                    'empty_data' => '',
+                    'trim' => false,
+                ]
+            )
+            ->add('educationLevel', TextType::class, [
+                    'empty_data' => '',
+                    'trim' => false,
+                ]
+            )
             ->add('verifStatus')
         ;
     }

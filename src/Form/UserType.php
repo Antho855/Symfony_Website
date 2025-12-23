@@ -37,6 +37,10 @@ class UserType extends AbstractType
             ->add('bio', TextareaType::class, [
                     'empty_data' => '',
                     'trim' => false,
+                    'required' => false,
+                    'attr' => [
+                        'rows' => 4,
+                    ],
                 ]
             )
             ->add('phone', TelType::class, [

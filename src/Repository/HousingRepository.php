@@ -20,27 +20,29 @@ class HousingRepository extends ServiceEntityRepository
     {
         $results = [];
 
-        foreach ($cities as $city) {
-            $cityResults = $this->createQueryBuilder('h')
-                ->where('h.city = :city')
-                ->setParameter('city', $city)
-                ->orderBy('h.id', 'DESC')
-                ->setMaxResults(15)
-                ->getQuery()
-                ->getResult();
 
-            if (!empty($cityResults)) {
-                $results[$city] = $cityResults;
+        $allResults = $this->createQueryBuilder('h')
+            ->where('h.city IN (:cities)')
+            ->setParameter('cities', $cities)
+            ->getQuery()
+            ->getResult();
+
+        foreach ($allResults as $housing) {
+            $city = $housing->getCity();
+
+            if (!isset($results[$city]) || count($results[$city]) < 15) {
+                $results[$city][] = $housing;
             }
         }
 
         return $results;
     }
 
-    public function search(?string $search,
-                            ?string $sort,
-                            string $order = 'ASC'): array
-    {
+    public function search(
+        ?string $search,
+        ?string $sort,
+        string $order = 'ASC'
+    ): array {
         $qb = $this->createQueryBuilder('h')
             ->leftJoin('h.photos', 'p')
             ->addSelect('p');

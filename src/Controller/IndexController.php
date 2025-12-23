@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\HousingRepository;
+use App\Repository\ReviewRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -10,12 +11,15 @@ use Symfony\Component\Routing\Attribute\Route;
 final class IndexController extends AbstractController
 {
     #[Route('/', name: 'app_index')]
-    public function index(HousingRepository $housingRepository): Response
+    public function index(HousingRepository $housingRepository, ReviewRepository $reviewRepository): Response
     {
-        $recommandationLists = $housingRepository->findRecommendation(['Paris', 'Reims', 'Lyon']);
+        $recommandationsLists = $housingRepository->findRecommendation(['Paris', 'Reims', 'Lyon']);
+
+        $reviews = $reviewRepository->findRandomReviews();
 
         return $this->render('index/index.html.twig', [
-            'recommendation_lists' => $recommandationLists,
+            'recommendations_lists' => $recommandationsLists,
+            'reviews' => $reviews,
         ]);
     }
 }

@@ -16,4 +16,11 @@ final class UserController extends AbstractController
             'user' => $user,
         ]);
     }
+
+
+    #[Route('/user/{id<\d+>}/update')]
+    public function update(): Response
+    {
+
+    }
 }

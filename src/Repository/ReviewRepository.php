@@ -19,6 +19,10 @@ class ReviewRepository extends ServiceEntityRepository
     public function findRandomReviews() : array
     {
         return $this->createQueryBuilder('r')
+            ->join('r.reservation', 'rs')
+            ->join('rs.housing', 'h')
+            ->join('rs.user', 'u')
+            ->addSelect('rs', 'u', 'h')
             ->setMaxResults(15)
             ->where('r.rating > 3.5')
             ->getQuery()

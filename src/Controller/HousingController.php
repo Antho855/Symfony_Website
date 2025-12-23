@@ -13,9 +13,9 @@ final class HousingController extends AbstractController
 {
     #[Route('/housing', name: 'app_housing')]
     public function index(HousingRepository $housingRepository,
-                          #[MapQueryParameter] ?string $search,
-                          #[MapQueryParameter] ?string $sort,
-                          #[MapQueryParameter] ?string $order): Response
+        #[MapQueryParameter] ?string $search,
+        #[MapQueryParameter] ?string $sort,
+        #[MapQueryParameter] ?string $order): Response
     {
         $housings = $housingRepository->search($search, $sort, $order ?? 'ASC');
 

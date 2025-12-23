@@ -20,7 +20,6 @@ class HousingRepository extends ServiceEntityRepository
     {
         $results = [];
 
-
         $allResults = $this->createQueryBuilder('h')
             ->where('h.city IN (:cities)')
             ->setParameter('cities', $cities)
@@ -41,7 +40,7 @@ class HousingRepository extends ServiceEntityRepository
     public function search(
         ?string $search,
         ?string $sort,
-        string $order = 'ASC'
+        string $order = 'ASC',
     ): array {
         $qb = $this->createQueryBuilder('h')
             ->leftJoin('h.photos', 'p')
@@ -53,16 +52,14 @@ class HousingRepository extends ServiceEntityRepository
                 ->setParameter('search', "%$search%");
         }
 
-        $order = strtoupper($order) === 'DESC' ? 'DESC' : 'ASC';
+        $order = 'DESC' === strtoupper($order) ? 'DESC' : 'ASC';
         $sorts = ['price', 'nbPlace'];
         $sort = in_array($sort, $sorts, true) ? $sort : null;
 
-        if ($sort === 'price') {
+        if ('price' === $sort) {
             $qb->orderBy('h.price', $order);
-
-        } elseif ($sort === 'nbPlace') {
+        } elseif ('nbPlace' === $sort) {
             $qb->orderBy('h.nbBedrooms', $order);
-
         } else {
             $qb->orderBy('h.city', 'ASC');
         }

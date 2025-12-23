@@ -20,7 +20,6 @@ final class UserController extends AbstractController
         ]);
     }
 
-
     #[Route('/user/{id<\d+>}/update')]
     public function update(
         User $user,
@@ -32,12 +31,13 @@ final class UserController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+
             return $this->redirectToRoute('app_user', ['id' => $user->getId()]);
         }
+
         return $this->render('user/update.html.twig', [
             'form' => $form,
             'user' => $user,
         ]);
-
     }
 }

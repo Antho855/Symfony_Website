@@ -17,48 +17,48 @@ class UserType extends AbstractType
     {
         $builder
             ->add('lastName', TextType::class, [
-                    'empty_data' => '',
-                    'trim' => false,
-                ]
+                'empty_data' => '',
+                'trim' => false,
+            ]
             )
             ->add('firstName', TextType::class, [
-                    'empty_data' => '',
-                    'trim' => false,
-                ]
+                'empty_data' => '',
+                'trim' => false,
+            ]
             )
             ->add('email', EmailType::class, [
-                    'empty_data' => '',
-                    'trim' => false,
-                ]
+                'empty_data' => '',
+                'trim' => false,
+            ]
             )
-            #->add('password')
-            #->add('role')
-            #->add('photo')
+            // ->add('password')
+            // ->add('role')
+            // ->add('photo')
             ->add('bio', TextareaType::class, [
-                    'empty_data' => '',
-                    'trim' => false,
-                    'required' => false,
-                    'attr' => [
-                        'rows' => 4,
-                    ],
-                ]
+                'empty_data' => '',
+                'trim' => false,
+                'required' => false,
+                'attr' => [
+                    'rows' => 4,
+                ],
+            ]
             )
             ->add('phone', TelType::class, [
-                    'empty_data' => '',
-                    'trim' => false,
-                ]
+                'empty_data' => '',
+                'trim' => false,
+            ]
             )
             ->add('university', TextType::class, [
-                    'empty_data' => '',
-                    'trim' => false,
-                ]
+                'empty_data' => '',
+                'trim' => false,
+            ]
             )
             ->add('educationLevel', TextType::class, [
-                    'empty_data' => '',
-                    'trim' => false,
-                ]
+                'empty_data' => '',
+                'trim' => false,
+            ]
             )
-            #->add('verifStatus')
+            // ->add('verifStatus')
         ;
     }
 

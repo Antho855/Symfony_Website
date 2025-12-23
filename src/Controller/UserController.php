@@ -34,7 +34,7 @@ final class UserController extends AbstractController
             $entityManager->flush();
             return $this->redirectToRoute('app_user', ['id' => $user->getId()]);
         }
-        return $this->render('contact/update.html.twig', [
+        return $this->render('user/update.html.twig', [
             'form' => $form,
             'user' => $user,
         ]);

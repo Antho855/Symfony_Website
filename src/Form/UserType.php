@@ -31,9 +31,9 @@ class UserType extends AbstractType
                     'trim' => false,
                 ]
             )
-            ->add('password')
-            ->add('role')
-            ->add('photo')
+            #->add('password')
+            #->add('role')
+            #->add('photo')
             ->add('bio', TextareaType::class, [
                     'empty_data' => '',
                     'trim' => false,
@@ -54,7 +54,7 @@ class UserType extends AbstractType
                     'trim' => false,
                 ]
             )
-            ->add('verifStatus')
+            #->add('verifStatus')
         ;
     }
 

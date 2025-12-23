@@ -10,15 +10,21 @@
         </h1>
 
         {{ form_start(form) }}
-        {{ form_row(form.firstName, {label: 'Prénom'}) }}
-        {{ form_row(form.lastName, {label: 'Nom'}) }}
+        <div class="row">
+            <div class="col-md-6">
+                {{ form_row(form.firstName, { label: 'Prénom' }) }}
+            </div>
+            <div class="col-md-6">
+                {{ form_row(form.lastName, { label: 'Nom' }) }}
+            </div>
+        </div>
         {{ form_row(form.email, {label: 'Email'}) }}
         {{ form_row(form.phone, {label: 'N° Tel'}) }}
         {{ form_row(form.university, {label: 'Université'}) }}
         {{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}
         {{ form_row(form.bio, {label: 'Biographie'}) }}
 
-        <input class="btn btn-primary w-100"
+        <input class="primary-button w-100"
                type="submit" placeholder="Modifier"
                value="Modifier"/>
         {{ form_end(form) }}

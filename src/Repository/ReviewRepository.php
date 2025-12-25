@@ -16,7 +16,7 @@ class ReviewRepository extends ServiceEntityRepository
         parent::__construct($registry, Review::class);
     }
 
-    public function findRandomReviews() : array
+    public function findRandomReviews(): array
     {
         return $this->createQueryBuilder('r')
             ->join('r.reservation', 'rs')

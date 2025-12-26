@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Création d'un compte{% endblock %}
+
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block main %}
+    <div class="mx-auto mb-4 col-12 col-md-10">
+        <h1 class="my-4">
+            Création d'un compte
+        </h1>
+        {{ include('/user/_form.html.twig', {submit_label: 'Créer', form: form}, with_context: false) }}
+    </div>
+{% endblock %}

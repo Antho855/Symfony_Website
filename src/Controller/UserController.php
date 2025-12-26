@@ -40,4 +40,24 @@ final class UserController extends AbstractController
             'user' => $user,
         ]);
     }
+
+    #[Route('/user/create')]
+    public function create(
+        EntityManagerInterface $entityManager,
+        Request $request,
+    ): Response {
+        $contact = new User();
+        $form = $this->createForm(UserType::class, $contact);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($contact);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_user', ['id' => $contact->getId()]);
+        }
+
+        return $this->render('user/create.html.twig', [
+            'form' => $form,
+        ]);
+    }
 }

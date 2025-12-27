@@ -3,8 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Housing;
+use App\Form\HousingType;
 use App\Repository\HousingRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
@@ -31,5 +34,21 @@ final class HousingController extends AbstractController
     public function show(Housing $housing): Response
     {
         return $this->render('housing/show.html.twig', ['housing' => $housing]);
+    }
+
+    #[Route('/housing/create', name: 'app_housing_create', requirements: ['id' => '\d+'])]
+    public function create(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $housing = new Housing();
+        $form = $this->createForm(HousingType::class, $housing);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($housing);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
+        return $this->render('housing/create.html.twig', ['form' => $form]);
     }
 }

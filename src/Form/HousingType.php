@@ -24,10 +24,6 @@ class HousingType extends AbstractType
             ->add('address')
             ->add('city')
             ->add('postalCode')
-            ->add('owner', EntityType::class, [
-                'class' => User::class,
-                'choice_label' => 'id',
-            ])
         ;
     }
 

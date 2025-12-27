@@ -43,6 +43,8 @@ final class HousingController extends AbstractController
         $form = $this->createForm(HousingType::class, $housing);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $housing->setOwner($this->getUser());
+
             $entityManager->persist($housing);
             $entityManager->flush();
 

@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajout de votre logement{% endblock %}
+
+{% block main %}
+
+    {{ include('housing/_form.html.twig', {submit_label: 'Ajouter votre logement', form: form}, with_context: false) }}
+
+{% endblock %}
+

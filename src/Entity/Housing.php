@@ -70,6 +70,8 @@ class Housing
 
     public function __construct()
     {
+        $this->creationDate = new \DateTime();
+        $this->status = "Disponible";
         $this->photos = new ArrayCollection();
         $this->reservations = new ArrayCollection();
     }

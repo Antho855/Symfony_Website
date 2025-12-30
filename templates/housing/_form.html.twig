@@ -1,0 +1,52 @@
+{{ form_start(form) }}
+
+    {{ form_row(form.title, {
+        label: 'Titre de l\'annonce',
+        attr: {'placeholder': 'Ex: Superbe T3 au centre ville'}
+    }) }}
+
+<div class="row">
+    <div class="col-md-6">
+        {{ form_row(form.type, { label: 'Type de logement' }) }}
+    </div>
+    <div class="col-md-6">
+        {{ form_row(form.price, { label: 'Loyer mensuel (€)' }) }}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        {{ form_row(form.surfaceArea, { label: 'Surface (m²)' }) }}
+    </div>
+    <div class="col-md-4">
+        {{ form_row(form.nbRooms, { label: 'Nb. Pièces' }) }}
+    </div>
+    <div class="col-md-4">
+        {{ form_row(form.nbBedrooms, { label: 'Nb. Chambres' }) }}
+    </div>
+</div>
+
+    {{ form_row(form.address, {
+        label: 'Adresse complète',
+        attr: {'placeholder': 'Ex: 10 rue de la Paix'}
+    }) }}
+
+<div class="row">
+    <div class="col-md-5">
+        {{ form_row(form.postalCode, { label: 'Code Postal' }) }}
+    </div>
+    <div class="col-md-7">
+        {{ form_row(form.city, { label: 'Ville' }) }}
+    </div>
+</div>
+
+    {{ form_row(form.description, {
+        label: 'Description détaillée',
+        attr: {'rows': 6, 'placeholder': 'Décrivez les avantages de votre logement...'}
+    }) }}
+
+<input class="primary-button w-100 mt-4 py-2"
+       type="submit"
+       value="{{ submit_label|default('Créer le logement') }}"/>
+
+{{ form_end(form) }}

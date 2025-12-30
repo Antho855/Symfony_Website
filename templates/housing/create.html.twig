@@ -2,7 +2,15 @@
 
 {% block title %}Ajout de votre logement{% endblock %}
 
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
 {% block main %}
-    {{ include('housing/_form.html.twig', {submit_label: 'Ajouter votre logement', form: form}, with_context: false) }}
+    <div class="mx-auto mb-4 col-12 col-md-10">
+        <h1 class="my-4 text-center">
+            Ajout de votre logement
+        </h1>
+        {{ include('housing/_form.html.twig', {submit_label: 'Ajouter votre logement', form: form}, with_context: false) }}
+
+    </div>
 {% endblock %}
 

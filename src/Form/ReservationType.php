@@ -13,7 +13,7 @@ class ReservationType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('startDate', DateType::class, ['label' => 'Date de fin de séjour'])
+            ->add('startDate', DateType::class, ['label' => 'Date de début de séjour'])
             ->add('endDate', DateType::class, ['label' => 'Date de fin de séjour'])
         ;
     }

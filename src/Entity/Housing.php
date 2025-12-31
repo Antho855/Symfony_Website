@@ -65,7 +65,7 @@ class Housing
     /**
      * @var Collection<int, Reservation>
      */
-    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'housing')]
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'housing', cascade:['remove'], orphanRemoval: true)]
     private Collection $reservations;
 
     public function __construct()

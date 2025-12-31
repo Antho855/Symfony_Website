@@ -83,4 +83,35 @@ final class HousingController extends AbstractController
             ['form' => $form,
                 'housing' => $housing,]);
     }
+
+    #[Route('/housing/{id}/delete', requirements: ['id' => '\d+'])]
+    public function delete(Housing $housing, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        if ($housing->getOwner() !== $this->getUser()) {
+            return $this->redirectToRoute('app_housing');
+        }
+
+        $form = $this->createFormBuilder()
+            ->add('delete', SubmitType::class)
+            ->add('cancel', SubmitType::class)
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($housing);
+                $entityManager->flush();
+
+                return $this->redirectToRoute('app_housing');
+            }
+
+            return $this->redirectToRoute('app_housing');
+        }
+
+        return $this->render('housing/delete.html.twig',
+            ['housing' => $housing,
+                'form' => $form->createView(),
+            ]);
+    }
 }

@@ -67,6 +67,9 @@ final class HousingController extends AbstractController
     #[Route('//housing/{id}/update', name: 'app_housing_update', requirements: ['id' => '\d+'])]
     public function update(Housing $housing, Request $request, EntityManagerInterface $entityManager): Response
     {
+        if ($housing->getOwner() !== $this->getUser()) {
+            return $this->redirectToRoute('app_housing');
+        }
         $form = $this->createForm(HousingType::class, $housing);
         $form->handleRequest($request);
 

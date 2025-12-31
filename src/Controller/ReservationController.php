@@ -5,7 +5,6 @@ namespace App\Controller;
 use App\Entity\Housing;
 use App\Entity\Reservation;
 use App\Form\ReservationType;
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,6 +34,7 @@ final class ReservationController extends AbstractController
 
         $form = $this->createForm(ReservationType::class, $reservation);
 
+        $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($reservation);
             $entityManager->flush();

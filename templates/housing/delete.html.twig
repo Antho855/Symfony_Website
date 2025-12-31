@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suppression  de votre logement{% endblock %}
+
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block main %}
+    <div class="mx-auto mb-4 col-12 col-md-10">
+        <h1 class="my-4 text-center">
+            Suppression de votre logement
+        </h1>
+
+        {{ form_start(form) }}
+
+        <div class="my-4 text-center d-flex justify-content-center gap-4">
+
+            {{ form_widget(form.delete, {
+                label: 'Confirmer la suppression',
+                attr: {
+                    'class': 'primary-button'
+                }
+            }) }}
+
+            {{ form_widget(form.cancel, {
+                label: 'Annuler',
+                attr: {
+                    'class': 'btn btn-secondary'
+                }
+            }) }}
+
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
+

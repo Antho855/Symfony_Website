@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modification de votre logement{% endblock %}
+
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block main %}
+    <div class="mx-auto mb-4 col-12 col-md-10">
+        <h1 class="my-4 text-center">
+            Modification de votre logement
+        </h1>
+        {{ include('housing/_form.html.twig', {submit_label: 'Modifier votre logement'}) }}
+
+    </div>
+{% endblock %}
+

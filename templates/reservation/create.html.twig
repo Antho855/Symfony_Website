@@ -2,4 +2,10 @@
 
 {% block main %}
     <h1>Réservation du logement</h1>
+    {{ form_start(form) }}
+        {{ form_row(form.startDate) }}
+        {{ form_row(form.endDate) }}
+        <button type="submit" class="btn primary-button">Réserver</button>
+    {{ form_end(form) }}
+
 {% endblock %}

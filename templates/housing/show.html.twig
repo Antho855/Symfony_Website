@@ -114,7 +114,7 @@
             <div class="col-lg-4 d-none d-lg-block mt-5">
                 <div class="card p-4 shadow-sm position-sticky">
                     <h4 class="mb-3 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h4>
-                    <button class="primary-button">Réserver</button>
+                    <a href="{{ path('app_reservation_create', {'id': housing.id}) }}" class="btn btn-primary primary-button">Réserver</a>
                 </div>
             </div>
 

@@ -53,4 +53,21 @@ final class HousingController extends AbstractController
 
         return $this->render('housing/create.html.twig', ['form' => $form]);
     }
+
+    #[Route('//housing/{id}/update', name: 'app_housing_update', requirements: ['id' => '\d+'])]
+    public function update(Housing $housing, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(HousingType::class, $housing);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
+        return $this->render('housing/update.html.twig',
+            ['form' => $form,
+                'housing' => $housing,]);
+    }
 }

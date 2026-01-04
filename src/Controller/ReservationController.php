@@ -7,6 +7,7 @@ use App\Entity\Reservation;
 use App\Form\ReservationType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -50,10 +51,36 @@ final class ReservationController extends AbstractController
     }
 
     #[Route('/reservation/delete/{id}', requirements: ['id' => '\d+'])]
-    public function delete(Reservation $reservation): Response
+    public function delete(
+        Request $request,
+        Reservation $reservation,
+        EntityManagerInterface $entityManager
+    ): Response
     {
-        return $this->render('reservation/index.html.twig', [
-            'controller_name' => 'ReservationController',
-        ]);
+        $user = $this->getUser();
+
+        if ($reservation->getUser() !== $user) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à cette réservation');
+        }
+
+        $form = $this->createFormBuilder($reservation)
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->getClickedButton() === $form->get('delete')) {
+                $entityManager->remove($reservation);
+                $entityManager->flush();
+
+                return $this->redirectToRoute('app_index', status: 307);
+            }
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $reservation->getId()], 307);
+        }
+
+
+        return $this->render('reservation/delete.html.twig');
     }
 }

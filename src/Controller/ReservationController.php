@@ -27,6 +27,8 @@ final class ReservationController extends AbstractController
         EntityManagerInterface $entityManager,
         Request $request,
     ): Response {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
         $reservation = new Reservation();
 
         $reservation->setHousing($housing);

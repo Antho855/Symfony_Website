@@ -75,7 +75,7 @@ class Housing
     /**
      * @var Collection<int, HousingPhoto>
      */
-    #[ORM\OneToMany(targetEntity: HousingPhoto::class, mappedBy: 'housing')]
+    #[ORM\OneToMany(targetEntity: HousingPhoto::class, mappedBy: 'housing',cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $photos;
 
     /**

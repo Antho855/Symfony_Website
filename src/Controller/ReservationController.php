@@ -55,12 +55,11 @@ final class ReservationController extends AbstractController
         Request $request,
         Reservation $reservation,
         EntityManagerInterface $entityManager
-    ): Response
-    {
+    ): Response {
         $user = $this->getUser();
 
         if ($reservation->getUser() !== $user) {
-            throw $this->createAccessDeniedException('Vous n\'avez pas accès à cette réservation');
+            $this->redirectToRoute('app_index');
         }
 
         $form = $this->createFormBuilder($reservation)
@@ -81,6 +80,9 @@ final class ReservationController extends AbstractController
         }
 
 
-        return $this->render('reservation/delete.html.twig');
+        return $this->render('reservation/delete.html.twig', [
+            'form' => $form,
+            'reservation' => $reservation,
+        ]);
     }
 }

@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Housing;
+use App\Entity\Reservation;
+use App\Entity\User;
+use App\Form\ReservationType;
+use App\Repository\ReservationRepository;
+use App\Repository\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class ReservationController extends AbstractController
+{
+    #[Route('/reservation', name: 'app_reservation')]
+    public function index(
+        ReservationRepository $reservationRepository
+    ): Response {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
+        $user = $this->getUser();
+        $reservations = $reservationRepository->findReservationsByUser($user);
+
+        return $this->render('reservation/index.html.twig', [
+            'reservations' => $reservations,
+        ]);
+    }
+
+    #[Route('/reservation/create/{id}', requirements: ['id' => '\d+'])]
+    public function create(
+        Housing $housing,
+        EntityManagerInterface $entityManager,
+        Request $request,
+    ): Response {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
+        $reservation = new Reservation();
+
+        $reservation->setHousing($housing);
+        $reservation->setUser($this->getUser());
+
+        $form = $this->createForm(ReservationType::class, $reservation);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($reservation);
+            $entityManager->flush();
+            return $this->redirectToRoute('app_index');
+        }
+
+        return $this->render('reservation/create.html.twig', [
+            'form' => $form,
+            'housing' => $housing,
+            'user' => $this->getUser(),
+        ]);
+    }
+
+    #[Route('/reservation/delete/{id}', requirements: ['id' => '\d+'])]
+    public function delete(
+        Request $request,
+        Reservation $reservation,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $user = $this->getUser();
+
+        if ($reservation->getUser() !== $user) {
+            $this->redirectToRoute('app_index');
+        }
+
+        $form = $this->createFormBuilder($reservation)
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            if ($form->getClickedButton() === $form->get('delete')) {
+                $entityManager->remove($reservation);
+                $entityManager->flush();
+
+                return $this->redirectToRoute('app_index', status: 307);
+            }
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $reservation->getId()], 307);
+        }
+
+
+        return $this->render('reservation/delete.html.twig', [
+            'form' => $form,
+            'reservation' => $reservation,
+        ]);
+    }
+}

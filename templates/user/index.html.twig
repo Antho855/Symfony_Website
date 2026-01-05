@@ -12,8 +12,8 @@
             </div>
             <div class="mb-1 d-flex flex-column text-center text-md-start flex-md-grow-1">
                 <h3 class="fw-bold">{{ user.firstName }} {{ user.lastName }}</h3>
-                <p class="mb-1">{{ user.university }}</p>
-                <p class="mb-1">({{ user.educationLevel }})</p>
+                <p class="mb-1">{{ user.university }} ({{ user.educationLevel }})</p>
+                <a href="{{ path('app_user_update',  {'id' : user.id}) }}">Modifier votre profil</a>
             </div>
 
             <!-- Barre horizontale visible UNIQUEMENT en mobile -->

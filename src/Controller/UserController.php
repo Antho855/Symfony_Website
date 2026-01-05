@@ -49,6 +49,7 @@ final class UserController extends AbstractController
         $contact = new User();
         $form = $this->createForm(UserType::class, $contact);
         $form->handleRequest($request);
+        $contact->setRoles(['ROLE_USER']);
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($contact);
             $entityManager->flush();

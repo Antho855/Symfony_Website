@@ -14,7 +14,7 @@
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body>
+    <body class="d-flex flex-column min-vh-100">
     {% set sort   = app.request.query.get('sort') %}
     {% set order  = app.request.query.get('order', 'ASC') %}
         {% block navbar %}
@@ -66,8 +66,10 @@
                 </div>
             </div>
         {% endblock %}
-        <main class="container">
-            {% block main %}{% endblock %}
+        <main class="flex-grow-1">
+            <div class="container">
+                {% block main %}{% endblock %}
+            </div>
         </main>
 
         <footer class="p-3 bg-primary bg-opacity-25 text-muted">

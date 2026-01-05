@@ -3,15 +3,18 @@
 namespace App\Controller;
 
 use App\Entity\Housing;
+use App\Entity\HousingPhoto;
 use App\Form\HousingType;
 use App\Repository\HousingRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 final class HousingController extends AbstractController
 {
@@ -38,7 +41,7 @@ final class HousingController extends AbstractController
     }
 
     #[Route('/housing/create', name: 'app_housing_create', requirements: ['id' => '\d+'])]
-    public function create(Request $request, EntityManagerInterface $entityManager, HousingRepository $housingRepository): Response
+    public function create(Request $request, EntityManagerInterface $entityManager, HousingRepository $housingRepository, SluggerInterface $slugger): Response
     {
         $user = $this->getUser();
         if (!$user) {
@@ -54,6 +57,25 @@ final class HousingController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $housing->setOwner($this->getUser());
+
+            $images = $form->get('images')->getData();
+            foreach ($images as $image) {
+                $originalFilename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($originalFilename);
+                $newFilename = $safeFilename.'-'.uniqid().'.'.$image->guessExtension();
+
+                try {
+                    $image->move(
+                        $this->getParameter('photo_dir'),
+                        $newFilename
+                    );
+                } catch (FileException $e) {
+                }
+
+                $photo = new HousingPhoto();
+                $photo->setPhotoFilename($newFilename);
+                $housing->addPhoto($photo);
+            }
 
             $entityManager->persist($housing);
             $entityManager->flush();

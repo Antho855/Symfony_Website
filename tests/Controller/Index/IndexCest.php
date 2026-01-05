@@ -65,4 +65,14 @@ final class IndexCest
         $I->seeResponseCodeIs(200);
         $I->seeCurrentUrlEquals('/login');
     }
+
+    public function searchBarRedirectsToResults(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->fillField('input[name="search"]', 'Reims');
+        $I->click('button[type="submit"]');
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentUrlMatches('~search=Reims~');
+        $I->seeCurrentUrlMatches('~order=ASC~');
+    }
 }

@@ -65,7 +65,7 @@ class Housing
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
     #[Assert\Regex(pattern: '/^\d{5}$/',
-        message: "Format de code postal invalide !")]
+        message: 'Format de code postal invalide !')]
     private ?string $postalCode = null;
 
     #[ORM\ManyToOne(inversedBy: 'property')]
@@ -81,13 +81,13 @@ class Housing
     /**
      * @var Collection<int, Reservation>
      */
-    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'housing', cascade:['remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'housing', cascade: ['remove'], orphanRemoval: true)]
     private Collection $reservations;
 
     public function __construct()
     {
         $this->creationDate = new \DateTime();
-        $this->status = "Disponible";
+        $this->status = 'Disponible';
         $this->photos = new ArrayCollection();
         $this->reservations = new ArrayCollection();
     }

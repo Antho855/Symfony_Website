@@ -21,16 +21,58 @@ final class IndexCest
     {
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
-        $I->seeElement('button');
-        $I->see('Découvrir les avis', 'button.primary-button');
+        $I->seeElement('button.primary-button');
+        $I->see('Découvrir les offres', 'button.primary-button');
     }
 
     public function headerImageIsPresent(ControllerTester $I): void
     {
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
-        $I->seeElement('img');
-        $I->seeElement('img', ['alt' => 'Image de presentation']);
         $I->seeElement('header img.d-none.d-lg-block');
+        $I->seeElement('header img', ['alt' => 'Image de presentation']);
+    }
+
+    public function housingRecommendationsAreVisible(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->seeResponseCodeIs(200);
+        $I->see('Espace de co-living', 'h3');
+        $I->seeElement('a.container.flex-shrink-0');
+        $I->see('€ / Mois', '.text-muted');
+    }
+
+    public function reviewsSectionIsVisible(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->seeResponseCodeIs(200);
+        $I->see("Ils ont fait l'expérience", 'h3');
+        $I->seeElement('div.border.rounded-4');
+    }
+
+    public function clickOnHousingCardRedirectsToShowPage(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->click('a.container.flex-shrink-0');
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentUrlMatches('~^/housing/\d+~');
+    }
+
+    public function clickOnLoginButtonRedirectsToLoginPage(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->click('Se connecter');
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentUrlEquals('/login');
+    }
+
+    public function searchBarRedirectsToResults(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->fillField('input[name="search"]', 'Reims');
+        $I->click('button[type="submit"]');
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentUrlMatches('~search=Reims~');
+        $I->seeCurrentUrlMatches('~order=ASC~');
     }
 }

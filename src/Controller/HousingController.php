@@ -81,7 +81,7 @@ final class HousingController extends AbstractController
 
         return $this->render('housing/update.html.twig',
             ['form' => $form,
-                'housing' => $housing,]);
+                'housing' => $housing, ]);
     }
 
     #[Route('/housing/{id}/delete', requirements: ['id' => '\d+'])]

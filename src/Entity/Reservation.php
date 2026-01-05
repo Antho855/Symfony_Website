@@ -29,7 +29,7 @@ class Reservation
     /**
      * @var Collection<int, Review>
      */
-    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'reservation',cascade: ['remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'reservation', cascade: ['remove'], orphanRemoval: true)]
     private Collection $reviews;
 
     #[ORM\ManyToOne(inversedBy: 'reservations')]

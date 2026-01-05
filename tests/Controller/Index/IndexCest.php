@@ -58,4 +58,11 @@ final class IndexCest
         $I->seeCurrentUrlMatches('~^/housing/\d+~');
     }
 
+    public function clickOnLoginButtonRedirectsToLoginPage(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->click('Se connecter');
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentUrlEquals('/login');
+    }
 }

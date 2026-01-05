@@ -14,8 +14,8 @@ class HousingPhoto
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::BLOB)]
-    private $photo;
+    #[ORM\Column(type: 'string')]
+    private ?string $photoFilename = null;
 
     #[ORM\ManyToOne(inversedBy: 'photos')]
     #[ORM\JoinColumn(nullable: false)]
@@ -26,14 +26,14 @@ class HousingPhoto
         return $this->id;
     }
 
-    public function getPhoto()
+    public function getPhotoFilename(): ?string
     {
-        return $this->photo;
+        return $this->photoFilename;
     }
 
-    public function setPhoto($photo): static
+    public function setPhotoFilename($photo): static
     {
-        $this->photo = $photo;
+        $this->photoFilename = $photo;
 
         return $this;
     }

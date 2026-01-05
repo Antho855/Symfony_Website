@@ -312,4 +312,29 @@ class Housing
 
         return $this;
     }
+    public function getAverageRating(): ?float
+    {
+        $reservations = $this->getReservations();
+        if ($reservations->isEmpty()) {
+            return null;
+        }
+        $totalRating = 0;
+        $count = 0;
+
+        foreach ($reservations as $reservation) {
+            $reviews = $reservation->getReviews();
+
+            foreach ($reviews as $review) {
+                if ($review !== null) {
+                    $totalRating += $review->getRating();
+                    $count++;
+                }
+            }
+        }
+        if ($count === 0) {
+            return null;
+        }
+
+        return round($totalRating / $count, 1);
+    }
 }

@@ -1,13 +1,114 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CoLive - Nouvelle Réservation{% endblock %}
+{% block title %}CoLive - Finaliser la réservation{% endblock %}
 
 {% block main %}
-    <h1>Réservation du logement</h1>
-    {{ form_start(form) }}
-        {{ form_row(form.startDate) }}
-        {{ form_row(form.endDate) }}
-        <button type="submit" class="btn primary-button">Réserver</button>
-    {{ form_end(form) }}
+    <div class="py-5">
+        <div class="mb-4">
+            <a href="{{ path('app_housing_show', {'id': housing.id}) }}" class="text-decoration-none text-muted">
+                ← Retour au logement
+            </a>
+        </div>
 
+        <div class="row">
+
+            <div class="col-lg-8">
+                <h2 class="title mb-4">Demande de réservation</h2>
+
+                <div class="border rounded-3 mb-4">
+                    <div class="p-4">
+                        <h5 class="text-primary mb-3">Récapitulatif du logement</h5>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h4 class="fw-bold mb-1">{{ housing.title }}</h4>
+                                <p class="text-muted mb-0">
+                                    📍{{ housing.address }} • {{ housing.city }}, {{ housing.postalCode }}
+                                </p>
+                            </div>
+                            {# afficher image ici quand image mise en place #}
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h6 class="fw-bold mb-3">Détails du logement</h6>
+                        <div class="row">
+                            <div class="col-md-4 col-6">
+                                <div class="p-3 bg-light rounded text-center">
+                                    <span class="d-block text-muted small">Surface</span>
+                                    <span class="fw-bold">{{ housing.surfaceArea }} m²</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6">
+                                <div class="p-3 bg-light rounded text-center">
+                                    <span class="d-block text-muted small">Pièces</span>
+                                    <span class="fw-bold">{{ housing.nbRooms }} pièce(s)</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6">
+                                <div class="p-3 bg-light rounded text-center">
+                                    <span class="d-block text-muted small">Chambres</span>
+                                    <span class="fw-bold">{{ housing.nbBedrooms }} chb.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h6 class="fw-bold mb-3">Vos informations</h6>
+                        <div class="d-flex align-items-center">
+                            {# afficher photo de profil quand dispo #}
+                            <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                                {{ user.firstName|first }}{{ user.lastName|first }}
+                            </div>
+                            <div>
+                                <p class="mb-0 fw-bold">{{ user.firstName }} {{ user.lastName }}</p>
+                                <p class="m-0 text-muted small">Nouveau locataire</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="border rounded-3">
+                    <div class="pt-4 px-4 pb-0">
+                        <div class="d-flex gap-2 align-items-center">
+                            <span class="fs-5 fw-bold">{{ housing.price }}€</span>
+                            <span class="text-muted">/ Mois</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        {{ form_start(form) }}
+
+                        <div>
+                            <label class="small fw-bold text-muted mb-2">Dates du séjour</label>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="w-100">
+                                    {{ form_widget(form.startDate, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.startDate) }}
+                                </div>
+                                <div class="w-100">
+                                    {{ form_widget(form.endDate, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.endDate) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn primary-button w-100 py-2 mt-3">
+                            Confirmer la réservation
+                        </button>
+
+                        <div class="mt-3">
+                            <p class="m-0 text-muted small">
+                                ℹ En cliquant sur réserver, je m'engage à contacter le propriétaire et payer les montants dus.
+                            </p>
+                        </div>
+
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

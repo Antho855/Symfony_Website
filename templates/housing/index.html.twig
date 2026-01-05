@@ -13,10 +13,10 @@
         {% for housing in housings %}
             <div class="col-12 col-sm-6 col-lg-3 mb-4">
                 {% set carousel_id = 'housingCarousel_' ~ housing.id %}
-                <a href="{{ path('app_housing_show', {id: housing.id}) }}" class="d-flex flex-column gap-1 p-1 align-items-center text-reset text-decoration-none border border-secondary border-opacity-10 rounded-4 h-100 t-">
+                <a href="{{ path('app_housing_show', {id: housing.id}) }}" class="d-flex flex-column gap-1 p-1 align-items-center text-reset text-decoration-none border border-secondary border-opacity-10 rounded-4 h-100">
 
                     {% set is_empty = housing.photos is empty %}
-                    {% set total_items = is_empty ? 4 : photos|length %}
+                    {% set total_items = is_empty ? 4 : housing.photos|length %}
                     {% set placeholders = [
                         'https://placehold.co/600x400?text=Photo+du+logement1',
                         'https://placehold.co/600x400?text=Photo+du+logement2',
@@ -42,8 +42,14 @@
                                 {% for url in placeholders %}
                                     <div class="carousel-item {% if loop.first %}active{% endif %}">
                                         <img src="{{ url }}"
-                                             class="d-block w-100 img-fluid"
+                                             class="d-block w-100 img-fluid d-lg-none"
                                              alt="Photo de test"
+                                             style="height: 160px; object-fit: cover;"
+                                        >
+                                        <img src="{{ url }}"
+                                             class="d-none w-100 img-fluid d-lg-block"
+                                             alt="Photo de test"
+                                             style="height: 200px; object-fit: cover;"
                                         >
                                     </div>
                                 {% endfor %}
@@ -51,9 +57,16 @@
                             {% else %}
                                 {% for photo in housing.photos %}
                                     <div class="carousel-item {% if loop.first %}active{% endif %}">
-                                        <img src="{{ asset('uploads/images/' ~ photo.fileName) }}"
-                                             class="d-block w-100 img-fluid"
+                                        <img src="{{ asset('uploads/housing/' ~ photo.photoFilename) }}"
+                                             class="d-block d-md-none w-100 img-fluid"
                                              alt="Photo du logement"
+                                             style="width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover;"
+                                        >
+
+                                        <img src="{{ asset('uploads/housing/' ~ photo.photoFilename) }}"
+                                             class="d-none d-md-block w-100 img-fluid"
+                                             alt="Photo du logement"
+                                             style="height: 200px; object-fit: cover;"
                                         >
                                     </div>
                                 {% endfor %}

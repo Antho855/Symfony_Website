@@ -6,7 +6,7 @@
     {% set carousel_id = 'housingCarousel_' ~ housing.id %}
     <div class="container-md mx-auto d-flex flex-column gap-2 mt-4 pb-5 pb-lg-0 mb-5">
         {% set is_empty = housing.photos is empty %}
-        {% set total_items = is_empty ? 4 : photos|length %}
+        {% set total_items = is_empty ? 4 : housing.photos|length %}
         {% set placeholders = [
             'https://placehold.co/600x400?text=Photo+du+logement1',
             'https://placehold.co/600x400?text=Photo+du+logement2',
@@ -14,7 +14,10 @@
             'https://placehold.co/600x400?text=Photo+du+logement4',
         ] %}
 
-        <div id="{{ carousel_id }}" class="carousel slide mb-2 w-100 carousel-housing align-self-center">
+        <div id="{{ carousel_id }}"
+             class="carousel slide mb-2 w-100 carousel-housing align-self-center"
+             style="max-width: 600px;"
+        >
 
             <div class="carousel-indicators">
                 {% for i in 0..total_items - 1 %}
@@ -41,9 +44,10 @@
                 {% else %}
                     {% for photo in housing.photos %}
                         <div class="carousel-item {% if loop.first %}active{% endif %}">
-                            <img src="{{ asset('uploads/images/' ~ photo.fileName) }}"
+                            <img src="{{ asset('uploads/housing/' ~ photo.photoFilename) }}"
                                  class="d-block w-100 img-fluid"
                                  alt="Photo du logement"
+                                 style="height: 400px; object-fit: cover; border-radius: 10px; width: 600px;"
                             >
                         </div>
                     {% endfor %}

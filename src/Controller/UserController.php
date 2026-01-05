@@ -15,6 +15,9 @@ final class UserController extends AbstractController
     #[Route('/user/{id<\d+>}', name: 'app_user')]
     public function index(User $user): Response
     {
+        if ($this->getUser() !== $user) {
+            return $this->redirectToRoute('app_index');
+        }
         return $this->render('user/index.html.twig', [
             'user' => $user,
         ]);
@@ -26,6 +29,9 @@ final class UserController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
     ): Response {
+        if ($this->getUser() !== $user) {
+            return $this->redirectToRoute('app_index');
+        }
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 

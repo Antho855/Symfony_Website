@@ -8,11 +8,11 @@
     </div>
 </div>
 {{ form_row(form.email, {label: 'Email'}) }}
-        {{ form_row(form.password, {label: 'Mot de Passe'}) }}
-        {{ form_row(form.phone, {label: 'N° Tel'}) }}
-        {{ form_row(form.university, {label: 'Université'}) }}
-        {{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}
-        {{ form_row(form.bio, {label: 'Biographie'}) }}
+{{ form_row(form.password, {label: 'Mot de Passe'}) }}
+{{ form_row(form.phone, {label: 'N° Tel'}) }}
+{{ form_row(form.university, {label: 'Université'}) }}
+{{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}
+{{ form_row(form.bio, {label: 'Biographie'}) }}
 
 <input class="primary-button w-100"
        type="submit" placeholder="{{ submit_label|default('Ajouter') }}"

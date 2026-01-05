@@ -49,4 +49,13 @@ final class IndexCest
         $I->see("Ils ont fait l'expérience", 'h3');
         $I->seeElement('div.border.rounded-4');
     }
+
+    public function clickOnHousingCardRedirectsToShowPage(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->click('a.container.flex-shrink-0');
+        $I->seeResponseCodeIs(200);
+        $I->seeCurrentUrlMatches('~^/housing/\d+~');
+    }
+
 }

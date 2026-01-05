@@ -1,7 +1,56 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Vos réservations{% endblock %}
+{% block title %}CoLive - Mes réservations{% endblock %}
 
 {% block main %}
-
+    <div class="mt-4">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <h1 class="title">Mes réservations</h1>
+            <a href="{{ path('app_housing') }}" class="btn btn-primary">
+                + Réserver un logement
+            </a>
+        </div>
+        {% if reservations is empty %}
+            <div class="text-center py-5 bg-light rounded">
+                <p class="text-muted mb-3">Vous n'avez fait aucune réservation.</p>
+                <a href="{{ path('app_housing') }}" class="btn btn-outline-primary">
+                    Parcourir les logements
+                </a>
+            </div>
+        {% else %}
+            <div class="d-flex flex-column gap-3">
+                {% for reservation in reservations %}
+                    <div class="border rounded-3 p-3">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <h5 class="mb-1">
+                                    <a href="{{ path('app_housing_show', {'id': reservation.housing.id}) }}" class="text-decoration-none text-black">
+                                        {{ reservation.housing.title }}
+                                    </a>
+                                </h5>
+                                <p class="text-muted small mb-0">
+                                    📍{{ reservation.housing.address }}, {{ reservation.housing.city }}, {{ reservation.housing.postalCode }}
+                                </p>
+                            </div>
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <div class="small text-muted">Dates du séjour</div>
+                                <div class="fw-bold">
+                                    {{ reservation.startDate|date('d/m/Y') }} → {{ reservation.endDate|date('d/m/Y') }}
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-md-end">
+                                {% if date(reservation.startDate) > date() %}
+                                    <a href="{{ path('app_reservation_delete', {'id': reservation.id}) }}" class="btn btn-outline-danger">
+                                        Annuler
+                                    </a>
+                                {% else %}
+                                    <span class="badge bg-">Terminé</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
 {% endblock %}

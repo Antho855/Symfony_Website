@@ -21,16 +21,32 @@ final class IndexCest
     {
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
-        $I->seeElement('button');
-        $I->see('Découvrir les avis', 'button.primary-button');
+        $I->seeElement('button.primary-button');
+        $I->see('Découvrir les offres', 'button.primary-button');
     }
 
     public function headerImageIsPresent(ControllerTester $I): void
     {
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
-        $I->seeElement('img');
-        $I->seeElement('img', ['alt' => 'Image de presentation']);
         $I->seeElement('header img.d-none.d-lg-block');
+        $I->seeElement('header img', ['alt' => 'Image de presentation']);
+    }
+
+    public function housingRecommendationsAreVisible(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->seeResponseCodeIs(200);
+        $I->see('Espace de co-living', 'h3');
+        $I->seeElement('a.container.flex-shrink-0');
+        $I->see('€ / Mois', '.text-muted');
+    }
+
+    public function reviewsSectionIsVisible(ControllerTester $I): void
+    {
+        $I->amOnPage('/');
+        $I->seeResponseCodeIs(200);
+        $I->see("Ils ont fait l'expérience", 'h3');
+        $I->seeElement('div.border.rounded-4');
     }
 }

@@ -47,6 +47,7 @@ final class ReservationController extends AbstractController
         return $this->render('reservation/create.html.twig', [
             'form' => $form,
             'housing' => $housing,
+            'user' => $this->getUser(),
         ]);
     }
 

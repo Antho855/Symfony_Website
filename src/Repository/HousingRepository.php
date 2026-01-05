@@ -23,6 +23,10 @@ class HousingRepository extends ServiceEntityRepository
         $allResults = $this->createQueryBuilder('h')
             ->where('h.city IN (:cities)')
             ->setParameter('cities', $cities)
+            ->leftJoin('h.reservations', 'r')
+            ->addSelect('r')
+            ->leftJoin('r.reviews', 'rv')
+            ->addSelect('rv')
             ->getQuery()
             ->getResult();
 

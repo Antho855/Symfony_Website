@@ -66,6 +66,5 @@ final class LoginCest
         $I->click('Pas de compte ? Créer un compte.');
         $I->seeResponseCodeIs(200);
         $I->seeCurrentUrlMatches('~^/user/create~');
-
     }
 }

@@ -21,32 +21,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[Assert\NotBlank]
-    #[Assert\Length(
-        min: 2,
-        max: 30,
-    )]
+    #[Assert\Length(max: 30)]
     #[ORM\Column(length: 255)]
     private ?string $lastName = null;
 
     #[Assert\NotBlank]
-    #[Assert\Length(
-        min: 2,
-        max: 30,
-    )]
+    #[Assert\Length(max: 30)]
     #[ORM\Column(length: 255)]
     private ?string $firstName = null;
 
     #[Assert\NotBlank]
-    #[Assert\Length(
-        min: 2,
-        max: 50,
-    )]
-    #[Assert\Email(
-        message: 'The email {{ value }} is not a valid email.',
-    )]
+    #[Assert\Length(max: 50)]
+    #[Assert\Email(message: 'The email {{ value }} is not a valid email.')]
     #[ORM\Column(length: 255)]
     private ?string $email = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     #[ORM\Column(length: 255)]
     private ?string $password = null;
 
@@ -56,17 +47,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private array $roles = [];
 
-    #[ORM\Column(type: Types::BLOB)]
-    private $photo;
+    #[Assert\NotBlank(allowNull: true)]
+    #[ORM\Column(type: Types::BLOB, nullable: true)]
+    private ?string $photo = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     #[ORM\Column(length: 255)]
     private ?string $bio = null;
 
     #[Assert\NotBlank]
-    #[Assert\Length(
-        min: 2,
-        max: 20,
-    )]
+    #[Assert\Length(max: 20)]
     #[Assert\Regex(
         pattern: '/^(?:(?:\+|00)33[\s.-]{0,3}(?:\(0\)[\s.-]{0,3})?|0)[1-9](?:(?:[\s.-]?\d{2}){4})$/',
         message: 'Format de téléphone invalide'
@@ -74,14 +65,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 20)]
     private ?string $phone = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     #[ORM\Column(length: 255)]
     private ?string $university = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     #[ORM\Column(length: 255)]
     private ?string $educationLevel = null;
-
-    #[ORM\Column]
-    private ?bool $verifStatus = null;
 
     /**
      * @var Collection<int, Message>
@@ -256,18 +248,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEducationLevel(string $educationLevel): static
     {
         $this->educationLevel = $educationLevel;
-
-        return $this;
-    }
-
-    public function isVerifStatus(): ?bool
-    {
-        return $this->verifStatus;
-    }
-
-    public function setVerifStatus(bool $verifStatus): static
-    {
-        $this->verifStatus = $verifStatus;
 
         return $this;
     }

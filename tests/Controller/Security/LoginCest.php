@@ -17,4 +17,16 @@ final class LoginCest
         $I->seeElement('input[name="_password"]');
         $I->seeElement('button[type="submit"]');
     }
+
+    public function loginWithInvalidCredentialsShowsError(ControllerTester $I): void
+
+    {
+        $I->amOnPage('/login');
+        $I->fillField('_username', 'faux@email.com');
+        $I->fillField('_password', 'mauvais-mdp');
+        $I->click('Sign in');
+        $I->seeCurrentUrlEquals('/login');
+        $I->seeElement('.alert.alert-danger');
+        $I->see('Identifiants invalides.', '.alert');
+    }
 }

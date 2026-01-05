@@ -142,6 +142,14 @@ final class HousingController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             if ($form->get('delete')->isClicked()) {
+                $photoDir = $this->getParameter('photo_dir');
+                foreach ($housing->getPhotos() as $photo) {
+                    $filePath = $photoDir . '/' . $photo->getPhotoFilename();
+                    if (file_exists($filePath)) {
+                        unlink($filePath);
+                    }
+                }
+
                 $entityManager->remove($housing);
                 $entityManager->flush();
 

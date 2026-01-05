@@ -8,6 +8,25 @@
         <h1 class="my-4">
             Édition de {{ user.lastname }}, {{ user.firstname }}
         </h1>
-        {{ include('/user/_form.html.twig', {submit_label: 'Modifier', form: form}, with_context: false) }}
+        {{ form_start(form) }}
+        <div class="row">
+            <div class="col-md-6">
+                {{ form_row(form.firstName, { label: 'Prénom' }) }}
+            </div>
+            <div class="col-md-6">
+                {{ form_row(form.lastName, { label: 'Nom' }) }}
+            </div>
+        </div>
+        {{ form_row(form.email, {label: 'Email'}) }}
+        {{ form_row(form.password, {label: false, attr: { style: 'display:none' }}) }}
+        {{ form_row(form.phone, {label: 'N° Tel'}) }}
+        {{ form_row(form.university, {label: 'Université'}) }}
+        {{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}
+        {{ form_row(form.bio, {label: 'Biographie'}) }}
+
+        <input class="primary-button w-100"
+               type="submit" placeholder="Modifier"
+               value="Modifier"/>
+        {{ form_end(form) }}
     </div>
 {% endblock %}

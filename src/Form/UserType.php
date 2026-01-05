@@ -80,13 +80,13 @@ class UserType extends AbstractType
                     'trim' => false,
                 ]
             )
-            // ->add('verifStatus')
             ->add(
                 'password',
                 PasswordType::class,
                 [
-                    'empty_data' => '',
-                    'trim' => false,
+                    'mapped' => false,
+                    'required' => false,
+                    'label' => 'Mot de passe',
                 ]
             )
         ;

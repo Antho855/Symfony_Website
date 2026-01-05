@@ -86,8 +86,8 @@ final class HousingController extends AbstractController
         return $this->render('housing/create.html.twig', ['form' => $form]);
     }
 
-    #[Route('//housing/{id}/update', name: 'app_housing_update', requirements: ['id' => '\d+'])]
-    public function update(Housing $housing, Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/housing/{id}/update', name: 'app_housing_update', requirements: ['id' => '\d+'])]
+    public function update(Housing $housing, Request $request, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
         if ($housing->getOwner() !== $this->getUser()) {
             return $this->redirectToRoute('app_housing');
@@ -96,6 +96,26 @@ final class HousingController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            $images = $form->get('images')->getData();
+            foreach ($images as $image) {
+                $originalFilename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($originalFilename);
+                $newFilename = $safeFilename.'-'.uniqid().'.'.$image->guessExtension();
+
+                try {
+                    $image->move(
+                        $this->getParameter('photo_dir'),
+                        $newFilename
+                    );
+                } catch (FileException $e) {
+                }
+
+                $photo = new HousingPhoto();
+                $photo->setPhotoFilename($newFilename);
+                $housing->addPhoto($photo);
+            }
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);

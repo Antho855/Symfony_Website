@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class UserController extends AbstractController
@@ -51,16 +52,19 @@ final class UserController extends AbstractController
     public function create(
         EntityManagerInterface $entityManager,
         Request $request,
+        UserPasswordHasherInterface $hasher,
     ): Response {
-        $contact = new User();
-        $form = $this->createForm(UserType::class, $contact);
+        $user = new User();
+        $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
-        $contact->setRoles(['ROLE_USER']);
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($contact);
+            $user = $form->getData();
+            $user->setPassword($hasher->hashPassword($user, $user->getPassword()));
+            $user->setRoles(['ROLE_USER']);
+            $entityManager->persist($user);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_user', ['id' => $contact->getId()]);
+            return $this->redirectToRoute('app_user', ['id' => $user->getId()]);
         }
 
         return $this->render('user/create.html.twig', [

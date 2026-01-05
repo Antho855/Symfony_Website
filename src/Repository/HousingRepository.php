@@ -44,7 +44,11 @@ class HousingRepository extends ServiceEntityRepository
     ): array {
         $qb = $this->createQueryBuilder('h')
             ->leftJoin('h.photos', 'p')
-            ->addSelect('p');
+            ->addSelect('p')
+            ->leftJoin('h.reservations', 'r')
+            ->addSelect('r')
+            ->leftJoin('r.reviews', 'rv')
+            ->addSelect('rv');
 
         if (!empty($search)) {
             $qb->where('h.type LIKE :search')

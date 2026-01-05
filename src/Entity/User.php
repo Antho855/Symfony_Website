@@ -75,10 +75,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $educationLevel = null;
 
-    #[Assert\NotBlank]
-    #[ORM\Column]
-    private ?bool $verifStatus = null;
-
     /**
      * @var Collection<int, Message>
      */
@@ -252,18 +248,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEducationLevel(string $educationLevel): static
     {
         $this->educationLevel = $educationLevel;
-
-        return $this;
-    }
-
-    public function isVerifStatus(): ?bool
-    {
-        return $this->verifStatus;
-    }
-
-    public function setVerifStatus(bool $verifStatus): static
-    {
-        $this->verifStatus = $verifStatus;
 
         return $this;
     }

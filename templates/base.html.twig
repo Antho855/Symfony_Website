@@ -28,7 +28,7 @@
 
                     <div class="d-flex align-items-center">
                         {% if app.user %}
-                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="me-2 text-decoration-none text-dark p-2 d-inline-block">
+                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="profile-link me-2 text-decoration-none text-dark p-2 d-inline-block">
                                 <div class="d-flex gap-2 align-items-center">
                                 {% if app.user.avatarName %}
                                     <img

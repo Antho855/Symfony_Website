@@ -83,12 +83,33 @@
                 onclick="toggleChatbot()"
             >💬</button>
 
+            <div id="chatbotWindow" class="card shadow mt-2 d-none" style="width:320px">
+                <div class="card-header bg-primary text-primary d-flex justify-content-between">
+                    Assistant
+                    <button class="btn btn-sm btn-light" onclick="toggleChatbot()">✕</button>
+                </div>
+
+                <div id="chatbotMessages" class="card-body overflow-auto" style="height:240px"></div>
+
+                <div class="card-footer">
+                    <div class="input-group">
+                        <input
+                            id="chatbotInput"
+                            class="form-control"
+                            placeholder="Écris un message..."
+                            onkeydown="if(event.key==='Enter') sendMessage()"
+                        >
+                        <button class="btn btn-primary" onclick="sendMessage()">➤</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <script>
             function toggleChatbot() {
                 document.getElementById('chatbotWindow').classList.toggle('d-none');
             }
+
 
         </script>
 

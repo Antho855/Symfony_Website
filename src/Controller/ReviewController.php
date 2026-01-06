@@ -3,7 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Review;
+use App\Form\ReviewType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -20,8 +23,24 @@ final class ReviewController extends AbstractController
     #[Route('/review/{id}/update', requirements: ['id' => '\d+'])]
     public function update(
         Review $review,
+        Request $request,
+        EntityManagerInterface $entityManager,
     ): Response {
-        return $this->render('review/update.html.twig');
+        $form = $this->createForm(ReviewType::class, $review);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute(
+                'app_housing_show',
+                ['id' => $review->getReservation()->getHousing()->getId()]
+            );
+        }
+
+        return $this->render('review/update.html.twig', [
+            'form' => $form,
+        ]);
     }
 
     #[Route('/review/create')]

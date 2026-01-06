@@ -38,6 +38,16 @@
     background-color: #d16d2b;
 }
 
+.login-button-outline {
+    background-color: transparent;
+    border: 2px solid #FF7F27;
+    color: #FF7F27;
+}
+.login-button-outline:hover {
+    background-color: #FF7F27;
+    color: white;
+}
+
 /*Twig view : base layout*/
 .title {
     font-family: "Instrument Sans", sans-serif;

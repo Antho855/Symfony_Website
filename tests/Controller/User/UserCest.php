@@ -71,4 +71,33 @@ final class UserCest
             'educationLevel' => 'BUT Info 2',
         ]);
     }
+
+    public function showUserProfile(ControllerTester $I): void
+    {
+        $userId = $I->haveInRepository(User::class, [
+            'email' => 'constantin.lyfoung@gmail.com',
+            'password' => password_hash('123456', PASSWORD_BCRYPT),
+            'firstName' => 'Constantin',
+            'lastName' => 'Lyfoung',
+            'university' => 'IUT Reims',
+            'educationLevel' => 'BUT Info 2',
+            'phone' => '0653984216',
+            'bio' => 'Bio',
+            'photo' => null,
+        ]);
+
+        $user = $I->grabEntityFromRepository(User::class, ['id' => $userId]);
+        $I->amLoggedInAs($user);
+
+        $I->amOnPage('/user/'.$userId);
+        $I->seeResponseCodeIs(200);
+
+        $I->see('Constantin Lyfoung', 'h3');
+        $I->see('IUT Reims (BUT Info 2)');
+        $I->see('0653984216');
+        $I->see('constantin.lyfoung@gmail.com');
+        $I->see('Bio', '.border');
+        $I->seeElement('img', ['alt' => 'Avatar par défaut']);
+        $I->seeLink('Modifier votre profil', '/user/'.$userId.'/update');
+    }
 }

@@ -40,6 +40,7 @@ final class ReviewController extends AbstractController
 
         return $this->render('review/update.html.twig', [
             'form' => $form,
+            'review' => $review,
         ]);
     }
 

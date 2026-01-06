@@ -6,7 +6,7 @@
 {% block main %}
     <div class="mx-auto mb-4 col-12 col-md-10">
         <h1 class="title my-4">
-            Édition de {{ user.lastname }} {{ user.firstname }}
+            Édition de {{ user.firstname }} {{ user.lastname }}
         </h1>
         {{ form_start(form) }}
         <div class="row">
@@ -21,7 +21,7 @@
         {{ form_row(form.password, {label: false, attr: { style: 'display:none' }}) }}
         {{ form_row(form.phone, {label: 'N° Tel'}) }}
         {{ form_row(form.university, {label: 'Université'}) }}
-        {{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}
+        {{ form_row(form.educationLevel, {label: 'Niveau d\'étude'}) }}
         {{ form_row(form.bio, {label: 'Biographie'}) }}
 
         <input class="primary-button w-100"

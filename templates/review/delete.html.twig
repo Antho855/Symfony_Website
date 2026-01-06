@@ -1,7 +1,48 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CoLive - Supprimez votre avis{% endblock %}
+{% block title %}Supprimer l'avis{% endblock %}
 
 {% block main %}
+    <div class="mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
 
+                <div class="border-bottom pb-3 mb-4">
+                    <h1 class="title mb-1">Suppression de l'avis</h1>
+                    <p class="text-muted m-0">
+                        Logement : <span class="fw-bold text-black">{{ review.reservation.housing.title }}</span>
+                    </p>
+                </div>
+
+
+
+                <div class="p-3 rounded mb-4 border">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex align-items-center fw-bold gap-1">
+                            <img src="{{ asset('review-star.svg') }}" alt="Logo étoile"> {{ review.rating }}
+                        </div>
+                        <p class="text-muted m-0 small">{{ review.reviewDate|date('d/m/Y') }}</p>
+                    </div>
+                    <p class="small fst-italic text-secondary m-0">
+                        "{{ review.comment }}"
+                    </p>
+                </div>
+
+                {{ form_start(form) }}
+                <div class="d-flex gap-3">
+                    {{ form_widget(form.delete, {'attr': {'class': 'btn btn-danger flex-grow-1'}}) }}
+
+                    {{ form_widget(form.cancel, {'attr': {'class': 'btn btn-secondary flex-grow-1'}}) }}
+                </div>
+                {{ form_end(form) }}
+
+                <div class="alert alert-danger d-flex align-items-center mt-4">
+                    <p class="m-0">
+                        <span class="fw-bold">Attention : </span>
+                        Cette action est irréversible et supprimera définitivement votre avis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

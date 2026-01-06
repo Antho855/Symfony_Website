@@ -3,7 +3,6 @@
 {% block title %}Se connecter - CoLive{% endblock %}
 
 {% block main %}
-
     <div class="d-flex align-items-center justify-content-center min-vh-100">
 
         <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="max-width: 900px; width: 100%;">
@@ -58,11 +57,15 @@
                         </div>
                         <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-                        <button class="btn btn-primary primary-button w-100 rounded-pill fw-bold py-2 mb-3 btn-orange" type="submit">
+                        <button class="btn btn-primary primary-button w-100 rounded-pill fw-bold py-2 mb-2 btn-orange" type="submit">
                             Se connecter
                         </button>
 
-                        <a href="{{ path('app_user_create') }}" class="btn login-button-outline w-100 rounded-pill fw-bold py-2">
+                        <div class="text-center position-relative mb-2">
+                            <hr class="text-muted opacity-25">
+                        </div>
+
+                        <a href="{{ path('app_user_create') }}" class="btn login-button-outline w-100 rounded-pill fw-bold py-2 mt-2">
                             S'inscrire
                         </a>
                     </form>

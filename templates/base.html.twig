@@ -28,16 +28,26 @@
 
                     <div class="d-flex align-items-center">
                         {% if app.user %}
-                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="me-2">
-                                <div class="d-flex gap-2">
+                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="me-2 text-decoration-none text-dark p-2 d-inline-block">
+                                <div class="d-flex gap-2 align-items-center">
                                 {% if app.user.avatarName %}
-                                    <img src="{{ asset('uploads/avatars/'~app.user.avatarName) }}" alt="Avatar utilisateur" width="30px">
+                                    <img
+                                        src="{{ asset('uploads/avatars/'~app.user.avatarName) }}"
+                                        alt="Avatar utilisateur"
+                                        width="28px"
+                                        height="28px"
+                                        class="rounded-circle">
                                 {% else %}
-                                    <img src="{{ asset('avatar.png') }}" alt="Avatar par défaut" width="50px">
+                                    <img
+                                        src="{{ asset('avatar.png') }}"
+                                        alt="Avatar par défaut"
+                                        width="28px"
+                                        height="28px"
+                                        class="rounded-circle">
                                 {% endif %}
-                                    <div class="d-flex flex-column">
-                                        <div class="lastname text-decoration-none">{{ app.user.lastname }}</div>
-                                        <div class="firstname">{{ app.user.firstname }}</div>
+                                    <div class="d-flex flex-column small lh-sm">
+                                        <div class="lastname fw-semibold">{{ app.user.lastname }}</div>
+                                        <div class="firstname text-muted small">{{ app.user.firstname }}</div>
                                     </div>
                                 </div>
                             </a>

@@ -60,7 +60,7 @@ final class ReservationController extends AbstractController
         ]);
     }
 
-    #[Route('/reservation/delete/{id}', requirements: ['id' => '\d+'])]
+    #[Route('/reservation/{id}/delete', requirements: ['id' => '\d+'])]
     public function delete(
         Request $request,
         Reservation $reservation,

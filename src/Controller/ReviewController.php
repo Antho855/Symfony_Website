@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Housing;
+use App\Entity\Review;
+use App\Form\ReviewType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class ReviewController extends AbstractController
+{
+    #[Route('/review', name: 'app_review')]
+    public function index(): Response
+    {
+        return $this->render('review/index.html.twig', [
+            'controller_name' => 'ReviewController',
+        ]);
+    }
+
+    #[Route('/review/{id}/update', requirements: ['id' => '\d+'])]
+    public function update(
+        Review $review,
+        Request $request,
+        EntityManagerInterface $entityManager,
+    ): Response {
+        $user = $this->getUser();
+        $currentHousing = $review->getReservation()->getHousing();
+
+        $form = $this->createForm(ReviewType::class, $review, [
+            'user' => $user,
+            'housing' => $currentHousing,
+        ]);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute(
+                'app_housing_show',
+                ['id' => $currentHousing->getId()]
+            );
+        }
+
+        return $this->render('review/update.html.twig', [
+            'form' => $form,
+            'review' => $review,
+        ]);
+    }
+
+    #[Route('/review/create/{id}', requirements: ['id' => '\d+'])]
+    public function create(
+        Request $request,
+        Housing $housing,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $user = $this->getUser();
+        $review = new Review();
+
+        $review->setReviewDate(new \DateTime());
+
+        $form = $this->createForm(ReviewType::class, $review, [
+            'user' => $user,
+            'housing' => $housing,
+        ]);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($review);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
+        return $this->render('review/create.html.twig', [
+            'form' => $form,
+            'housing' => $housing,
+        ]);
+    }
+
+    #[Route('/review/{id}/delete', requirements: ['id' => '\d+'])]
+    public function delete(
+        Request $request,
+        Review $review,
+        EntityManagerInterface $entityManager
+    ): Response {
+        if ($review->getReservation()->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException("Vous ne pouvez pas supprimer cet avis.");
+        }
+
+        $form = $this->createFormBuilder($review)
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        // 3. Traitement de la suppression
+        if ($form->isSubmitted() && $form->isValid()) {
+            $housingId = $review->getReservation()->getHousing()->getId();
+
+            $entityManager->remove($review);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $housingId]);
+        }
+
+        return $this->render('review/delete.html.twig', [
+            'review' => $review,
+            'form' => $form,
+        ]);
+    }
+}

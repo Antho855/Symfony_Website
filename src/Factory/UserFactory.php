@@ -50,7 +50,7 @@ final class UserFactory extends PersistentProxyObjectFactory
             'lastName' => $lastname,
             'password' => 'test',
             'phone' => self::faker()->phoneNumber(),
-            'photo' => null,
+            'avatarName' => '',
             'roles' => [],
             'university' => self::faker()->city(),
         ];

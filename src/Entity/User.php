@@ -47,9 +47,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private array $roles = [];
 
-    #[Assert\NotBlank(allowNull: true)]
-    #[ORM\Column(type: Types::BLOB, nullable: true)]
-    private ?string $photo = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $avatarName = null;
 
     #[Assert\NotBlank]
     #[Assert\Length(max: 255)]
@@ -192,14 +191,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getPhoto()
+    public function getAvatarName(): ?string
     {
-        return $this->photo;
+        return $this->avatarName;
     }
 
-    public function setPhoto($photo): static
+    public function setAvatarName($avatarName): static
     {
-        $this->photo = $photo;
+        $this->avatarName = $avatarName;
 
         return $this;
     }

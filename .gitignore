@@ -37,3 +37,4 @@
 /tests/Support/Data/.gitkeep
 
 .twig-cs-fixer.cache
+/public/uploads/

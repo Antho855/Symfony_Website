@@ -10,6 +10,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\String\Slugger\SluggerInterface;
+use Psy\Readline\Hoa\FileException;
 
 final class UserController extends AbstractController
 {
@@ -19,6 +21,7 @@ final class UserController extends AbstractController
         if ($this->getUser() !== $user) {
             return $this->redirectToRoute('app_index');
         }
+
         return $this->render('user/index.html.twig', [
             'user' => $user,
         ]);
@@ -29,6 +32,7 @@ final class UserController extends AbstractController
         User $user,
         Request $request,
         EntityManagerInterface $entityManager,
+        SluggerInterface $slugger,
     ): Response {
         if ($this->getUser() !== $user) {
             return $this->redirectToRoute('app_index');
@@ -37,6 +41,19 @@ final class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+            $avatar = $form->get('avatarFile')->getData();
+            if ($avatar) {
+                $avatarName = pathinfo($avatar->getClientOriginalName(), PATHINFO_FILENAME);
+                $avatarName = $slugger->slug($avatarName);
+                $avatarName = $avatarName.'-'.uniqid().'.'.$avatar->guessExtension();
+                try {
+                    $avatar->move($this->getParameter('avatars_dir'), $avatarName);
+                } catch (FileException $e) {
+
+                }
+                $user->setAvatarName($avatarName);
+            }
             $entityManager->flush();
 
             return $this->redirectToRoute('app_user', ['id' => $user->getId()]);
@@ -53,12 +70,25 @@ final class UserController extends AbstractController
         EntityManagerInterface $entityManager,
         Request $request,
         UserPasswordHasherInterface $hasher,
+        SluggerInterface $slugger,
     ): Response {
         $user = new User();
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $user = $form->getData();
+            $avatar = $form->get('avatarFile')->getData();
+            if ($avatar) {
+                $avatarName = pathinfo($avatar->getClientOriginalName(), PATHINFO_FILENAME);
+                $avatarName = $slugger->slug($avatarName);
+                $avatarName = $avatarName.'-'.uniqid().'.'.$avatar->guessExtension();
+                try {
+                    $avatar->move($this->getParameter('avatars_dir'), $avatarName);
+                } catch (FileException $e) {
+
+                }
+                $user->setAvatarName($avatarName);
+            }
             $user->setPassword($hasher->hashPassword($user, $user->getPassword()));
             $user->setRoles(['ROLE_USER']);
             $entityManager->persist($user);

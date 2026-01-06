@@ -5,13 +5,13 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Form\UserType;
 use Doctrine\ORM\EntityManagerInterface;
+use Psy\Readline\Hoa\FileException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\String\Slugger\SluggerInterface;
-use Psy\Readline\Hoa\FileException;
 
 final class UserController extends AbstractController
 {
@@ -33,15 +33,18 @@ final class UserController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
         SluggerInterface $slugger,
+        UserPasswordHasherInterface $hasher,
     ): Response {
         if ($this->getUser() !== $user) {
             return $this->redirectToRoute('app_index');
         }
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
-
         if ($form->isSubmitted() && $form->isValid()) {
-
+            $plainPassword = $form->get('plainPassword')->getData();
+            if ($plainPassword) {
+                $user->setPassword($hasher->hashPassword($user, $plainPassword));
+            }
             $avatar = $form->get('avatarFile')->getData();
             if ($avatar) {
                 $avatarName = pathinfo($avatar->getClientOriginalName(), PATHINFO_FILENAME);
@@ -50,7 +53,6 @@ final class UserController extends AbstractController
                 try {
                     $avatar->move($this->getParameter('avatars_dir'), $avatarName);
                 } catch (FileException $e) {
-
                 }
                 $user->setAvatarName($avatarName);
             }
@@ -73,10 +75,13 @@ final class UserController extends AbstractController
         SluggerInterface $slugger,
     ): Response {
         $user = new User();
-        $form = $this->createForm(UserType::class, $user);
+        $form = $this->createForm(UserType::class, $user, [
+            'validation_groups' => ['Default', 'creation'],
+        ]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $user = $form->getData();
+            $plainPassword = $form->get('plainPassword')->getData();
+            $user->setPassword($hasher->hashPassword($user, $plainPassword));
             $avatar = $form->get('avatarFile')->getData();
             if ($avatar) {
                 $avatarName = pathinfo($avatar->getClientOriginalName(), PATHINFO_FILENAME);
@@ -85,11 +90,9 @@ final class UserController extends AbstractController
                 try {
                     $avatar->move($this->getParameter('avatars_dir'), $avatarName);
                 } catch (FileException $e) {
-
                 }
                 $user->setAvatarName($avatarName);
             }
-            $user->setPassword($hasher->hashPassword($user, $user->getPassword()));
             $user->setRoles(['ROLE_USER']);
             $entityManager->persist($user);
             $entityManager->flush();

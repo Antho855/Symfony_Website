@@ -18,9 +18,9 @@ final class ChatbotController extends AbstractController
 
         $responses = [
             'bonjour' => 'Bonjour 👋 Comment puis-je vous aider ?',
-            'salut' => 'Salut 🙂 Que puis-je faire pour vous ?',
-            'hello' => 'Hello 👋 Besoin d’aide ?',
-            'coucou' => 'Coucou 🙂 Je suis là pour vous aider.',
+            'salut' => 'Salut 🙂',
+            'hello' => 'Hello 👋',
+            'coucou' => 'Coucou 🙂',
 
             'prix' => 'Les tarifs sont indiqués sur chaque annonce de logement.',
             'tarif' => 'Les tarifs varient selon le logement et la ville.',

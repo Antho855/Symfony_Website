@@ -61,15 +61,20 @@ final class ChatbotController extends AbstractController
             'animaux' => 'Les animaux sont acceptés selon les logements.',
         ];
 
+        $matchedResponses = [];
 
         foreach ($responses as $keyword => $response) {
             if (str_contains($message, $keyword)) {
-                return $this->json(['reply' => $response]);
+                $matchedResponses[] = $response;
             }
         }
 
+        if (empty($matchedResponses)) {
+            $matchedResponses[] = 'Je n’ai pas compris 😕 Pouvez-vous reformuler ?';
+        }
+
         return $this->json([
-            'reply' => 'Je n’ai pas compris. Pouvez-vous reformuler ?',
+            'replies' => array_unique($matchedResponses),
         ]);
     }
 

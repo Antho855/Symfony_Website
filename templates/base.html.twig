@@ -28,9 +28,18 @@
 
                     <div class="d-flex align-items-center">
                         {% if app.user %}
-
-                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="btn primary-button me-2">
-                                Votre profil
+                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="me-2">
+                                <div class="d-flex gap-2">
+                                {% if app.user.avatarName %}
+                                    <img src="{{ asset('uploads/avatars/'~app.user.avatarName) }}" alt="Avatar utilisateur" width="30px">
+                                {% else %}
+                                    <img src="{{ asset('avatar.png') }}" alt="Avatar par défaut" width="50px">
+                                {% endif %}
+                                    <div class="d-flex flex-column">
+                                        <div class="lastname text-decoration-none">{{ app.user.lastname }}</div>
+                                        <div class="firstname">{{ app.user.firstname }}</div>
+                                    </div>
+                                </div>
                             </a>
 
                             {% if app.request.get('_route') != 'app_login' %}

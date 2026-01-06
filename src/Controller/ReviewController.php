@@ -50,10 +50,35 @@ final class ReviewController extends AbstractController
         ]);
     }
 
-    #[Route('/review/create')]
-    public function create(): Response
-    {
-        return $this->render('review/create.html.twig');
+    #[Route('/review/create/{id}', requirements: ['id' => '\d+'])]
+    public function create(
+        Request $request,
+        Housing $housing,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $user = $this->getUser();
+        $review = new Review();
+
+        $review->setReviewDate(new \DateTime());
+
+        $form = $this->createForm(ReviewType::class, $review, [
+            'user' => $user,
+            'housing' => $housing,
+        ]);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($review);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
+        return $this->render('review/create.html.twig', [
+            'form' => $form,
+            'housing' => $housing,
+        ]);
     }
 
     #[Route('/review/{id}/delete', requirements: ['id' => '\d+'])]

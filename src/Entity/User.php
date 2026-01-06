@@ -47,7 +47,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private array $roles = [];
 
-    #[Assert\NotBlank]
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $avatarName = null;
 

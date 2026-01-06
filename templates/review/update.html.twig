@@ -1,16 +1,79 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CoLive - Mettre à jour votre avis{% endblock %}
+{% block title %}Modifier votre avis{% endblock %}
 
 {% block main %}
-    {{ form_start(form) }}
-        {{ form_row(form.rating) }}
-        {{ form_row(form.comment) }}
-        <button type="submit" class="btn primary-button btn-primary">
-            Modifier
-        </button>
-    {{ form_end(form) }}
+    <style>
+        .form-errors-style ul {
+            margin-bottom: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+    </style>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <div class="border-bottom pb-3 mb-4">
+                    <h1 class="title mb-1">Modifier votre avis</h1>
+                    <p class="text-muted m-0">
+                        Concernant votre séjour au logement :
+                        <span class="fw-bold text-black">{{ review.reservation.housing.title }}</span>
+                    </p>
+                </div>
+
+                {{ form_start(form) }}
+
+                {% if not form.vars.valid %}
+                    <div class="alert alert-danger d-flex align-items-baseline gap-2 mb-4">
+                        ⚠
+                        <div class="small form-errors-style">
+                            {{ form_errors(form) }}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="mb-4">
+                    <label class="mb-1 fw-bold small text-muted">VOTRE NOTE</label>
+                        {{ form_widget(form.rating, {'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'Entre 1 et 5'
+                        }})
+                        }}
+                    <div class="mt-1 small text-muted">Une note de 1 à 5.</div>
+
+                    <div class="form-errors-style text-danger small fw-bold">
+                        {{ form_errors(form.rating) }}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="mb-1 fw-bold small text-muted">VOTRE COMMENTAIRE</label>
+                    {{ form_widget(form.comment, {'attr': {
+                        'class': 'form-control',
+                        'rows': '5',
+                        'placeholder': 'Partagez votre expérience (propreté, localisation, accueil...)'
+                    }}) }}
+
+                    <div class="form-errors-style text-danger small fw-bold">
+                        {{ form_errors(form.comment) }}
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 align-items-center mt-4">
+                    <button type="submit" class="btn primary-button btn-primary px-4">
+                        Modifier
+                    </button>
+
+                    <a href="{{ path('app_housing_show', {'id': review.reservation.housing.id}) }}" class="text-decoration-none text-muted">
+                        Annuler
+                    </a>
+                </div>
+
+                {{ form_end(form) }}
+
+            </div>
+        </div>
+    </div>
 {% endblock %}
-
-
-

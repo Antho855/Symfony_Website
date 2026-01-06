@@ -4,10 +4,16 @@
 {% form_theme form 'bootstrap_5_layout.html.twig' %}
 
 {% block main %}
-    <div class="mx-auto mb-4 col-12 col-md-10">
-        <h1 class="title my-4">
-            Édition de {{ user.firstname }} {{ user.lastname }}
-        </h1>
-        {{ include('/user/_form.html.twig', {submit_label: 'Modifier', form: form}, with_context: false) }}
+    <div class="d-flex align-items-center justify-content-center mt-4 mb-4">
+
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5" style="max-width: 800px; width: 100%;">
+
+            <h1 class="title my-4">
+                Édition de {{ user.firstname }} {{ user.lastname }}
+            </h1>
+            {{ include('/user/_form.html.twig', {submit_label: 'Modifier', form: form}, with_context: false) }}
+
+        </div>
+
     </div>
 {% endblock %}

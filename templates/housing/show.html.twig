@@ -105,8 +105,8 @@
                 <div class="my-4 p-3 border-top border-bottom rounded-1 d-flex justify-content-start gap-2 align-items-center">
                     {% if housing.owner %}
 
-                        {% if housing.owner.photo is not null %}
-                            <img src="data:image/png;base64,{{ housing.owner.photo }}"
+                        {% if housing.owner.avatarName %}
+                            <img src="/{{ asset('uploads/avatars/' ~ housing.owner.avatarName) }}"
                                  alt="Avatar utilisateur"
                                  width="50px"
                                  class="rounded-circle"

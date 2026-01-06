@@ -28,18 +28,29 @@
 
                     <div class="d-flex align-items-center">
                         {% if app.user %}
-
-                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="btn primary-button me-2">
-                                Votre profil
+                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="profile-link me-2 text-decoration-none text-dark p-2 d-inline-block">
+                                <div class="d-flex gap-2 align-items-center">
+                                {% if app.user.avatarName %}
+                                    <img
+                                        src="{{ asset('uploads/avatars/'~app.user.avatarName) }}"
+                                        alt="Avatar utilisateur"
+                                        width="30px"
+                                        height="30px"
+                                        class="rounded-circle">
+                                {% else %}
+                                    <img
+                                        src="{{ asset('avatar.png') }}"
+                                        alt="Avatar par défaut"
+                                        width="30px"
+                                        height="30px"
+                                        class="rounded-circle">
+                                {% endif %}
+                                    <div class="d-flex flex-column small lh-sm">
+                                        <div class="firstname fw-semibold">{{ app.user.firstname }}</div>
+                                        <div class="lastname text-muted small">{{ app.user.lastname }}</div>
+                                    </div>
+                                </div>
                             </a>
-
-                            {% if app.request.get('_route') != 'app_login' %}
-
-                                <a href="{{ path('app_logout') }}" class="btn btn-secondary me-2">
-                                    Se déconnecter
-                                </a>
-
-                            {% endif %}
 
                         {% else %}
 
@@ -60,7 +71,15 @@
 
 
                     <div class="collapse navbar-collapse" id="navbarNav">
+
                         <ul class="navbar-nav p-1">
+                            {% if app.user %}
+                                <li class="nav-item mb-2">
+                                    <a href="{{ path('app_logout') }}" style="text-decoration: none">
+                                        Se déconnecter
+                                    </a>
+                                </li>
+                            {% endif %}
                             <form action="{{ path('app_housing') }}" class="d-flex gap-1" role="search">
                                 <input class="form-control flex-grow-1 me-2" type="search" placeholder="Rechercher ?" aria-label="Search" name="search" value="{{ search|default('') }}">
 

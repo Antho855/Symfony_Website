@@ -9,7 +9,12 @@
 </div>
 {{ form_row(form.avatarFile, {label: 'Votre avatar (PNG ou JPG)'}) }}
 {{ form_row(form.email, {label: 'Email'}) }}
-{{ form_row(form.password, {label: 'Mot de Passe'}) }}
+{{ form_row(form.plainPassword, {
+    label: 'Mot de Passe',
+    attr: {
+        placeholder: submit_label~' le mot de passe'
+    }
+}) }}
 {{ form_row(form.phone, {label: 'N° Tel'}) }}
 {{ form_row(form.university, {label: 'Université'}) }}
 {{ form_row(form.educationLevel, {label: 'Niveau d etude'}) }}

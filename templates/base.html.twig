@@ -27,11 +27,30 @@
                     </div>
 
                     <div class="d-flex align-items-center">
-                        {% if is_granted('ROLE_USER') %}
-                            <a href="{{ path('app_user',  {'id' : app.user.id})}}" class="btn primary-button me-2">Votre profil</a>
-                            <a href="{{ path('app_logout') }}" class="btn btn-secondary me-2">Se déconnecter</a>
+                        {% if app.user %}
+
+                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="btn primary-button me-2">
+                                Votre profil
+                            </a>
+
+                            {% if app.request.get('_route') != 'app_login' %}
+
+                                <a href="{{ path('app_logout') }}" class="btn btn-secondary me-2">
+                                    Se déconnecter
+                                </a>
+
+                            {% endif %}
+
                         {% else %}
-                            <a href="{{ path('app_login') }}" style="text-decoration: none" class="primary-button me-2">Se connecter</a>
+
+                            {% if app.request.get('_route') != 'app_login' %}
+
+                                <a href="{{ path('app_login') }}" style="text-decoration: none" class="primary-button me-2">
+                                    Se connecter
+                                </a>
+
+                            {% endif %}
+
                         {% endif %}
 
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">

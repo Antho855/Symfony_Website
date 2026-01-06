@@ -134,6 +134,23 @@
                 container.appendChild(div);
                 container.scrollTop = container.scrollHeight;
             }
+
+            function sendMessage() {
+                const input = document.getElementById('chatbotInput');
+                const message = input.value.trim();
+                if (!message) return;
+
+                addMessage(message, 'user');
+                input.value = '';
+
+                fetch('{{ path("chatbot_message") }}', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({message})
+                })
+                    .then(r => r.json())
+                    .then(d => addMessage(d.reply, 'bot'));
+            }
         </script>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

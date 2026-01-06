@@ -149,7 +149,11 @@
                     body: JSON.stringify({message})
                 })
                     .then(r => r.json())
-                    .then(d => addMessage(d.reply, 'bot'));
+                    .then(data => {
+                        data.replies.forEach(reply => {
+                            addMessage(reply, 'bot');
+                        });
+                    });
             }
         </script>
 

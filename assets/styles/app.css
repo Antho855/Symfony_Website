@@ -76,3 +76,12 @@
     max-width: 1000px;
 }
 
+.profile-link {
+    transition: background-color 0.2s ease;
+}
+
+.profile-link:hover {
+    background-color: #FFEDD5;
+    border-radius: 6px;
+}
+

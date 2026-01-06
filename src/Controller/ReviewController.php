@@ -2,10 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\Housing;
 use App\Entity\Review;
 use App\Form\ReviewType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -83,8 +85,34 @@ final class ReviewController extends AbstractController
 
     #[Route('/review/{id}/delete', requirements: ['id' => '\d+'])]
     public function delete(
+        Request $request,
         Review $review,
+        EntityManagerInterface $entityManager
     ): Response {
-        return $this->render('review/delete.html.twig');
+        if ($review->getReservation()->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException("Vous ne pouvez pas supprimer cet avis.");
+        }
+
+        $form = $this->createFormBuilder($review)
+            ->add('delete', SubmitType::class, ['label' => 'Supprimer'])
+            ->add('cancel', SubmitType::class, ['label' => 'Annuler'])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        // 3. Traitement de la suppression
+        if ($form->isSubmitted() && $form->isValid()) {
+            $housingId = $review->getReservation()->getHousing()->getId();
+
+            $entityManager->remove($review);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_housing_show', ['id' => $housingId]);
+        }
+
+        return $this->render('review/delete.html.twig', [
+            'review' => $review,
+            'form' => $form,
+        ]);
     }
 }

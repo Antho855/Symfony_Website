@@ -78,15 +78,16 @@
 
     <div class="position-fixed end-0 mb-5 me-3" style="bottom:0; z-index:100">
             <button
+                id="chatbotButton"
                 class="btn btn-primary rounded-circle shadow"
                 style="width:60px;height:60px"
-                onclick="toggleChatbot()"
+                onclick="openChatbot()"
             >💬</button>
 
             <div id="chatbotWindow" class="card shadow mt-2 d-none" style="width:320px">
-                <div class="card-header bg-primary text-primary d-flex justify-content-between">
+                <div class="card-header bg-primary title text-primary d-flex justify-content-between">
                     Assistant
-                    <button class="btn btn-sm btn-light" onclick="toggleChatbot()">✕</button>
+                    <button class="btn btn-sm btn-light" onclick="closeChatbot()">✕</button>
                 </div>
 
                 <div id="chatbotMessages" class="card-body overflow-auto" style="height:240px"></div>
@@ -106,8 +107,14 @@
         </div>
 
         <script>
-            function toggleChatbot() {
-                document.getElementById('chatbotWindow').classList.toggle('d-none');
+            function openChatbot() {
+                document.getElementById('chatbotWindow').classList.remove('d-none');
+                document.getElementById('chatbotButton').classList.add('d-none');
+            }
+
+            function closeChatbot() {
+                document.getElementById('chatbotWindow').classList.add('d-none');
+                document.getElementById('chatbotButton').classList.remove('d-none');
             }
 
             function addMessage(text, sender) {
@@ -124,7 +131,7 @@
                       style="
                       max-width: 75%;
                       white-space: normal;
-                      ${sender === 'user' ? 'background-color:#E87E35;' : ''}
+                      ${sender === 'user' ? 'background-color:#F97316;' : ''}
                     "
                   >
                     ${text}
@@ -149,7 +156,11 @@
                     body: JSON.stringify({message})
                 })
                     .then(r => r.json())
-                    .then(d => addMessage(d.reply, 'bot'));
+                    .then(data => {
+                        data.replies.forEach(reply => {
+                            addMessage(reply, 'bot');
+                        });
+                    });
             }
         </script>
 

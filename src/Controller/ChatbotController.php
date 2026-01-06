@@ -18,9 +18,9 @@ final class ChatbotController extends AbstractController
 
         $responses = [
             'bonjour' => 'Bonjour 👋 Comment puis-je vous aider ?',
-            'salut' => 'Salut 🙂 Que puis-je faire pour vous ?',
-            'hello' => 'Hello 👋 Besoin d’aide ?',
-            'coucou' => 'Coucou 🙂 Je suis là pour vous aider.',
+            'salut' => 'Salut 🙂',
+            'hello' => 'Hello 👋',
+            'coucou' => 'Coucou 🙂',
 
             'prix' => 'Les tarifs sont indiqués sur chaque annonce de logement.',
             'tarif' => 'Les tarifs varient selon le logement et la ville.',
@@ -61,15 +61,20 @@ final class ChatbotController extends AbstractController
             'animaux' => 'Les animaux sont acceptés selon les logements.',
         ];
 
+        $matchedResponses = [];
 
         foreach ($responses as $keyword => $response) {
             if (str_contains($message, $keyword)) {
-                return $this->json(['reply' => $response]);
+                $matchedResponses[] = $response;
             }
         }
 
+        if (empty($matchedResponses)) {
+            $matchedResponses[] = 'Je n’ai pas compris 😕 Pouvez-vous reformuler ?';
+        }
+
         return $this->json([
-            'reply' => 'Je n’ai pas compris. Pouvez-vous reformuler ?',
+            'replies' => array_unique($matchedResponses),
         ]);
     }
 

@@ -87,7 +87,11 @@
                         <span class="material-symbols-outlined text-warning">
                         kid_star
                         </span>
-                        <span class="fw-bold">4.6 / 5</span>
+                        {% if housing.averageRating %}
+                            <span class="fw-bold">{{ housing.averageRating }} / 5</span>
+                        {% else %}
+                            <span class="fw-bold">Aucun avis</span>
+                        {% endif %}
 
                     </p>
                     <p class="mb-0 d-flex flex-column text-center">
@@ -98,9 +102,23 @@
                     </p>
                 </div>
 
-                <div class="my-4 p-3 border-top border-bottom rounded-1">
-                    {# Bloc en dessous a modifier pour ajouter la pdp de l'hote #}
+                <div class="my-4 p-3 border-top border-bottom rounded-1 d-flex justify-content-start gap-2 align-items-center">
                     {% if housing.owner %}
+
+                        {% if housing.owner.photo is not null %}
+                            <img src="data:image/png;base64,{{ housing.owner.photo }}"
+                                 alt="Avatar utilisateur"
+                                 width="50px"
+                                 class="rounded-circle"
+                            >
+                        {% else %}
+                            <img src="{{ asset('avatar.png') }}"
+                                 alt="Avatar par défaut"
+                                 width="50px"
+                                 class="rounded-circle"
+                            >
+                        {% endif %}
+
                         <p class="card-text">
                             Hôte :
                             <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>

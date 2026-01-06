@@ -26,7 +26,13 @@ final class ReviewController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
     ): Response {
-        $form = $this->createForm(ReviewType::class, $review);
+        $user = $this->getUser();
+        $currentHousing = $review->getReservation()->getHousing();
+
+        $form = $this->createForm(ReviewType::class, $review, [
+            'user' => $user,
+            'housing' => $currentHousing,
+        ]);
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -34,7 +40,7 @@ final class ReviewController extends AbstractController
 
             return $this->redirectToRoute(
                 'app_housing_show',
-                ['id' => $review->getReservation()->getHousing()->getId()]
+                ['id' => $currentHousing->getId()]
             );
         }
 

@@ -44,6 +44,18 @@
     </div>
 </div>
 
+<div class="mb-4">
+    <label class="mb-1 fw-bold small text-muted">VOTRE RESERVATION</label>
+    {{ form_widget(form.reservation, {'attr': {
+        'class': 'form-select',
+        'placeholder': 'Sélectionnez le séjour concerné'
+    }}) }}
+
+    <div class="form-errors-style text-danger small fw-bold">
+        {{ form_errors(form.reservation) }}
+    </div>
+</div>
+
 <div class="d-flex gap-4 align-items-center mt-4">
     <button type="submit" class="btn primary-button btn-primary px-4">
         {{ button }}

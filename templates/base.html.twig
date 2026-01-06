@@ -34,20 +34,20 @@
                                     <img
                                         src="{{ asset('uploads/avatars/'~app.user.avatarName) }}"
                                         alt="Avatar utilisateur"
-                                        width="28px"
-                                        height="28px"
+                                        width="30px"
+                                        height="30px"
                                         class="rounded-circle">
                                 {% else %}
                                     <img
                                         src="{{ asset('avatar.png') }}"
                                         alt="Avatar par défaut"
-                                        width="28px"
-                                        height="28px"
+                                        width="30px"
+                                        height="30px"
                                         class="rounded-circle">
                                 {% endif %}
                                     <div class="d-flex flex-column small lh-sm">
-                                        <div class="lastname fw-semibold">{{ app.user.lastname }}</div>
-                                        <div class="firstname text-muted small">{{ app.user.firstname }}</div>
+                                        <div class="firstname fw-semibold">{{ app.user.firstname }}</div>
+                                        <div class="lastname text-muted small">{{ app.user.lastname }}</div>
                                     </div>
                                 </div>
                             </a>

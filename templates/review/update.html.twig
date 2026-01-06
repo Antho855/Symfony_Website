@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier votre avis{% endblock %}
+{% block title %}CoLive- Modifier votre avis{% endblock %}
 
 {% block main %}
     <div class="container mt-4">
@@ -15,7 +15,7 @@
                     </p>
                 </div>
 
-                {{ include('review/_form.html.twig', {form:form, button:'Modifier'}) }}
+                {{ include('review/_form.html.twig', {form:form, button:'Modifier', update:true}) }}
 
             </div>
         </div>

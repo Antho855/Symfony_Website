@@ -104,21 +104,7 @@
 
                 <div class="my-4 p-3 border-top border-bottom rounded-1 d-flex justify-content-start gap-2 align-items-center">
                     {% if housing.owner %}
-
-                        {% if housing.owner.photo is not null %}
-                            <img src="data:image/png;base64,{{ housing.owner.photo }}"
-                                 alt="Avatar utilisateur"
-                                 width="50px"
-                                 class="rounded-circle"
-                            >
-                        {% else %}
-                            <img src="{{ asset('avatar.png') }}"
-                                 alt="Avatar par défaut"
-                                 width="50px"
-                                 class="rounded-circle"
-                            >
-                        {% endif %}
-
+                        {{ include('/user/_avatar.html.twig', {avatarName: housing.owner.avatarName, taille: '50px'}) }}
                         <p class="card-text">
                             Hôte :
                             <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>

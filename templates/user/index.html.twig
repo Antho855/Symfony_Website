@@ -7,12 +7,7 @@
         <div class="d-flex flex-column flex-md-row align-items-md-center  gap-4">
             <div class="d-flex justify-content-center">
                 <div class="rounded-circle overflow-hidden">
-                    {% if user.avatarName %}
-                        <img src="{{ asset('uploads/avatars/'~user.avatarName) }}" alt="Avatar utilisateur" width="150px">
-                    {% else %}
-                        {# Affichage de l'image par défaut si NULL #}
-                        <img src="{{ asset('avatar.png') }}" alt="Avatar par défaut" width="150px">
-                    {% endif %}
+                    {{ include('/user/_avatar.html.twig', {avatarName: user.avatarName}) }}
                 </div>
             </div>
             <div class="mb-1 d-flex flex-column text-center text-md-start flex-md-grow-1">

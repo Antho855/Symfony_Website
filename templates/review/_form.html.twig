@@ -61,9 +61,15 @@
         {{ button }}
     </button>
 
+    {% if update %}
     <a href="{{ path('app_housing_show', {'id': review.reservation.housing.id}) }}" class="text-decoration-none text-muted">
         Annuler
     </a>
+    {% else %}
+    <a href="{{ path('app_housing_show', {'id': housing.id}) }}" class="text-decoration-none text-muted">
+        Annuler
+    </a>
+    {% endif %}
 </div>
 
 {{ form_end(form) }}

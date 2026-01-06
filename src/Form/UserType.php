@@ -13,6 +13,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Validator\Constraints\File;
+use Symfony\Component\Validator\Constraints\Length;
 
 class UserType extends AbstractType
 {
@@ -83,11 +84,15 @@ class UserType extends AbstractType
                 ]
             )
             ->add(
-                'password',
+                'plainPassword',
                 PasswordType::class,
                 [
                     'required' => false,
-                    'label' => 'Mot de passe',
+                    'mapped' => false,
+                    'attr' => ['autocomplete' => 'new-password'],
+                    'constraints' => [
+                        new Length(min: 4, minMessage: 'Au moins 4 caractères'),
+                    ],
                 ]
             )
             ->add('avatarFile', FileType::class, [

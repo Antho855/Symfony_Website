@@ -1,6 +1,6 @@
 {% if avatarName %}
-    <img src="{{ asset('uploads/avatars/'~avatarName) }}" alt="Avatar utilisateur" width="{{ taille|default('150px') }}" class="rounded-circle">
+    <img src="{{ asset('uploads/avatars/'~avatarName) }}" alt="Avatar utilisateur" height="{{ taille|default('150px') }}" width="{{ taille|default('150px') }}" class="rounded-circle">
 {% else %}
     {# Affichage de l'image par défaut si NULL #}
-    <img src="{{ asset('avatar.png') }}" alt="Avatar par défaut" width="{{ taille|default('150px') }}" class="rounded-circle">
+    <img src="{{ asset('avatar.png') }}" alt="Avatar par défaut" height="{{ taille|default('150px') }}" width="{{ taille|default('150px') }}" class="rounded-circle">
 {% endif %}

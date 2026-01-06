@@ -84,7 +84,6 @@ class UserType extends AbstractType
                 'password',
                 PasswordType::class,
                 [
-                    'mapped' => false,
                     'required' => false,
                     'label' => 'Mot de passe',
                 ]

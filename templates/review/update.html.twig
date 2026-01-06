@@ -3,7 +3,13 @@
 {% block title %}CoLive - Mettre à jour votre avis{% endblock %}
 
 {% block main %}
-
+    {{ form_start(form) }}
+        {{ form_row(form.rating) }}
+        {{ form_row(form.comment) }}
+        <button type="submit" class="btn primary-button btn-primary">
+            Modifier
+        </button>
+    {{ form_end(form) }}
 {% endblock %}
 
 

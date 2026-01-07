@@ -1,0 +1,14 @@
+{% if notifications is empty %}
+    <li><span class="dropdown-item text-muted">Aucune notification</span></li>
+{% else %}
+
+    {% for notif in notifications %}
+        <li>
+            <div class="dropdown-item d-flex flex-column gap-1 p-2 border-bottom" style="min-width: 300px; white-space: normal;">
+                <span class="fw-bold small text-primary">{{ notif.title }}</span>
+                <span class="small text-muted">{{ notif.message }}</span>
+            </div>
+        </li>
+    {% endfor %}
+
+{% endif %}

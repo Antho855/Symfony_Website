@@ -17,10 +17,16 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ReviewController extends AbstractController
 {
     #[Route('/review', name: 'app_review')]
-    public function index(): Response
-    {
+    public function index(
+        ReviewRepository $reviewRepository
+    ): Response {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
+        $user = $this->getUser();
+        $reviews = $reviewRepository->findReviewsByUser($user);
+
         return $this->render('review/index.html.twig', [
-            'controller_name' => 'ReviewController',
+            'reviews' => $reviews,
         ]);
     }
 
@@ -127,7 +133,6 @@ final class ReviewController extends AbstractController
 
         $form->handleRequest($request);
 
-        // 3. Traitement de la suppression
         if ($form->isSubmitted() && $form->isValid()) {
             $housingId = $review->getReservation()->getHousing()->getId();
 

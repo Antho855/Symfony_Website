@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Housing;
 
+use App\Entity\Housing;
+use App\Entity\User;
 use App\Factory\HousingFactory;
 use App\Factory\UserFactory;
 use App\Tests\Support\ControllerTester;
 
-final class IndexCest
+final class HousingIndexCest
 {
     public function housingListIsEmpty(ControllerTester $I): void
     {
@@ -20,13 +22,42 @@ final class IndexCest
 
     public function housingListContainsRightNumberOfItems(ControllerTester $I): void
     {
-        HousingFactory::createMany(3, [
-            'owner' => UserFactory::createOne(),
+        $ownerId = $I->haveInRepository(User::class, [
+            'email' => 'constantin.lyfoung@gmail.com',
+            'password' => password_hash('123456', PASSWORD_BCRYPT),
+            'firstName' => 'Constantin',
+            'lastName' => 'Lyfoung',
+            'university' => 'IUT Reims',
+            'educationLevel' => 'BUT Info 2',
+            'phone' => '0653984216',
+            'bio' => 'Bio',
+            'photo' => null,
+            'isVerified' => true,
         ]);
+
+        $owner = $I->grabEntityFromRepository(User::class, ['id' => $ownerId]);
+
+        for ($i = 1; $i <= 3; ++$i) {
+            $I->haveInRepository(Housing::class, [
+                'creationDate' => new \DateTime('2005-04-03'),
+                'title' => 'Maison '.$i,
+                'owner' => $owner,
+                'price' => 500 + (50 * $i),
+                'city' => 'Reims',
+                'description' => 'Description',
+                'nbRooms' => 4,
+                'nbBedrooms' => 3,
+                'surfaceArea' => 100,
+                'type' => 'Maison',
+                'status' => 'Disponible',
+                'address' => '165 rue de Cernay',
+                'postalCode' => '51100',
+            ]);
+        }
 
         $I->amOnPage('/housing');
         $I->seeResponseCodeIs(200);
-        $I->seeNumberOfElements('.row a[href*="/housing/"]', 3);
+        $I->seeNumberOfElements('.carousel', 3);
     }
 
     public function housingCardDisplaysCorrectInfo(ControllerTester $I): void

@@ -31,6 +31,11 @@ final class ReviewController extends AbstractController
         EntityManagerInterface $entityManager,
     ): Response {
         $user = $this->getUser();
+
+        if ($review->getReservation()->getUser() !== $user) {
+            throw $this->createAccessDeniedException("Vous ne pouvez pas modifier cet avis.");
+        }
+
         $currentHousing = $review->getReservation()->getHousing();
 
         $form = $this->createForm(ReviewType::class, $review, [

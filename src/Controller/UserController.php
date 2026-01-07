@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Notification;
 use App\Entity\User;
 use App\Form\UserType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -52,6 +53,12 @@ final class UserController extends AbstractController
                 }
                 $user->setAvatarName($avatarName);
             }
+            $notification = new Notification();
+            $notification->setTitle('Profil CoLive mis à jour');
+            $notification->setMessage('Les informations de votre profil ont bien été modifiées !');
+            $notification->setUser($user);
+            $entityManager->persist($notification);
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_user', ['id' => $user->getId()]);

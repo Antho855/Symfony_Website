@@ -45,7 +45,7 @@ final class HousingFactory extends PersistentProxyObjectFactory
             'nbRooms' => $nbRoom,
             'postalCode' => self::faker()->postcode(),
             'price' => self::faker()->randomFloat(2, 200, 1000),
-            'status' => self::faker()->Word(),
+            'status' => '',
             'surfaceArea' => self::faker()->randomFloat(2, 1),
             'title' => self::faker()->word(),
             'type' => self::faker()->word(),

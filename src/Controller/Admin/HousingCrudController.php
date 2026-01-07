@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Housing;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
@@ -13,6 +14,14 @@ class HousingCrudController extends AbstractCrudController
     public static function getEntityFqcn(): string
     {
         return Housing::class;
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Logements')
+            ->setEntityLabelInPlural('Logement')
+        ;
     }
 
     /*

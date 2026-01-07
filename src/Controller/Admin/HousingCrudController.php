@@ -22,8 +22,8 @@ class HousingCrudController extends AbstractCrudController
     public function configureCrud(Crud $crud): Crud
     {
         return $crud
-            ->setEntityLabelInSingular('Logements')
-            ->setEntityLabelInPlural('Logement')
+            ->setEntityLabelInSingular('Logement')
+            ->setEntityLabelInPlural('Logements')
         ;
     }
 

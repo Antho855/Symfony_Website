@@ -136,8 +136,11 @@ final class ReviewController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $housingId = $review->getReservation()->getHousing()->getId();
 
-            $entityManager->remove($review);
-            $entityManager->flush();
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($review);
+                $entityManager->flush();
+                $this->addFlash('success', 'Avis supprimé.');
+            }
 
             return $this->redirectToRoute('app_housing_show', ['id' => $housingId]);
         }

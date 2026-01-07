@@ -3,11 +3,11 @@
 {% block title %}CoLive - Mes réservations{% endblock %}
 
 {% block main %}
-    <div class="mt-4">
+    <div class="mt-4 mb-4">
         <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
             <h1 class="title">Mes réservations</h1>
             <a href="{{ path('app_housing') }}" class="btn btn-primary">
-                + Réserver un logement
+                Réserver un logement
             </a>
         </div>
         {% if reservations is empty %}
@@ -44,7 +44,7 @@
                                         Annuler
                                     </a>
                                 {% else %}
-                                    <span class="badge bg-">Terminé</span>
+                                    <span class="badge bg-success">Terminé</span>
                                 {% endif %}
                             </div>
                         </div>

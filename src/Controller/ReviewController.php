@@ -5,6 +5,8 @@ namespace App\Controller;
 use App\Entity\Housing;
 use App\Entity\Review;
 use App\Form\ReviewType;
+use App\Repository\ReservationRepository;
+use App\Repository\ReviewRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -15,10 +17,16 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ReviewController extends AbstractController
 {
     #[Route('/review', name: 'app_review')]
-    public function index(): Response
-    {
+    public function index(
+        ReviewRepository $reviewRepository
+    ): Response {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
+        $user = $this->getUser();
+        $reviews = $reviewRepository->findReviewsByUser($user);
+
         return $this->render('review/index.html.twig', [
-            'controller_name' => 'ReviewController',
+            'reviews' => $reviews,
         ]);
     }
 
@@ -29,6 +37,11 @@ final class ReviewController extends AbstractController
         EntityManagerInterface $entityManager,
     ): Response {
         $user = $this->getUser();
+
+        if ($review->getReservation()->getUser() !== $user) {
+            throw $this->createAccessDeniedException("Vous ne pouvez pas modifier cet avis.");
+        }
+
         $currentHousing = $review->getReservation()->getHousing();
 
         $form = $this->createForm(ReviewType::class, $review, [
@@ -57,8 +70,28 @@ final class ReviewController extends AbstractController
         Request $request,
         Housing $housing,
         EntityManagerInterface $entityManager,
+        ReservationRepository $reservationRepository,
+        ReviewRepository $reviewRepository,
     ): Response {
         $user = $this->getUser();
+
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        $existingReservation = $reservationRepository->findOneBy([
+            'user' => $user,
+            'housing' => $housing
+        ]);
+
+        if (!$existingReservation) {
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
+        if ($reviewRepository->hasUserReviewedHousing($user, $housing)) {
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
         $review = new Review();
 
         $review->setReviewDate(new \DateTime());
@@ -100,12 +133,14 @@ final class ReviewController extends AbstractController
 
         $form->handleRequest($request);
 
-        // 3. Traitement de la suppression
         if ($form->isSubmitted() && $form->isValid()) {
             $housingId = $review->getReservation()->getHousing()->getId();
 
-            $entityManager->remove($review);
-            $entityManager->flush();
+            if ($form->get('delete')->isClicked()) {
+                $entityManager->remove($review);
+                $entityManager->flush();
+                $this->addFlash('success', 'Avis supprimé.');
+            }
 
             return $this->redirectToRoute('app_housing_show', ['id' => $housingId]);
         }

@@ -9,7 +9,6 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class NotificationController extends AbstractController
 {
-    #[Route('/notification', name: 'app_notification')]
     public function userNotifications(NotificationRepository $notificationRepository): Response
     {
         $user = $this->getUser();
@@ -19,7 +18,7 @@ final class NotificationController extends AbstractController
             ['id' => 'DESC'],
         );
 
-        return $this->render('notification/_menu.html.twig', [
+        return $this->render('notification/_notifications.html.twig', [
             'notifications' => $notifications
         ]);
     }

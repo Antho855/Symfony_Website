@@ -70,7 +70,7 @@ final class HousingController extends AbstractController
         ]);
     }
 
-    #[Route('/housing/create', name: 'app_housing_create', requirements: ['id' => '\d+'])]
+    #[Route('/housing/create', name: 'app_housing_create')]
     public function create(Request $request, EntityManagerInterface $entityManager, HousingRepository $housingRepository, SluggerInterface $slugger): Response
     {
         $user = $this->getUser();

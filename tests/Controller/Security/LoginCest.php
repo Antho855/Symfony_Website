@@ -60,6 +60,7 @@ final class LoginCest
         $I->dontSee('Se connecter');
         $I->see("Se déconnecter de $firstName $lastName");
     }
+
     public function clickOnRegisterLinkGoesToRegistration(ControllerTester $I): void
     {
         $I->amOnPage('/login');

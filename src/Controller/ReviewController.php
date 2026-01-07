@@ -56,7 +56,7 @@ final class ReviewController extends AbstractController
     public function create(
         Request $request,
         Housing $housing,
-        EntityManagerInterface $entityManager
+        EntityManagerInterface $entityManager,
     ): Response {
         $user = $this->getUser();
         $review = new Review();
@@ -87,10 +87,10 @@ final class ReviewController extends AbstractController
     public function delete(
         Request $request,
         Review $review,
-        EntityManagerInterface $entityManager
+        EntityManagerInterface $entityManager,
     ): Response {
         if ($review->getReservation()->getUser() !== $this->getUser()) {
-            throw $this->createAccessDeniedException("Vous ne pouvez pas supprimer cet avis.");
+            throw $this->createAccessDeniedException('Vous ne pouvez pas supprimer cet avis.');
         }
 
         $form = $this->createFormBuilder($review)

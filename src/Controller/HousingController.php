@@ -96,7 +96,6 @@ final class HousingController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-
             $images = $form->get('images')->getData();
             foreach ($images as $image) {
                 $originalFilename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
@@ -144,7 +143,7 @@ final class HousingController extends AbstractController
             if ($form->get('delete')->isClicked()) {
                 $photoDir = $this->getParameter('photo_dir');
                 foreach ($housing->getPhotos() as $photo) {
-                    $filePath = $photoDir . '/' . $photo->getPhotoFilename();
+                    $filePath = $photoDir.'/'.$photo->getPhotoFilename();
                     if (file_exists($filePath)) {
                         unlink($filePath);
                     }

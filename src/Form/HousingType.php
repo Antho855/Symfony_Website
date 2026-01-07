@@ -36,10 +36,10 @@ class HousingType extends AbstractType
                             'maxSize' => '5M',
                             'mimeTypes' => [
                                 'image/jpeg',
-                                'image/png',],
+                                'image/png', ],
                             'mimeTypesMessage' => 'Veuillez uploader une image valide !',
-                        ])
-                    ])
+                        ]),
+                    ]),
                 ],
             ])
         ;

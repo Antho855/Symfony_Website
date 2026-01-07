@@ -16,7 +16,7 @@ class ReservationRepository extends ServiceEntityRepository
         parent::__construct($registry, Reservation::class);
     }
 
-    public function findReservationsByUser($user) : array
+    public function findReservationsByUser($user): array
     {
         $qb = $this->createQueryBuilder('r')
             ->where('r.user = :user')

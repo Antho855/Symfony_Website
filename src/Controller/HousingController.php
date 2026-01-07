@@ -6,6 +6,8 @@ use App\Entity\Housing;
 use App\Entity\HousingPhoto;
 use App\Form\HousingType;
 use App\Repository\HousingRepository;
+use App\Repository\ReservationRepository;
+use App\Repository\ReviewRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -19,11 +21,12 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 final class HousingController extends AbstractController
 {
     #[Route('/housing', name: 'app_housing')]
-    public function index(HousingRepository $housingRepository,
+    public function index(
+        HousingRepository $housingRepository,
         #[MapQueryParameter] ?string $search,
         #[MapQueryParameter] ?string $sort,
-        #[MapQueryParameter] ?string $order): Response
-    {
+        #[MapQueryParameter] ?string $order
+    ): Response {
         $housings = $housingRepository->search($search, $sort, $order ?? 'ASC');
 
         return $this->render('housing/index.html.twig', [
@@ -35,9 +38,36 @@ final class HousingController extends AbstractController
     }
 
     #[Route('/housing/{id}', name: 'app_housing_show', requirements: ['id' => '\d+'])]
-    public function show(Housing $housing): Response
-    {
-        return $this->render('housing/show.html.twig', ['housing' => $housing]);
+    public function show(
+        Housing $housing,
+        ReviewRepository $reviewRepository,
+        ReservationRepository $reservationRepository
+    ): Response {
+        $canReview = false;
+        $user = $this->getUser();
+
+        if ($user) {
+            $reservation = $reservationRepository->findOneBy([
+                'user' => $user,
+                'housing' => $housing
+            ]);
+
+            $alreadyReviewed = $reviewRepository->hasUserReviewedHousing($user, $housing);
+
+            if ($reservation
+                && $reservation->getEndDate() < new \DateTime()
+                && !$alreadyReviewed) {
+                $canReview = true;
+            }
+        }
+
+        $reviews = $reviewRepository->findReviewsByHousing($housing);
+
+        return $this->render('housing/show.html.twig', [
+            'housing' => $housing,
+            'reviews' => $reviews,
+            'canReview' => $canReview,
+        ]);
     }
 
     #[Route('/housing/create', name: 'app_housing_create', requirements: ['id' => '\d+'])]
@@ -120,9 +150,11 @@ final class HousingController extends AbstractController
             return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
         }
 
-        return $this->render('housing/update.html.twig',
+        return $this->render(
+            'housing/update.html.twig',
             ['form' => $form,
-                'housing' => $housing, ]);
+                'housing' => $housing, ]
+        );
     }
 
     #[Route('/housing/{id}/delete', requirements: ['id' => '\d+'])]
@@ -158,9 +190,11 @@ final class HousingController extends AbstractController
             return $this->redirectToRoute('app_housing');
         }
 
-        return $this->render('housing/delete.html.twig',
+        return $this->render(
+            'housing/delete.html.twig',
             ['housing' => $housing,
                 'form' => $form->createView(),
-            ]);
+            ]
+        );
     }
 }

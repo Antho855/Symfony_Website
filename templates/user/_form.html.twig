@@ -63,10 +63,7 @@
     {{ form_widget(form.bio, {'attr': {'class': 'form-control bg-light border-0 rounded-3 p-3', 'rows': '4', 'placeholder': 'Quelques mots sur vous ...'}}) }}
 </div>
 
-<div class="w-100 mt-4">
-    <button type="submit" class="btn btn-primary primary-button rounded-pill py-3 fw-bold shadow-sm w-100">
-        {{ submit_label|default('Ajouter') }}
-    </button>
-</div>
-
+<input class="primary-button w-100"
+       type="submit" placeholder="{{ submit_label|default('Ajouter') }}"
+       value="{{ submit_label|default('Ajouter') }}"/>
 {{ form_end(form) }}

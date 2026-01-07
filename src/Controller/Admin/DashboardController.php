@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Housing;
 use App\Entity\Reservation;
+use App\Entity\Review;
 use App\Entity\User;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -31,5 +32,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToCrud('Utilisateurs', 'fas fa-list', User::class);
         yield MenuItem::linkToCrud('Logements', 'fas fa-list', Housing::class);
         yield MenuItem::linkToCrud('Réservations', 'fas fa-list', Reservation::class);
+        yield MenuItem::linkToCrud('Avis', 'fas fa-list', Review::class);
+
     }
 }

@@ -29,8 +29,8 @@ class ReviewType extends AbstractType
             ->add('reservation', EntityType::class, [
                 'class' => Reservation::class,
                 'choice_label' => function (Reservation $reservation) {
-                    return 'Séjour du ' . $reservation->getStartDate()->format('d/m/Y') .
-                        ' au ' . $reservation->getEndDate()->format('d/m/Y');
+                    return 'Séjour du '.$reservation->getStartDate()->format('d/m/Y').
+                        ' au '.$reservation->getEndDate()->format('d/m/Y');
                 },
                 'query_builder' => function (ReservationRepository $r) use ($user, $housing) {
                     return $r->createQueryBuilder('r')

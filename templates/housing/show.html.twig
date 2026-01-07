@@ -107,7 +107,9 @@
                         {{ include('/user/_avatar.html.twig', {avatarName: housing.owner.avatarName, taille: '50px'}) }}
                         <p class="card-text">
                             Hôte :
-                            <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
+                            <a href="{{ path('app_user', {'id' : housing.owner.id})}}" style="text-decoration: none; color: #E87E35" class="profile-link">
+                                <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
+                            </a>
                             <br>
                             Université : {{ housing.owner.university }}
                         </p>

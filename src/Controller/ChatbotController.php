@@ -77,5 +77,4 @@ final class ChatbotController extends AbstractController
             'replies' => array_unique($matchedResponses),
         ]);
     }
-
 }

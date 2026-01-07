@@ -75,7 +75,7 @@ class Housing
     /**
      * @var Collection<int, HousingPhoto>
      */
-    #[ORM\OneToMany(targetEntity: HousingPhoto::class, mappedBy: 'housing',cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: HousingPhoto::class, mappedBy: 'housing', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $photos;
 
     /**
@@ -312,6 +312,7 @@ class Housing
 
         return $this;
     }
+
     public function getAverageRating(): ?float
     {
         $reservations = $this->getReservations();
@@ -325,13 +326,13 @@ class Housing
             $reviews = $reservation->getReviews();
 
             foreach ($reviews as $review) {
-                if ($review !== null) {
+                if (null !== $review) {
                     $totalRating += $review->getRating();
-                    $count++;
+                    ++$count;
                 }
             }
         }
-        if ($count === 0) {
+        if (0 === $count) {
             return null;
         }
 

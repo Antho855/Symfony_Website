@@ -96,6 +96,22 @@ final class ReservationController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             if ($form->getClickedButton() === $form->get('delete')) {
+                $housing = $reservation->getHousing();
+
+                $notifCancel = new Notification();
+                $notifCancel->setTitle('Annulation de réservation');
+                $notifCancel->setMessage(
+                    $user->getFirstName() . ' a annulé sa demande pour : ' . $housing->getTitle()
+                );
+                $notifCancel->setUser($housing->getOwner());
+                $entityManager->persist($notifCancel);
+
+                $notifTenant = new Notification();
+                $notifTenant->setTitle('Réservation');
+                $notifTenant->setMessage('Votre réservation pour ' . $housing->getTitle() . ' a bien été supprimer !');
+                $notifTenant->setUser($user);
+                $entityManager->persist($notifTenant);
+
                 $entityManager->remove($reservation);
                 $entityManager->flush();
 

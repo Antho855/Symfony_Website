@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Housing;
 use App\Entity\Review;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -25,6 +26,20 @@ class ReviewRepository extends ServiceEntityRepository
             ->addSelect('rs', 'u', 'h')
             ->setMaxResults(15)
             ->where('r.rating > 3.5')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findReviewsByHousing(Housing $housing): array
+    {
+        return $this->createQueryBuilder('r')
+            ->join('r.reservation', 'rs')
+            ->join('rs.housing', 'h')
+            ->join('rs.user', 'u')
+            ->addSelect('rs', 'u', 'h')
+            ->setMaxResults(15)
+            ->where('rs.housing = :housing')
+            ->setParameter('housing', $housing)
             ->getQuery()
             ->getResult();
     }

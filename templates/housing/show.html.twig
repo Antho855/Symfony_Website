@@ -132,7 +132,25 @@
             <div class="col-lg-4 d-none d-lg-block mt-5">
                 <div class="card p-4 shadow-sm position-sticky">
                     <h4 class="mb-3 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h4>
-                    <a href="{{ path('app_reservation_create', {'id': housing.id}) }}" class="btn btn-primary primary-button">Réserver</a>
+                    {% if app.user and app.user == housing.owner %}
+
+                        <div class="d-grid gap-2">
+                            <a href="{{ path('app_housing_update', {'id': housing.id}) }}" class="btn btn-secondary">
+                                <span class="material-symbols-outlined align-middle fs-6">edit</span> Modifier
+                            </a>
+
+                            <form method="post" action="{{ path('app_housing_delete', {'id': housing.id}) }}">
+                                <button class="btn btn-danger w-100">
+                                    <span class="material-symbols-outlined align-middle fs-6">delete</span> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                    {% else %}
+
+                        <a href="{{ path('app_reservation_create', {'id': housing.id}) }}" class="btn btn-primary primary-button">Réserver</a>
+
+                    {% endif %}
                 </div>
             </div>
 

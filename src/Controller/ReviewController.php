@@ -5,6 +5,8 @@ namespace App\Controller;
 use App\Entity\Housing;
 use App\Entity\Review;
 use App\Form\ReviewType;
+use App\Repository\ReservationRepository;
+use App\Repository\ReviewRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -57,8 +59,28 @@ final class ReviewController extends AbstractController
         Request $request,
         Housing $housing,
         EntityManagerInterface $entityManager,
+        ReservationRepository $reservationRepository,
+        ReviewRepository $reviewRepository,
     ): Response {
         $user = $this->getUser();
+
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        $existingReservation = $reservationRepository->findOneBy([
+            'user' => $user,
+            'housing' => $housing
+        ]);
+
+        if (!$existingReservation) {
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
+        if ($reviewRepository->hasUserReviewedHousing($user, $housing)) {
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
         $review = new Review();
 
         $review->setReviewDate(new \DateTime());

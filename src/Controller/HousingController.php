@@ -88,24 +88,7 @@ final class HousingController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $housing->setOwner($this->getUser());
 
-            $images = $form->get('images')->getData();
-            foreach ($images as $image) {
-                $originalFilename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
-                $safeFilename = $slugger->slug($originalFilename);
-                $newFilename = $safeFilename.'-'.uniqid().'.'.$image->guessExtension();
-
-                try {
-                    $image->move(
-                        $this->getParameter('photo_dir'),
-                        $newFilename
-                    );
-                } catch (FileException $e) {
-                }
-
-                $photo = new HousingPhoto();
-                $photo->setPhotoFilename($newFilename);
-                $housing->addPhoto($photo);
-            }
+            $this->handleImages($form, $slugger, $housing);
 
             $entityManager->persist($housing);
             $entityManager->flush();
@@ -126,24 +109,7 @@ final class HousingController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $images = $form->get('images')->getData();
-            foreach ($images as $image) {
-                $originalFilename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
-                $safeFilename = $slugger->slug($originalFilename);
-                $newFilename = $safeFilename.'-'.uniqid().'.'.$image->guessExtension();
-
-                try {
-                    $image->move(
-                        $this->getParameter('photo_dir'),
-                        $newFilename
-                    );
-                } catch (FileException $e) {
-                }
-
-                $photo = new HousingPhoto();
-                $photo->setPhotoFilename($newFilename);
-                $housing->addPhoto($photo);
-            }
+            $this->handleImages($form, $slugger, $housing);
 
             $entityManager->flush();
 
@@ -196,5 +162,27 @@ final class HousingController extends AbstractController
                 'form' => $form->createView(),
             ]
         );
+    }
+
+    private function handleImages(\Symfony\Component\Form\FormInterface $form, SluggerInterface $slugger, Housing $housing): void
+    {
+        $images = $form->get('images')->getData();
+        foreach ($images as $image) {
+            $originalFilename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+            $safeFilename = $slugger->slug($originalFilename);
+            $newFilename = $safeFilename . '-' . uniqid() . '.' . $image->guessExtension();
+
+            try {
+                $image->move(
+                    $this->getParameter('photo_dir'),
+                    $newFilename
+                );
+            } catch (FileException $e) {
+            }
+
+            $photo = new HousingPhoto();
+            $photo->setPhotoFilename($newFilename);
+            $housing->addPhoto($photo);
+        }
     }
 }

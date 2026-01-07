@@ -13,7 +13,7 @@ final class LoginCest
     {
         $I->amOnPage('/login');
         $I->seeResponseCodeIs(200);
-        $I->see('Please sign in', 'h1');
+        $I->see('Bienvenue sur CoLive', 'h2');
         $I->seeElement('input[name="_username"]');
         $I->seeElement('input[name="_password"]');
         $I->seeElement('button[type="submit"]');
@@ -24,7 +24,7 @@ final class LoginCest
         $I->amOnPage('/login');
         $I->fillField('_username', 'faux@email.com');
         $I->fillField('_password', 'mauvais-mdp');
-        $I->click('Sign in');
+        $I->click('Se connecter');
         $I->seeCurrentUrlEquals('/login');
         $I->seeElement('.alert.alert-danger');
         $I->see('Identifiants invalides.', '.alert');
@@ -54,17 +54,17 @@ final class LoginCest
         $I->fillField('_username', $email);
         $I->fillField('_password', $plainPassword);
 
-        $I->click('Sign in');
+        $I->click('Se connecter');
         $I->seeResponseCodeIs(200);
         $I->seeCurrentUrlEquals('/');
         $I->dontSee('Se connecter');
-        $I->see("Se déconnecter de $firstName $lastName");
+        $I->see("$firstName $lastName");
     }
 
     public function clickOnRegisterLinkGoesToRegistration(ControllerTester $I): void
     {
         $I->amOnPage('/login');
-        $I->click('Pas de compte ? Créer un compte.');
+        $I->click('S\'inscrire');
         $I->seeResponseCodeIs(200);
         $I->seeCurrentUrlMatches('~^/user/create~');
     }

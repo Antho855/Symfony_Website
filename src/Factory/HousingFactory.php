@@ -49,6 +49,7 @@ final class HousingFactory extends PersistentProxyObjectFactory
             'surfaceArea' => self::faker()->randomFloat(2, 1),
             'title' => self::faker()->word(),
             'type' => self::faker()->word(),
+            'owner' => UserFactory::new(),
         ];
     }
 

@@ -35,9 +35,9 @@ final class ReservationFactory extends PersistentObjectFactory
     {
         return [
             'endDate' => self::faker()->dateTime(),
-            'housing' => HousingFactory::random(),
+            'housing' => HousingFactory::new(),
             'startDate' => self::faker()->dateTime(),
-            'user' => UserFactory::random(),
+            'user' => UserFactory::new(),
         ];
     }
 

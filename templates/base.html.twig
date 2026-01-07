@@ -21,10 +21,10 @@
             <div class="navbar navbar-light bg-light">
                 <div class="container">
 
-                    <div class="navbar-brand d-flex align-items-center gap-2">
+                    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ path('app_index') }}">
                         <img src="{{ asset('colive-logo.svg') }}" class="img-fluid" style="max-width:35%;" alt="Colive logo">
-                        <a class="navbar-brand title text-primary" href="/">Colive</a>
-                    </div>
+                        <div class="navbar-brand title text-primary">Colive</div>
+                    </a>
 
                     <div class="d-flex align-items-center">
                         {% if app.user %}

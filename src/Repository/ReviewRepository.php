@@ -45,6 +45,20 @@ class ReviewRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findReviewsByUser(UserInterface $user): array
+    {
+        return $this->createQueryBuilder('r')
+            ->join('r.reservation', 'rs')
+            ->join('rs.housing', 'h')
+            ->join('rs.user', 'u')
+            ->addSelect('rs', 'u', 'h')
+            ->setMaxResults(15)
+            ->where('rs.user = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+    }
+
     public function hasUserReviewedHousing(UserInterface $user, Housing $housing): bool
     {
         $count = $this->createQueryBuilder('r')

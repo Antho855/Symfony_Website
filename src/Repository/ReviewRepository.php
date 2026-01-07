@@ -6,6 +6,7 @@ use App\Entity\Housing;
 use App\Entity\Review;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @extends ServiceEntityRepository<Review>
@@ -42,6 +43,21 @@ class ReviewRepository extends ServiceEntityRepository
             ->setParameter('housing', $housing)
             ->getQuery()
             ->getResult();
+    }
+
+    public function hasUserReviewedHousing(UserInterface $user, Housing $housing): bool
+    {
+        $count = $this->createQueryBuilder('r')
+        ->select('count(r.id)')
+            ->join('r.reservation', 'rs')
+            ->where('rs.user = :user')
+            ->andWhere('rs.housing = :housing')
+            ->setParameter('user', $user)
+            ->setParameter('housing', $housing)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $count > 0;
     }
 
     //    /**

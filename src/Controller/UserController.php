@@ -98,6 +98,13 @@ final class UserController extends AbstractController
             }
             $user->setRoles(['ROLE_USER']);
             $entityManager->persist($user);
+
+            $notification = new Notification();
+            $notification->setTitle('Bienvenue sur CoLive');
+            $notification->setMessage('Votre profil a bie été créé, vous pouvez désormais réserver ou proposer un logement !');
+            $notification->setUser($user);
+            $entityManager->persist($notification);
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_user', ['id' => $user->getId()]);

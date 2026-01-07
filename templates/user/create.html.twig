@@ -4,10 +4,22 @@
 {% form_theme form 'bootstrap_5_layout.html.twig' %}
 
 {% block main %}
-    <div class="mx-auto mb-4 col-12 col-md-10">
-        <h1 class="title my-4">
-            Création d'un compte
-        </h1>
-        {{ include('/user/_form.html.twig', {submit_label: 'Créer', form: form}, with_context: false) }}
+    <div class="d-flex align-items-center justify-content-center mt-5 mb-5">
+
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5" style="max-width: 800px; width: 100%;">
+
+            <div class="text-center mb-4">
+
+                <h1 class="h1 fw-bold text-dark">
+                    Création d'un compte
+                </h1>
+                <p class="text-muted small">Remplissez vos informations</p>
+
+            </div>
+
+            {{ include('/user/_form.html.twig', {submit_label: 'Créer', form: form}, with_context: false) }}
+
+        </div>
+
     </div>
 {% endblock %}

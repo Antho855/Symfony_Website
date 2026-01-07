@@ -1,0 +1,251 @@
+[
+    {
+        "bio": "Étudiant en Master 2 Marketing Digital, à la recherche d'un stage de fin d'études.",
+        "educationLevel": "Master 2",
+        "university": "IAE Paris Sorbonne"
+    },
+    {
+        "bio": "L1 Droit, je découvre les joies du Code civil et des amphis bondés.",
+        "educationLevel": "Licence 1",
+        "university": "Université Panthéon-Assas"
+    },
+    {
+        "bio": "En pleine rédaction de mon mémoire de recherche 🤯.",
+        "educationLevel": "Master 2",
+        "university": "Université de Strasbourg"
+    },
+    {
+        "bio": "Élève ingénieur en 3ème année (équivalent M2), spécialisation Cyber-sécurité.",
+        "educationLevel": "Master 2",
+        "university": "INSA Lyon"
+    },
+    {
+        "bio": "BTS SIO option SLAM, passionné par le développement web.",
+        "educationLevel": "BTS",
+        "university": "Lycée Saint-Louis"
+    },
+    {
+        "bio": "Doctorant en Biologie, je vis quasiment dans mon laboratoire.",
+        "educationLevel": "Doctorat",
+        "university": "Université Pierre et Marie Curie"
+    },
+    {
+        "bio": "Math Sup, je prépare les concours aux grandes écoles.",
+        "educationLevel": "Classe Préparatoire",
+        "university": "Lycée Henri IV"
+    },
+    {
+        "bio": "Étudiante en Licence 3 Psycho, bientôt le concours de Master !",
+        "educationLevel": "Licence 3",
+        "university": "Université Paris Descartes"
+    },
+    {
+        "bio": "Alternant en Master 1 RH, je cherche à développer mon réseau.",
+        "educationLevel": "Master 1",
+        "university": "IGS-RH"
+    },
+    {
+        "bio": "En première année de médecine (PASS), plus de vie sociale pour le moment.",
+        "educationLevel": "Licence 1",
+        "university": "Faculté de Médecine de Montpellier"
+    },
+    {
+        "bio": "DUT Techniques de Co, futur commercial terrain.",
+        "educationLevel": "BUT 2",
+        "university": "IUT de Bordeaux"
+    },
+    {
+        "bio": "Erasmus student here for my Master's degree 🇬🇧.",
+        "educationLevel": "Master 1",
+        "university": "Sorbonne Université"
+    },
+    {
+        "bio": "STAPS L2, le sport c'est la santé !",
+        "educationLevel": "Licence 2",
+        "university": "Université Grenoble Alpes"
+    },
+    {
+        "bio": "Je cherche un stage d'observation de 2 mois.",
+        "educationLevel": "Licence 2",
+        "university": "Université de Nantes"
+    },
+    {
+        "bio": "Futur expert-comptable, actuellement en DSCG.",
+        "educationLevel": "Master 2",
+        "university": "ENGDE"
+    },
+    {
+        "bio": "Khâgne, passionnée de littérature et de philo.",
+        "educationLevel": "Classe Préparatoire",
+        "university": "Lycée Fénelon"
+    },
+    {
+        "bio": "L1 Arts du spectacle, je rêve de devenir metteur en scène.",
+        "educationLevel": "Licence 1",
+        "university": "Université Rennes 2"
+    },
+    {
+        "bio": "Fin de mes études d'infirmière, bientôt diplômée d'État !",
+        "educationLevel": "Licence 3",
+        "university": "IFSI La Pitié-Salpêtrière"
+    },
+    {
+        "bio": "En année de césure avant d'attaquer mon Master.",
+        "educationLevel": "Bac +3",
+        "university": "Université de Lille"
+    },
+    {
+        "bio": "Étudiant en école d'architecture, maquettes et nuits blanches.",
+        "educationLevel": "Master 1",
+        "university": "ENSAP Bordeaux"
+    },
+    {
+        "bio": "Bachelor 3 Business International, stage à l'étranger prévu cet été.",
+        "educationLevel": "Licence 3",
+        "university": "KEDGE Business School"
+    },
+    {
+        "bio": "En thèse d'Histoire médiévale.",
+        "educationLevel": "Doctorat",
+        "university": "EHESS"
+    },
+    {
+        "bio": "Recherche alternance pour ma licence pro Webdesign.",
+        "educationLevel": "Licence 3",
+        "university": "IUT de Marne-la-Vallée"
+    },
+    {
+        "bio": "L2 Éco-Gestion, j'aime les stats.",
+        "educationLevel": "Licence 2",
+        "university": "Toulouse School of Economics"
+    },
+    {
+        "bio": "Élève avocat à l'EFB.",
+        "educationLevel": "Bac +6",
+        "university": "École de Formation du Barreau"
+    },
+    {
+        "bio": "Nouveau sur le campus, un peu perdu en L1 Histoire.",
+        "educationLevel": "Licence 1",
+        "university": "Université Paris 1 Panthéon-Sorbonne"
+    },
+    {
+        "bio": "Dernière ligne droite avant le diplôme d'ingénieur.",
+        "educationLevel": "Master 2",
+        "university": "Centrale Supélec"
+    },
+    {
+        "bio": "BTS MCO en alternance dans la grande distribution.",
+        "educationLevel": "BTS",
+        "university": "CFA Commerce et Services"
+    },
+    {
+        "bio": "Master 1 MEEF, je prépare le CAPES pour être prof.",
+        "educationLevel": "Master 1",
+        "university": "INSPE de Bretagne"
+    },
+    {
+        "bio": "Vise la mention Très Bien pour mon dossier de Master.",
+        "educationLevel": "Licence 3",
+        "university": "Université d'Aix-Marseille"
+    },
+    {
+        "bio": "Étudiant étranger en échange pour le semestre.",
+        "educationLevel": "Licence 3",
+        "university": "Sciences Po Paris"
+    },
+    {
+        "bio": "En prépa intégrée d'école d'ingénieur.",
+        "educationLevel": "Licence 1",
+        "university": "UTC Compiègne"
+    },
+    {
+        "bio": "Licence de Lettres Modernes, passionnée d'écriture.",
+        "educationLevel": "Licence 2",
+        "university": "Université Jean Moulin Lyon 3"
+    },
+    {
+        "bio": "Je code en Python et j'aime ça 🐍. M1 Data Science.",
+        "educationLevel": "Master 1",
+        "university": "École Polytechnique"
+    },
+    {
+        "bio": "Sciences Po, je veux changer le monde.",
+        "educationLevel": "Master 1",
+        "university": "IEP de Lille"
+    },
+    {
+        "bio": "En formation adulte, reprise d'études niveau Licence.",
+        "educationLevel": "Licence 3",
+        "university": "CNAM"
+    },
+    {
+        "bio": "Semestre de validation, focus total sur les partiels.",
+        "educationLevel": "Licence 2",
+        "university": "Université de Lorraine"
+    },
+    {
+        "bio": "Cherche colocation pour ma dernière année.",
+        "educationLevel": "Master 2",
+        "university": "Audencia"
+    },
+    {
+        "bio": "Bachelor Chef de Projet Digital.",
+        "educationLevel": "Licence 3",
+        "university": "HETIC"
+    },
+    {
+        "bio": "Interne en médecine, futur chirurgien.",
+        "educationLevel": "Bac +7",
+        "university": "CHU de Nantes"
+    },
+    {
+        "bio": "Prépa Art, je tente les Beaux-Arts l'an prochain.",
+        "educationLevel": "Prépa",
+        "university": "Atelier de Sèvres"
+    },
+    {
+        "bio": "L3 Biologie, option écologie.",
+        "educationLevel": "Licence 3",
+        "university": "Université de Poitiers"
+    },
+    {
+        "bio": "Capitaine de l'équipe de rugby de l'école.",
+        "educationLevel": "Master 1",
+        "university": "EDHEC Business School"
+    },
+    {
+        "bio": "Président du BDE, je connais tout le monde.",
+        "educationLevel": "Licence 3",
+        "university": "ESCP Europe"
+    },
+    {
+        "bio": "Étudiant salarié, c'est dur mais on s'accroche.",
+        "educationLevel": "Licence 2",
+        "university": "Université Paris 8"
+    },
+    {
+        "bio": "En double diplôme Ingénieur / Manager.",
+        "educationLevel": "Master 2",
+        "university": "Arts et Métiers"
+    },
+    {
+        "bio": "BUT Information-Communication, futur journaliste.",
+        "educationLevel": "BUT 1",
+        "university": "IUT de Lannion"
+    },
+    {
+        "bio": "J'apprends le japonais en LV3.",
+        "educationLevel": "Licence 1",
+        "university": "INALCO"
+    },
+    {
+        "bio": "Recherche stage de 6 mois en Audit.",
+        "educationLevel": "Master 2",
+        "university": "Dauphine - PSL" },
+    {
+        "bio": "Juste là pour valider mes ECTS.",
+        "educationLevel": "Licence 2",
+        "university": "Université de Caen"
+    }
+]

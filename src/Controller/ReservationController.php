@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Housing;
+use App\Entity\Notification;
 use App\Entity\Reservation;
 use App\Form\ReservationType;
 use App\Repository\ReservationRepository;
@@ -37,6 +38,7 @@ final class ReservationController extends AbstractController
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
+        $user = $this->getUser();
         $reservation = new Reservation();
 
         $reservation->setHousing($housing);
@@ -47,6 +49,13 @@ final class ReservationController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($reservation);
+
+            $notifTenant = new Notification();
+            $notifTenant->setTitle('Réservation');
+            $notifTenant->setMessage('Votre réservation pour ' . $housing->getTitle() . ' a bien été prise en compte !');
+            $notifTenant->setUser($user);
+            $entityManager->persist($notifTenant);
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_index');

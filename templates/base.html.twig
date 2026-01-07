@@ -29,12 +29,12 @@
                     <div class="d-flex align-items-center">
                         {% if app.user %}
 
-                            <div class="dropdown">
-                                <button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <span class="material-symbols-outlined align-middle text-primary">notifications</span>
+                            <div class="dropdown me-1 profile-link">
+                                <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="material-symbols-outlined align-middle">notifications</span>
                                 </button>
 
-                                <ul class="dropdown-menu dropdown-menu-end">
+                                <ul class="dropdown-menu dropdown-menu-end border-0 mt-2">
                                     <li><h6 class="dropdown-header fw-bold">NOTIFICATIONS</h6></li>
 
                                     {{ render(controller('App\\Controller\\NotificationController::userNotifications', { max: 5 })) }}

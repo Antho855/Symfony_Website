@@ -50,6 +50,14 @@ final class ReservationController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($reservation);
 
+            $notifOwner = new Notification();
+            $notifOwner->setTitle('Nouvelle réservation de votre logement !');
+            $notifOwner->setMessage(
+                $user->getFirstName() . ' vient de réserver votre logement : ' . $housing->getTitle()
+            );
+            $notifOwner->setUser($housing->getOwner());
+            $entityManager->persist($notifOwner);
+
             $notifTenant = new Notification();
             $notifTenant->setTitle('Réservation');
             $notifTenant->setMessage('Votre réservation pour ' . $housing->getTitle() . ' a bien été prise en compte !');

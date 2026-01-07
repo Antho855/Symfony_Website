@@ -13,7 +13,8 @@ class UserFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        UserFactory::createMany(20,
+        UserFactory::createMany(
+            40,
             static function () {
                 $profils = json_decode(file_get_contents('userData.json', true), true);
                 $profil = faker()->randomElement($profils);

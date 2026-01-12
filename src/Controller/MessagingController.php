@@ -27,27 +27,9 @@ final class MessagingController extends AbstractController
         MessageRepository $messageRepository,
         UserRepository $userRepository,
     ): Response {
-        /** @var User $currentUser */
         $currentUser = $this->getUser();
 
-        $contactsData = $messageRepository->findSideBarContacts($currentUser);
-
-        if ($selectedUser) {
-            $alreadyInContacts = false;
-            foreach ($contactsData as $data) {
-                if ($data['user']->getId() === $selectedUser->getId()) {
-                    $alreadyInContacts = true;
-                    break;
-                }
-            }
-
-            if (!$alreadyInContacts && $selectedUser->getId() !== $currentUser->getId()) {
-                array_unshift($contactsData, [
-                    'user' => $selectedUser,
-                    'lastMessage' => null,
-                ]);
-            }
-        }
+        $contacts = $userRepository->findAll();
 
         $messages = [];
         $formView = null;
@@ -66,7 +48,6 @@ final class MessagingController extends AbstractController
                 $message->setReceiver($selectedUser);
                 $message->setSentDate(new \DateTime());
                 $message->setStatus('sent');
-
                 $entityManager->persist($message);
                 $entityManager->flush();
 
@@ -78,27 +59,29 @@ final class MessagingController extends AbstractController
         }
 
         return $this->render('messaging/index.html.twig', [
-            'contactsData' => $contactsData,
+            'contacts' => $contacts,
             'selectedUser' => $selectedUser,
             'messages' => $messages,
             'form' => $formView,
         ]);
     }
 
-    public function recentMessages(int $max = 3, MessageRepository $messageRepository): Response
+    public function recentMessages(int $max = 3, UserRepository $userRepository): Response
     {
-        /** @var User $currentUser */
         $currentUser = $this->getUser();
-
         if (!$currentUser) {
             return new Response();
         }
 
-        $contactsData = $messageRepository->findSideBarContacts($currentUser);
-        $previewData = array_slice($contactsData, 0, $max);
+        $allUsers = $userRepository->findAll();
+        $contacts = array_filter($allUsers, function (User $u) use ($currentUser) {
+            return $u->getId() !== $currentUser->getId();
+        });
+
+        $previewContacts = array_slice($contacts, 0, $max);
 
         return $this->render('messaging/_menu_preview.html.twig', [
-            'contactsData' => $previewData,
+            'contacts' => $previewContacts,
         ]);
     }
 }

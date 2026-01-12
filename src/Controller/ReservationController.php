@@ -36,6 +36,7 @@ final class ReservationController extends AbstractController
         Housing $housing,
         EntityManagerInterface $entityManager,
         Request $request,
+        ReservationRepository $reservationRepository
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
@@ -60,6 +61,15 @@ final class ReservationController extends AbstractController
                 ]);
             }
 
+            $existingNbReservations = $reservationRepository->findOverlappingReservations($housing, $startDate, $endDate);
+            if (count($existingNbReservations) >= $housing->getNbBedrooms()) {
+                $form->get('startDate')->addError(new FormError('Plus de chambres disponibles sur cette période.'));
+                return $this->render('reservation/create.html.twig', [
+                    'form' => $form,
+                    'housing' => $housing,
+                    'user' => $user,
+                ]);
+            }
             $entityManager->persist($reservation);
 
             $notifOwner = new Notification();

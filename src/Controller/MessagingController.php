@@ -29,7 +29,21 @@ final class MessagingController extends AbstractController
     ): Response {
         $currentUser = $this->getUser();
 
-        $contacts = $userRepository->findAll();
+        $contacts = $messageRepository->findSideBarContacts($currentUser);
+
+        if ($selectedUser) {
+            $alreadyInContacts = false;
+            foreach ($contacts as $contact) {
+                if ($contact->getId() === $selectedUser->getId()) {
+                    $alreadyInContacts = true;
+                    break;
+                }
+            }
+
+            if (!$alreadyInContacts && $selectedUser->getId() !== $currentUser->getId()) {
+                array_unshift($contacts, $selectedUser);
+            }
+        }
 
         $messages = [];
         $formView = null;
@@ -48,6 +62,7 @@ final class MessagingController extends AbstractController
                 $message->setReceiver($selectedUser);
                 $message->setSentDate(new \DateTime());
                 $message->setStatus('sent');
+
                 $entityManager->persist($message);
                 $entityManager->flush();
 
@@ -66,17 +81,16 @@ final class MessagingController extends AbstractController
         ]);
     }
 
-    public function recentMessages(int $max = 3, UserRepository $userRepository): Response
+    public function recentMessages(int $max = 3, MessageRepository $messageRepository): Response
     {
+        /** @var User $currentUser */
         $currentUser = $this->getUser();
+
         if (!$currentUser) {
             return new Response();
         }
 
-        $allUsers = $userRepository->findAll();
-        $contacts = array_filter($allUsers, function (User $u) use ($currentUser) {
-            return $u->getId() !== $currentUser->getId();
-        });
+        $contacts = $messageRepository->findSideBarContacts($currentUser);
 
         $previewContacts = array_slice($contacts, 0, $max);
 

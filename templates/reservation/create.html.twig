@@ -91,11 +91,11 @@
                             <div class="d-flex flex-column gap-2">
                                 <div class="w-100">
                                     {{ form_widget(form.startDate, {'attr': {'class': 'form-control'}}) }}
-                                    {{ form_errors(form.startDate) }}
+                                    <span class="small text-danger form-errors-style">{{ form_errors(form.startDate) }}</span>
                                 </div>
                                 <div class="w-100">
                                     {{ form_widget(form.endDate, {'attr': {'class': 'form-control'}}) }}
-                                    {{ form_errors(form.endDate) }}
+                                    <span class="small text-danger form-errors-style">{{ form_errors(form.endDate) }}</span>
                                 </div>
                             </div>
                         </div>

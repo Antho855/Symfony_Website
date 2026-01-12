@@ -29,6 +29,24 @@
 
                     <div class="d-flex align-items-center">
                         {% if app.user %}
+                            <div class="dropdown me-2 profile-link">
+                                <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="material-symbols-outlined align-middle">mail</span>
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end border-1 mt-2 bg-white shadow border-0" style="width: 300px;">
+                                    <li><h6 class="dropdown-header fw-bold text-uppercase text-muted small">Derniers messages</h6></li>
+
+                                    {{ render(controller('App\\Controller\\MessagingController::recentMessages', { max: 3 })) }}
+
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item text-center text-primary small fw-bold" href="{{ path('app_messaging') }}">
+                                            Voir toutes les discussions
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
 
                             <div class="dropdown me-1 profile-link">
                                 <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">

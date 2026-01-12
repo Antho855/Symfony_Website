@@ -45,6 +45,8 @@
                                     </a>
                                 {% elseif date(reservation.endDate) < date() %}
                                     <span class="badge bg-warning">En cours</span>
+                                {% else %}
+                                    <span class="badge bg-success">Terminé</span>
                                 {% endif %}
                             </div>
                         </div>

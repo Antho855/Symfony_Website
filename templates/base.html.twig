@@ -74,18 +74,11 @@
                     <div class="collapse navbar-collapse mt-2" id="navbarNav">
                         <form action="{{ path('app_housing') }}" class="d-flex gap-1" role="search">
                             <input class="form-control flex-grow-1 me-2" type="search" placeholder="Rechercher ?" aria-label="Search" name="search" value="{{ search|default('') }}">
-
-                            <select name="sort" class="form-select me-2" style="max-width: 130px;">
-                                <option value="">Défaut</option>
-                                <option value="price" {{ sort == 'price' ? 'selected' : '' }}>Prix</option>
-                                <option value="nbPlace" {{ sort == 'nbPlace' ? 'selected' : '' }}>Personnes</option>
-                            </select>
-
-                            <select name="order" class="form-select-sm form-select flex-shrink-0 w-auto tri">
-                                <option value="ASC" {{ order == 'ASC' ? 'selected' : '' }}>↑</option>
-                                <option value="DESC" {{ order == 'DESC' ? 'selected' : '' }}>↓</option>
-                            </select>
-
+                            <input type="hidden" name="sort" value="{{ app.request.query.get('sort') }}">
+                            <input type="hidden" name="nbPers" value="{{ app.request.query.get('nbPers') }}">
+                            <input type="hidden" name="order" value="{{ app.request.query.get('order') }}">
+                            <input type="hidden" name="minPrice" value="{{ app.request.query.get('minPrice') }}">
+                            <input type="hidden" name="maxPrice" value="{{ app.request.query.get('maxPrice') }}">
                             <button class="btn" type="submit">
                                 <span class="material-symbols-outlined">search</span>
                             </button>

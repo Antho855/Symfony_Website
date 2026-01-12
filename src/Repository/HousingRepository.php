@@ -64,7 +64,7 @@ class HousingRepository extends ServiceEntityRepository
                 ->setParameter('search', "%$search%");
         }
 
-        if($minPrice && $maxPrice) {
+        if ($minPrice && $maxPrice) {
             $qb->orWhere('h.price between :minPrice and :maxPrice')
                 ->setParameter('minPrice', $minPrice)
                 ->setParameter('maxPrice', $maxPrice);

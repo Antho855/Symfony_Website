@@ -73,21 +73,21 @@
             {% endif %}
         </div>
 
-        <div class="d-flex flex-column gap-2 p-1">
+        <div class="d-flex flex-column gap-2 px-2 mb-2">
 
-            <div class="d-flex flex-row flex-wrap justify-content-center title text-center">
-                            <span>
-                                {{ housing.type|capitalize }} •
-                                {{ housing.nbBedrooms }} Personnes •
-                                {{ housing.city }}
-                            </span>
+            <div class="d-flex flex-row flex-wrap title">
+                <span>
+                    {{ housing.type|capitalize }} •
+                    {{ housing.nbBedrooms }} Personnes •
+                    {{ housing.city }}
+                </span>
             </div>
 
-            <div class="d-flex justify-content-center text-center align-items-center justify-content-around">
-                            <span class="d-flex align-items-center gap-1 text-muted fw-medium">
-                                <img src="{{ asset('review-star.svg') }}" alt="Logo étoile"> {{ housing.averageRating|default('-') }}
-                            </span>
-                <span class="text-muted">{{ housing.price|round }}€ / mois  </span>
+            <div class="d-flex justify-content-center align-items-center justify-content-between">
+                <span class="d-flex align-items-center gap-1 text-muted fw-medium small">
+                    <img src="{{ asset('review-star.svg') }}" alt="Logo étoile"> {{ housing.averageRating|default('-') }}
+                </span>
+                <span class="text-muted small">{{ housing.price|round }}€ / mois  </span>
             </div>
         </div>
     </a>

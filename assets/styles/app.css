@@ -3,6 +3,7 @@
 /*General style*/
 :root {
     font-family: Inter, sans-serif;
+    --primary-color: #F97316;
 }
 
 .text-primary {
@@ -22,13 +23,16 @@
 }
 
 .primary-button {
-    background-color: #F97316;
+    background-color: var(--primary-color);
+    text-decoration: none;
+    align-content: center;
+    text-align: center;
 
     color: white;
     border: none;
 
     padding: 8px 20px;
-    border-radius: 12px;
+    border-radius: 6px;
 
     cursor: pointer;
     transition: background-color 0.3s;
@@ -36,15 +40,38 @@
 
 .primary-button:hover {
     background-color: #d16d2b;
+    color: white;
+}
+
+.outlined-primary-button {
+    background-color: transparent;
+    text-decoration: none;
+    align-content: center;
+    text-align: center;
+
+    border: 2px solid var(--primary-color);
+
+    padding: 8px 20px;
+    border-radius: 6px;
+
+    color: var(--primary-color);
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.outlined-primary-button:hover {
+    background-color: var(--primary-color);
+    color: white;
 }
 
 .login-button-outline {
     background-color: transparent;
-    border: 2px solid #FF7F27;
-    color: #FF7F27;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
 }
 .login-button-outline:hover {
-    background-color: #FF7F27;
+    background-color: var(--primary-color);
     color: white;
 }
 
@@ -57,6 +84,27 @@
 .tri {
     font-size: 1.1rem;
     font-weight: bold;
+}
+
+.secondary-button {
+    all: unset;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 7px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.secondary-button:hover {
+    background-color: #f3f3f3;
+    border-color: #e1e1e1;
 }
 
 /*Twig view : index/index.html.twig */
@@ -74,14 +122,5 @@
 /*Twig view : housing/show.html.twig */
 .carousel-housing{
     max-width: 1000px;
-}
-
-.profile-link {
-    transition: background-color 0.2s ease;
-}
-
-.profile-link:hover {
-    background-color: #FFEDD5;
-    border-radius: 6px;
 }
 

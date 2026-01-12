@@ -86,6 +86,27 @@
     font-weight: bold;
 }
 
+.secondary-button {
+    all: unset;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 7px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.secondary-button:hover {
+    background-color: #f3f3f3;
+    border-color: #e1e1e1;
+}
+
 /*Twig view : index/index.html.twig */
 .full-width-breakout {
     width: 100vw;
@@ -101,14 +122,5 @@
 /*Twig view : housing/show.html.twig */
 .carousel-housing{
     max-width: 1000px;
-}
-
-.profile-link {
-    transition: background-color 0.2s ease;
-}
-
-.profile-link:hover {
-    background-color: #FFEDD5;
-    border-radius: 6px;
 }
 

@@ -27,21 +27,25 @@ final class MessagingController extends AbstractController
         MessageRepository $messageRepository,
         UserRepository $userRepository,
     ): Response {
+        /** @var User $currentUser */
         $currentUser = $this->getUser();
 
-        $contacts = $messageRepository->findSideBarContacts($currentUser);
+        $contactsData = $messageRepository->findSideBarContacts($currentUser);
 
         if ($selectedUser) {
             $alreadyInContacts = false;
-            foreach ($contacts as $contact) {
-                if ($contact->getId() === $selectedUser->getId()) {
+            foreach ($contactsData as $data) {
+                if ($data['user']->getId() === $selectedUser->getId()) {
                     $alreadyInContacts = true;
                     break;
                 }
             }
 
             if (!$alreadyInContacts && $selectedUser->getId() !== $currentUser->getId()) {
-                array_unshift($contacts, $selectedUser);
+                array_unshift($contactsData, [
+                    'user' => $selectedUser,
+                    'lastMessage' => null,
+                ]);
             }
         }
 
@@ -74,7 +78,7 @@ final class MessagingController extends AbstractController
         }
 
         return $this->render('messaging/index.html.twig', [
-            'contacts' => $contacts,
+            'contactsData' => $contactsData,
             'selectedUser' => $selectedUser,
             'messages' => $messages,
             'form' => $formView,
@@ -90,12 +94,11 @@ final class MessagingController extends AbstractController
             return new Response();
         }
 
-        $contacts = $messageRepository->findSideBarContacts($currentUser);
-
-        $previewContacts = array_slice($contacts, 0, $max);
+        $contactsData = $messageRepository->findSideBarContacts($currentUser);
+        $previewData = array_slice($contactsData, 0, $max);
 
         return $this->render('messaging/_menu_preview.html.twig', [
-            'contacts' => $previewContacts,
+            'contactsData' => $previewData,
         ]);
     }
 }

@@ -43,7 +43,7 @@
                                     <a href="{{ path('app_reservation_delete', {'id': reservation.id}) }}" class="btn btn-outline-danger">
                                         Annuler
                                     </a>
-                                {% elseif date(reservation.endDate) < date() %}
+                                {% elseif date(reservation.endDate) > date() and date(reservation.startDate) < date() %}
                                     <span class="badge bg-warning">En cours</span>
                                 {% else %}
                                     <span class="badge bg-success">Terminé</span>

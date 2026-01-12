@@ -41,6 +41,21 @@ class ReservationRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findOverlappingReservationForUser(Housing $housing, User $user, \DateTimeInterface $start, \DateTimeInterface $end): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.housing = :housing')
+            ->andWhere('r.user = :user')
+            ->andWhere('r.startDate < :end')
+            ->andWhere('r.endDate > :start')
+            ->setParameter('housing', $housing)
+            ->setParameter('user', $user)
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Reservation[] Returns an array of Reservation objects
     //     */

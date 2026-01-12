@@ -13,6 +13,7 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Form\FormError;
 
 final class ReservationController extends AbstractController
 {
@@ -35,6 +36,7 @@ final class ReservationController extends AbstractController
         Housing $housing,
         EntityManagerInterface $entityManager,
         Request $request,
+        ReservationRepository $reservationRepository
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
@@ -48,6 +50,34 @@ final class ReservationController extends AbstractController
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $startDate = $reservation->getStartDate();
+            $endDate = $reservation->getEndDate();
+            if ($startDate >= $endDate) {
+                $form->get('endDate')->addError(new FormError('La date de fin doit être après la date de début !'));
+                return $this->render('reservation/create.html.twig', [
+                    'form' => $form,
+                    'housing' => $housing,
+                    'user' => $user,
+                ]);
+            }
+
+            if ($reservationRepository->findOverlappingReservationForUser($user, $startDate, $endDate)) {
+                $form->get('endDate')->addError(new FormError('Vous avez déjà une réservation compris dans cette dates.'));
+
+                return $this->render('reservation/create.html.twig', [
+                    'form' => $form, 'housing' => $housing, 'user' => $user,
+                ]);
+            }
+
+            $existingNbReservations = $reservationRepository->findOverlappingReservations($housing, $startDate, $endDate);
+            if (count($existingNbReservations) >= $housing->getNbBedrooms()) {
+                $form->get('endDate')->addError(new FormError('Plus de chambres disponibles sur cette période.'));
+                return $this->render('reservation/create.html.twig', [
+                    'form' => $form,
+                    'housing' => $housing,
+                    'user' => $user,
+                ]);
+            }
             $entityManager->persist($reservation);
 
             $notifOwner = new Notification();

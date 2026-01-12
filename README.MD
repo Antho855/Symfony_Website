@@ -53,17 +53,3 @@ Le code suit la recommandation [Symfony](https://symfony.com/doc/current/contrib
     ```bash
     composer fix:cs
     ```
-
-## Dashboard & User administrateur
-
-Pour gérer de façon plus simple les différentes données dans la base de données,
-nous avons le back-office ùu nous pouvons établir des opérations du CRUD.
-
-Pour y accéder, il faut être connecté et avoir le rôle : ROLE_ADMIN
-Pour tester voici un user :
-```
-Tony Stark
-
-Email : root@example.com
-Mot de passe : test
-```

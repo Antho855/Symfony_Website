@@ -24,6 +24,9 @@
 
 .primary-button {
     background-color: var(--primary-color);
+    text-decoration: none;
+    align-content: center;
+    text-align: center;
 
     color: white;
     border: none;
@@ -42,6 +45,9 @@
 
 .outlined-primary-button {
     background-color: transparent;
+    text-decoration: none;
+    align-content: center;
+    text-align: center;
 
     border: 2px solid var(--primary-color);
 

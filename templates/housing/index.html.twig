@@ -16,5 +16,33 @@
             <p class="col-12">Pas de logements</p>
         {% endfor %}
     </div>
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-2 bg-light rounded">
+
+            <form action="{{ path('app_housing') }}" method="get" class="row g-2 align-items-center">
+
+
+                <div class="col-12 col-md-auto">
+                    <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white text-muted border-end-0">
+                        <i class="bi bi-sort-down"></i> Tri :
+                    </span>
+                        <select name="sort" class="form-select border-start-0 focus-ring-none" style="max-width: 130px;">
+                            <option value="" {{ app.request.query.get('sort') == '' ? 'selected' : '' }}>Pertinence</option>
+                            <option value="price" {{ app.request.query.get('sort') == 'price' ? 'selected' : '' }}>Prix</option>
+                            <option value="people" {{ app.request.query.get('sort') == 'people' ? 'selected' : '' }}>Personnes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-auto ms-md-auto">
+                    <button type="submit" class="primary-button me-2">
+                        Filtrer
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
 </div>
 {% endblock %}

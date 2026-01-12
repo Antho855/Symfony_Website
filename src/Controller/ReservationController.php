@@ -62,7 +62,7 @@ final class ReservationController extends AbstractController
             }
 
             if ($reservationRepository->findOverlappingReservationForUser($user, $startDate, $endDate)) {
-                $form->get('endDate')->addError(new FormError('Vous êtes déjà occupé sur cette période.'));
+                $form->get('endDate')->addError(new FormError('Vous avez déjà une réservation compris dans cette dates.'));
 
                 return $this->render('reservation/create.html.twig', [
                     'form' => $form, 'housing' => $housing, 'user' => $user,

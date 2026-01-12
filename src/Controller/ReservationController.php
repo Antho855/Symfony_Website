@@ -10,10 +10,10 @@ use App\Repository\ReservationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Form\FormError;
 
 final class ReservationController extends AbstractController
 {
@@ -36,7 +36,7 @@ final class ReservationController extends AbstractController
         Housing $housing,
         EntityManagerInterface $entityManager,
         Request $request,
-        ReservationRepository $reservationRepository
+        ReservationRepository $reservationRepository,
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
@@ -54,6 +54,7 @@ final class ReservationController extends AbstractController
             $endDate = $reservation->getEndDate();
             if ($startDate >= $endDate) {
                 $form->get('endDate')->addError(new FormError('La date de fin doit être après la date de début !'));
+
                 return $this->render('reservation/create.html.twig', [
                     'form' => $form,
                     'housing' => $housing,
@@ -72,6 +73,7 @@ final class ReservationController extends AbstractController
             $existingNbReservations = $reservationRepository->findOverlappingReservations($housing, $startDate, $endDate);
             if (count($existingNbReservations) >= $housing->getNbBedrooms()) {
                 $form->get('endDate')->addError(new FormError('Plus de chambres disponibles sur cette période.'));
+
                 return $this->render('reservation/create.html.twig', [
                     'form' => $form,
                     'housing' => $housing,
@@ -83,14 +85,14 @@ final class ReservationController extends AbstractController
             $notifOwner = new Notification();
             $notifOwner->setTitle('Nouvelle réservation de votre logement !');
             $notifOwner->setMessage(
-                $user->getFirstName() . ' vient de réserver votre logement : ' . $housing->getTitle()
+                $user->getFirstName().' vient de réserver votre logement : '.$housing->getTitle()
             );
             $notifOwner->setUser($housing->getOwner());
             $entityManager->persist($notifOwner);
 
             $notifTenant = new Notification();
             $notifTenant->setTitle('Réservation');
-            $notifTenant->setMessage('Votre réservation pour ' . $housing->getTitle() . ' a bien été prise en compte !');
+            $notifTenant->setMessage('Votre réservation pour '.$housing->getTitle().' a bien été prise en compte !');
             $notifTenant->setUser($user);
             $entityManager->persist($notifTenant);
 
@@ -131,14 +133,14 @@ final class ReservationController extends AbstractController
                 $notifCancel = new Notification();
                 $notifCancel->setTitle('Annulation de réservation');
                 $notifCancel->setMessage(
-                    $user->getFirstName() . ' a annulé sa demande pour : ' . $housing->getTitle()
+                    $user->getFirstName().' a annulé sa demande pour : '.$housing->getTitle()
                 );
                 $notifCancel->setUser($housing->getOwner());
                 $entityManager->persist($notifCancel);
 
                 $notifTenant = new Notification();
                 $notifTenant->setTitle('Réservation');
-                $notifTenant->setMessage('Votre réservation pour ' . $housing->getTitle() . ' a bien été supprimer !');
+                $notifTenant->setMessage('Votre réservation pour '.$housing->getTitle().' a bien été supprimer !');
                 $notifTenant->setUser($user);
                 $entityManager->persist($notifTenant);
 

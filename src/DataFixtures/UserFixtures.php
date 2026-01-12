@@ -25,7 +25,7 @@ class UserFixtures extends Fixture
             'educationLevel' => '1er année',
         ]);
         UserFactory::createMany(
-            40,
+            120,
             static function () {
                 $profils = json_decode(file_get_contents('userData.json', true), true);
                 $profil = faker()->randomElement($profils);

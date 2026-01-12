@@ -20,7 +20,7 @@
         <div class="card-body p-2 bg-light rounded">
 
             <form action="{{ path('app_housing') }}" method="get" class="row g-2 align-items-center">
-                <input type="hidden" name="search" value="{{ app.request.query.get('search') }}">
+
 
                 <div class="col-12 col-md-auto">
                     <div class="input-group input-group-sm">
@@ -28,28 +28,10 @@
                         <i class="bi bi-sort-down"></i> Tri :
                     </span>
                         <select name="sort" class="form-select border-start-0 focus-ring-none" style="max-width: 130px;">
-                            <option value="city" {{ app.request.query.get('sort') == 'city' ? 'selected' : '' }}>Ville</option>
+                            <option value="" {{ app.request.query.get('sort') == '' ? 'selected' : '' }}>Pertinence</option>
                             <option value="price" {{ app.request.query.get('sort') == 'price' ? 'selected' : '' }}>Prix</option>
-                            <option value="nbPlace" {{ app.request.query.get('sort') == 'nbPlace' ? 'selected' : '' }}>Nb. personnes</option>
+                            <option value="people" {{ app.request.query.get('sort') == 'people' ? 'selected' : '' }}>Personnes</option>
                         </select>
-                        <select name="order" class="form-select" style="max-width: 80px; border-left: 1px solid #ced4da;">
-                            <option value="ASC" {{ app.request.query.get('order') == 'ASC' ? 'selected' : '' }}>Crois. ↑</option>
-                            <option value="DESC" {{ app.request.query.get('order') == 'DESC' ? 'selected' : '' }}>Décrois. ↓</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-auto">
-                    <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white text-muted">Prix</span>
-                        <input type="number" name="minPrice" class="form-control text-center"
-                               placeholder="Min €" min="0" step="10"
-                               value="{{ app.request.query.get('minPrice') }}">
-
-                        <span class="input-group-text bg-white border-start-0 border-end-0">-</span>
-                        <input type="number" name="maxPrice" class="form-control text-center"
-                               placeholder="Max €" min="0" step="10"
-                               value="{{ app.request.query.get('maxPrice') }}">
                     </div>
                 </div>
 

@@ -13,7 +13,7 @@ final class IndexController extends AbstractController
     #[Route('/', name: 'app_index')]
     public function index(HousingRepository $housingRepository, ReviewRepository $reviewRepository): Response
     {
-        $recommandationsLists = $housingRepository->findRecommendation(['Paris', 'Reims', 'Lyon']);
+        $recommandationsLists = $housingRepository->findRecommendation();
 
         $reviews = $reviewRepository->findRandomReviews();
 

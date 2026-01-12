@@ -20,7 +20,7 @@
         <div class="card-body p-2 bg-light rounded">
 
             <form action="{{ path('app_housing') }}" method="get" class="row g-2 align-items-center">
-
+                <input type="hidden" name="search" value="{{ app.request.query.get('search') }}">
 
                 <div class="col-12 col-md-auto">
                     <div class="input-group input-group-sm">

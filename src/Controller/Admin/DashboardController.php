@@ -17,6 +17,10 @@ class DashboardController extends AbstractDashboardController
 {
     public function index(): Response
     {
+        if (!$this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_index');
+        }
+
         return $this->render('admin/index.html.twig');
     }
 
@@ -33,6 +37,5 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToCrud('Logements', 'fas fa-list', Housing::class);
         yield MenuItem::linkToCrud('Réservations', 'fas fa-list', Reservation::class);
         yield MenuItem::linkToCrud('Avis', 'fas fa-list', Review::class);
-
     }
 }

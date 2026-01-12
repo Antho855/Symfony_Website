@@ -3,6 +3,8 @@
 namespace App\Repository;
 
 use App\Entity\Reservation;
+use App\Entity\Housing;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -24,6 +26,19 @@ class ReservationRepository extends ServiceEntityRepository
             ->orderBy('r.startDate', 'DESC');
 
         return $qb->getQuery()->getResult();
+    }
+
+    public function findOverlappingReservations(Housing $housing, \DateTimeInterface $start, \DateTimeInterface $end): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.housing = :housing')
+            ->andWhere('r.startDate < :end')
+            ->andWhere('r.endDate > :start')
+            ->setParameter('housing', $housing)
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->getQuery()
+            ->getResult();
     }
 
     //    /**

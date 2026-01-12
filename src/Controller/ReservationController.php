@@ -61,6 +61,14 @@ final class ReservationController extends AbstractController
                 ]);
             }
 
+            if ($reservationRepository->findOverlappingReservationForUser($user, $startDate, $endDate)) {
+                $form->get('startDate')->addError(new FormError('Vous êtes déjà occupé sur cette période.'));
+
+                return $this->render('reservation/create.html.twig', [
+                    'form' => $form, 'housing' => $housing, 'user' => $user,
+                ]);
+            }
+
             $existingNbReservations = $reservationRepository->findOverlappingReservations($housing, $startDate, $endDate);
             if (count($existingNbReservations) >= $housing->getNbBedrooms()) {
                 $form->get('startDate')->addError(new FormError('Plus de chambres disponibles sur cette période.'));

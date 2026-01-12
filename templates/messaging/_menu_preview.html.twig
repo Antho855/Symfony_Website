@@ -1,0 +1,21 @@
+{% for contact in contacts %}
+    <li>
+        <a class="dropdown-item d-flex align-items-center py-2" href="{{ path('app_messaging', {'id': contact.id}) }}">
+            <div class="me-2">
+                {{ include('user/_avatar.html.twig', {avatarName: contact.avatarName|default(null), taille: '30px'}) }}
+            </div>
+            <div class="overflow-hidden">
+                <div class="fw-bold small text-truncate" style="max-width: 180px;">
+                    {{ contact.firstname }} {{ contact.lastname }}
+                </div>
+                <div class="text-muted small text-truncate" style="font-size: 0.75rem;">
+                    Cliquez pour discuter...
+                </div>
+            </div>
+        </a>
+    </li>
+{% else %}
+    <li class="p-3 text-center text-muted small">
+        Pas de nouveaux messages.
+    </li>
+{% endfor %}

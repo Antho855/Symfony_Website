@@ -14,7 +14,7 @@ class HousingFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         HousingFactory::createMany(
-            30,
+            80,
             static function () {
                 $profils = json_decode(file_get_contents('housingData.json', true), true);
                 $profil = faker()->randomElement($profils);

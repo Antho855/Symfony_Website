@@ -32,6 +32,10 @@
                             <option value="price" {{ app.request.query.get('sort') == 'price' ? 'selected' : '' }}>Prix</option>
                             <option value="people" {{ app.request.query.get('sort') == 'people' ? 'selected' : '' }}>Personnes</option>
                         </select>
+                        <select name="order" class="form-select" style="max-width: 80px; border-left: 1px solid #ced4da;">
+                            <option value="ASC" {{ app.request.query.get('order') == 'ASC' ? 'selected' : '' }}>Crois. ↑</option>
+                            <option value="DESC" {{ app.request.query.get('order') == 'DESC' ? 'selected' : '' }}>Décrois. ↓</option>
+                        </select>
                     </div>
                 </div>
 

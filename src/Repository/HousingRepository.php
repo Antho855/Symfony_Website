@@ -44,8 +44,12 @@ class HousingRepository extends ServiceEntityRepository
     public function search(
         ?string $search,
         ?string $sort,
+        ?string $minPrice,
+        ?string $maxPrice,
         string $order = 'ASC',
     ): array {
+        $minPrice = intval($minPrice);
+        $maxPrice = intval($maxPrice);
         $qb = $this->createQueryBuilder('h')
             ->leftJoin('h.photos', 'p')
             ->addSelect('p')
@@ -60,6 +64,11 @@ class HousingRepository extends ServiceEntityRepository
                 ->setParameter('search', "%$search%");
         }
 
+        if($minPrice && $maxPrice) {
+            $qb->orWhere('h.price between :minPrice and :maxPrice')
+                ->setParameter('minPrice', $minPrice)
+                ->setParameter('maxPrice', $maxPrice);
+        }
         $order = 'DESC' === strtoupper($order) ? 'DESC' : 'ASC';
         $sorts = ['price', 'nbPlace'];
         $sort = in_array($sort, $sorts, true) ? $sort : null;
@@ -69,7 +78,7 @@ class HousingRepository extends ServiceEntityRepository
         } elseif ('nbPlace' === $sort) {
             $qb->orderBy('h.nbBedrooms', $order);
         } else {
-            $qb->orderBy('h.city', 'ASC');
+            $qb->orderBy('h.city', $order);
         }
 
         $query = $qb->getQuery();

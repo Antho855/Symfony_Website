@@ -97,6 +97,11 @@
                                 <li class="nav-item ">
                                     <a class="nav-link py-1" href={{ path('app_review') }}>Mes avis</a>
                                 </li>
+                                {% if is_granted('ROLE_ADMIN') %}
+                                    <li class="nav-item ">
+                                        <a class="nav-link py-1" href={{ path('admin') }}>Dashboard Administrateur</a>
+                                    </li>
+                                {% endif %}
                                 <li class="nav-item">
                                     <a href="{{ path('app_logout') }}" class="nav-link text-decoration-none py-1">
                                         Se déconnecter

@@ -13,6 +13,17 @@ class UserFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
+        UserFactory::createOne([
+            'firstname' => 'Tony',
+            'lastname' => 'Stark',
+            'email' => 'root@example.com',
+            'roles' => ['ROLE_ADMIN'],
+            'password' => 'test',
+            'bio' => 'Je suis un admin',
+            'phone' => '0123456789',
+            'university' => 'IUT Reims',
+            'educationLevel' => '1er année',
+        ]);
         UserFactory::createMany(
             40,
             static function () {
@@ -28,5 +39,7 @@ class UserFixtures extends Fixture
                     ];
             }
         );
+
+        $manager->flush();
     }
 }

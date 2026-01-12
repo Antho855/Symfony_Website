@@ -3,10 +3,13 @@
 namespace App\Repository;
 
 use App\Entity\Message;
-use App\Entity\User;
+use App\Entity\User; // <--- N'oublie pas d'importer l'entité User
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
+/**
+ * @extends ServiceEntityRepository<Message>
+ */
 class MessageRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -14,6 +17,11 @@ class MessageRepository extends ServiceEntityRepository
         parent::__construct($registry, Message::class);
     }
 
+    /**
+     * Trouve tous les messages échangés entre deux utilisateurs
+     * (Peu importe qui est l'expéditeur ou le receveur)
+     * * @return Message[]
+     */
     public function findConversation(User $user1, User $user2): array
     {
         return $this->createQueryBuilder('m')
@@ -27,35 +35,5 @@ class MessageRepository extends ServiceEntityRepository
             ->orderBy('m.sentDate', 'ASC')
             ->getQuery()
             ->getResult();
-    }
-
-    public function findSideBarContacts(User $currentUser): array
-    {
-        $messages = $this->createQueryBuilder('m')
-            ->where('m.sender = :user OR m.receiver = :user')
-            ->setParameter('user', $currentUser)
-            ->orderBy('m.sentDate', 'DESC')
-            ->addOrderBy('m.id', 'DESC')
-            ->getQuery()
-            ->getResult();
-
-        $data = [];
-        $seenUserIds = [];
-
-        foreach ($messages as $message) {
-            $otherUser = ($message->getSender()->getId() === $currentUser->getId())
-                ? $message->getReceiver()
-                : $message->getSender();
-
-            if (!in_array($otherUser->getId(), $seenUserIds)) {
-                $data[] = [
-                    'user' => $otherUser,
-                    'lastMessage' => $message,
-                ];
-                $seenUserIds[] = $otherUser->getId();
-            }
-        }
-
-        return $data;
     }
 }

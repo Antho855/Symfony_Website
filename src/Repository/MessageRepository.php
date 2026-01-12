@@ -35,10 +35,11 @@ class MessageRepository extends ServiceEntityRepository
             ->where('m.sender = :user OR m.receiver = :user')
             ->setParameter('user', $currentUser)
             ->orderBy('m.sentDate', 'DESC')
+            ->addOrderBy('m.id', 'DESC')
             ->getQuery()
             ->getResult();
 
-        $contacts = [];
+        $data = [];
         $seenUserIds = [];
 
         foreach ($messages as $message) {
@@ -47,11 +48,14 @@ class MessageRepository extends ServiceEntityRepository
                 : $message->getSender();
 
             if (!in_array($otherUser->getId(), $seenUserIds)) {
-                $contacts[] = $otherUser;
+                $data[] = [
+                    'user' => $otherUser,
+                    'lastMessage' => $message,
+                ];
                 $seenUserIds[] = $otherUser->getId();
             }
         }
 
-        return $contacts;
+        return $data;
     }
 }

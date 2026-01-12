@@ -37,6 +37,26 @@
 
 .primary-button:hover {
     background-color: #d16d2b;
+    color: white;
+}
+
+.outlined-primary-button {
+    background-color: transparent;
+
+    border: 2px solid var(--primary-color);
+
+    padding: 8px 20px;
+    border-radius: 6px;
+
+    color: var(--primary-color);
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.outlined-primary-button:hover {
+    background-color: var(--primary-color);
+    color: white;
 }
 
 .login-button-outline {

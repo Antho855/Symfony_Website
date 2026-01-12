@@ -5,6 +5,7 @@
 {% block main %}
     {% set carousel_id = 'housingCarousel_' ~ housing.id %}
     <div class="container-md mx-auto d-flex flex-column gap-2 mt-4 pb-5 pb-lg-0 mb-5">
+
         {% set is_empty = housing.photos is empty %}
         {% set total_items = is_empty ? 4 : housing.photos|length %}
         {% set placeholders = [
@@ -81,7 +82,6 @@
                 </div>
 
                 <div class="d-flex p-3 justify-content-between align-items-start">
-                    {# bloc en dessous a modifier pour utiliser la vraie moyenne des avis pour un logement #}
                     <p class="mb-0 d-flex align-items-center flex-column">
 
                         <span class="material-symbols-outlined text-warning">
@@ -102,17 +102,25 @@
                     </p>
                 </div>
 
-                <div class="my-4 p-3 border-top border-bottom rounded-1 d-flex justify-content-start gap-2 align-items-center">
-                    {% if housing.owner %}
-                        {{ include('/user/_avatar.html.twig', {avatarName: housing.owner.avatarName, taille: '50px'}) }}
-                        <p class="card-text">
-                            Hôte :
-                            <a href="{{ path('app_user', {'id' : housing.owner.id})}}" style="text-decoration: none; color: #E87E35" class="profile-link">
-                                <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
-                            </a>
-                            <br>
-                            Université : {{ housing.owner.university }}
-                        </p>
+                <div class="my-4 p-3 border-top border-bottom rounded-1 d-flex justify-content-between align-items-center">
+                    <div class="d-flex gap-2 align-items-center">
+                        {% if housing.owner %}
+                            {{ include('/user/_avatar.html.twig', {avatarName: housing.owner.avatarName, taille: '50px'}) }}
+                            <div class="card-text">
+                                <span class="text-muted small">Hôte :</span><br>
+                                <a href="{{ path('app_user', {'id' : housing.owner.id})}}" style="text-decoration: none; color: #E87E35" class="profile-link">
+                                    <span class="fw-bold">{{ housing.owner.firstName }} {{ housing.owner.lastName|upper }}</span>
+                                </a>
+                                <div class="small text-muted">Université : {{ housing.owner.university }}</div>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {% if app.user is null or (housing.owner and app.user != housing.owner) %}
+                        <a href="{{ path('app_messaging', {'id': housing.owner.id}) }}" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined fs-6">mail</span>
+                            <span class="d-none d-sm-inline">Contacter</span>
+                        </a>
                     {% endif %}
                 </div>
 
@@ -130,8 +138,9 @@
             </div>
 
             <div class="col-lg-4 d-none d-lg-block mt-5">
-                <div class="card p-4 shadow-sm position-sticky">
+                <div class="card p-4 shadow-sm position-sticky" style="top: 100px;">
                     <h4 class="mb-3 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h4>
+
                     {% if app.user and app.user == housing.owner %}
 
                         <div class="d-grid gap-2">
@@ -148,7 +157,16 @@
 
                     {% else %}
 
-                        <a href="{{ path('app_reservation_create', {'id': housing.id}) }}" class="btn btn-primary primary-button">Réserver</a>
+                        <div class="d-grid gap-2">
+                            <a href="{{ path('app_reservation_create', {'id': housing.id}) }}" class="btn btn-primary primary-button">
+                                Réserver
+                            </a>
+
+                            <a href="{{ path('app_messaging', {'id': housing.owner.id}) }}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center gap-2">
+                                <span class="material-symbols-outlined fs-6">chat</span>
+                                Contacter l'hôte
+                            </a>
+                        </div>
 
                     {% endif %}
                 </div>
@@ -157,29 +175,29 @@
         </div>
     </div>
 
-
     <div class="fixed-bottom bg-white border-top p-3 d-lg-none z-3">
-        <div class="d-flex justify-content-between align-items-center container">
-            <h5 class="m-0 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h5>
-            {% if app.user and app.user == housing.owner %}
+    <div class="d-flex justify-content-between align-items-center container">
+        <h5 class="m-0 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h5>
 
-                <div class="d-grid gap-2 d-flex justify-content-between align-items-center">
-                    <a href="{{ path('app_housing_update', {'id': housing.id}) }}" class="btn btn-secondary">
-                        <span class="material-symbols-outlined align-middle fs-6">edit</span> Modifier
-                    </a>
+        {% if app.user and app.user == housing.owner %}
 
-                    <form method="post" action="{{ path('app_housing_delete', {'id': housing.id}) }}">
-                        <button class="btn btn-danger w-100">
-                            <span class="material-symbols-outlined align-middle fs-6">delete</span> Supprimer
-                        </button>
-                    </form>
-                </div>
+            <div class="d-grid gap-2 d-flex justify-content-between align-items-center">
+                <a href="{{ path('app_housing_update', {'id': housing.id}) }}" class="btn btn-secondary">
+                    <span class="material-symbols-outlined align-middle fs-6">edit</span> Modifier
+                </a>
 
-            {% else %}
+                <form method="post" action="{{ path('app_housing_delete', {'id': housing.id}) }}">
+                    <button class="btn btn-danger w-100">
+                        <span class="material-symbols-outlined align-middle fs-6">delete</span> Supprimer
+                    </button>
+                </form>
+            </div>
 
-                <a href="{{ path('app_reservation_create', {'id': housing.id}) }}" class="btn btn-primary primary-button">Réserver</a>
+        {% else %}
 
-            {% endif %}
+            <a href="{{ path('app_reservation_create', {'id': housing.id}) }}" class="btn btn-primary primary-button">Réserver</a>
+
+        {% endif %}
     </div>
 
 {% endblock %}

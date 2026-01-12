@@ -247,5 +247,505 @@
         "bio": "Juste là pour valider mes ECTS.",
         "educationLevel": "Licence 2",
         "university": "Université de Caen"
+    },
+    {
+        "bio": "En Master Finance, je rêve de Wall Street (ou de La Défense).",
+        "educationLevel": "Master 1",
+        "university": "Université Paris-Dauphine"
+    },
+    {
+        "bio": "Étudiante en LEA, trilingue français-anglais-espagnol 🌍.",
+        "educationLevel": "Licence 2",
+        "university": "Université de Tours"
+    },
+    {
+        "bio": "Je passe ma vie à la BU pour préparer l'agrégation d'Histoire.",
+        "educationLevel": "Master 2",
+        "university": "Sorbonne Université"
+    },
+    {
+        "bio": "Futur kiné, révisions d'anatomie 24h/24.",
+        "educationLevel": "Licence 3",
+        "university": "IFMK de Rennes"
+    },
+    {
+        "bio": "En école de commerce, spécialisation Luxury Brand Management.",
+        "educationLevel": "Master 1",
+        "university": "EM Lyon"
+    },
+    {
+        "bio": "Développeur Fullstack en devenir, fan de React et Node.js.",
+        "educationLevel": "Bachelor 3",
+        "university": "Epitech"
+    },
+    {
+        "bio": "L1 Psycho, j'analyse déjà tous mes amis.",
+        "educationLevel": "Licence 1",
+        "university": "Université Toulouse - Jean Jaurès"
+    },
+    {
+        "bio": "Thésard en physique quantique, ne me demandez pas si le chat est mort.",
+        "educationLevel": "Doctorat",
+        "university": "Université Paris-Saclay"
+    },
+    {
+        "bio": "BTS Tourisme, prêt à faire voyager le monde.",
+        "educationLevel": "BTS",
+        "university": "Lycée Hôtelier de La Rochelle"
+    },
+    {
+        "bio": "Journalisme, toujours à l'affût d'un scoop ou d'un café gratuit.",
+        "educationLevel": "Master 1",
+        "university": "ESJ Lille"
+    },
+    {
+        "bio": "Double cursus Droit / Philo, pourquoi faire simple ?",
+        "educationLevel": "Licence 3",
+        "university": "Université Jean Moulin Lyon 3"
+    },
+    {
+        "bio": "Élève ingénieur BTP, on construit l'avenir (littéralement).",
+        "educationLevel": "Master 1",
+        "university": "ESTP Paris"
+    },
+    {
+        "bio": "En réorientation après une PACES ratée, nouveau départ en Bio.",
+        "educationLevel": "Licence 1",
+        "university": "Université de Montpellier"
+    },
+    {
+        "bio": "Alternance en contrôle de gestion, j'aime les tableaux Excel.",
+        "educationLevel": "Master 2",
+        "university": "IAE Grenoble"
+    },
+    {
+        "bio": "Beaux-Arts, je peins, je sculpte, je crée.",
+        "educationLevel": "DNA (Licence)",
+        "university": "École des Beaux-Arts de Lyon"
+    },
+    {
+        "bio": "BUT GEA, futur expert en rhétorique fiscale.",
+        "educationLevel": "BUT 2",
+        "university": "IUT de Sceaux"
+    },
+    {
+        "bio": "Recherche stage de césure en start-up tech.",
+        "educationLevel": "Master 1",
+        "university": "Télécom Paris"
+    },
+    {
+        "bio": "L2 Socio, engagée dans trois assos étudiantes.",
+        "educationLevel": "Licence 2",
+        "university": "Université Paris Nanterre"
+    },
+    {
+        "bio": "En école de cinéma, futur Spielberg (en plus modeste).",
+        "educationLevel": "Licence 3",
+        "university": "La Fémis"
+    },
+    {
+        "bio": "Prépa PCSI, le sommeil est une option.",
+        "educationLevel": "Classe Préparatoire",
+        "university": "Lycée du Parc"
+    },
+    {
+        "bio": "Master Urbanisme, repenser la ville de demain.",
+        "educationLevel": "Master 2",
+        "university": "Institut d'Urbanisme de Lyon"
+    },
+    {
+        "bio": "Étudiante sage-femme, j'ai déjà vu naitre 10 bébés !",
+        "educationLevel": "Maïeutique 3",
+        "university": "Faculté de Médecine Paris-Saclay"
+    },
+    {
+        "bio": "BTS Banque, le costume cravate tous les jours.",
+        "educationLevel": "BTS",
+        "university": "CFA Banques"
+    },
+    {
+        "bio": "Erasmus from Italy 🇮🇹, pizza and pasta lover.",
+        "educationLevel": "Licence 3",
+        "university": "Université Côte d'Azur"
+    },
+    {
+        "bio": "Sciences Po, option Relations Internationales.",
+        "educationLevel": "Master 1",
+        "university": "Sciences Po Bordeaux"
+    },
+    {
+        "bio": "En école de jeux vidéo, Game Designer en herbe.",
+        "educationLevel": "Master 1",
+        "university": "Rubika"
+    },
+    {
+        "bio": "L1 STAPS, courbaturé du lundi au dimanche.",
+        "educationLevel": "Licence 1",
+        "university": "Université de Bordeaux"
+    },
+    {
+        "bio": "Master Droit Notarial, cherche office pour stage.",
+        "educationLevel": "Master 2",
+        "university": "Université Panthéon-Assas"
+    },
+    {
+        "bio": "Chimie moléculaire, attention ça explose.",
+        "educationLevel": "Licence 3",
+        "university": "Université de Strasbourg"
+    },
+    {
+        "bio": "Élève officier, discipline et sport.",
+        "educationLevel": "Master 1",
+        "university": "École Spéciale Militaire de Saint-Cyr"
+    },
+    {
+        "bio": "DUT Informatique, Linux est mon meilleur ami.",
+        "educationLevel": "BUT 1",
+        "university": "IUT de Vélizy"
+    },
+    {
+        "bio": "En Master FLE (Français Langue Étrangère), envie de partir enseigner au Japon.",
+        "educationLevel": "Master 2",
+        "university": "Université Sorbonne Nouvelle"
+    },
+    {
+        "bio": "BTS Diététique, le gras c'est la vie (mais pas trop).",
+        "educationLevel": "BTS",
+        "university": "Adonis"
+    },
+    {
+        "bio": "Prépa Véto (BCPST), les animaux d'abord.",
+        "educationLevel": "Classe Préparatoire",
+        "university": "Lycée Saint-Louis"
+    },
+    {
+        "bio": "Master Supply Chain, obsédé par l'optimisation logistique.",
+        "educationLevel": "Master 2",
+        "university": "KEDGE Marseille"
+    },
+    {
+        "bio": "L3 Archéologie, fan d'Indiana Jones (le fouet en moins).",
+        "educationLevel": "Licence 3",
+        "university": "Université Paris 1 Panthéon-Sorbonne"
+    },
+    {
+        "bio": "En école de Design Graphique, photoshop addict.",
+        "educationLevel": "Licence 2",
+        "university": "École Estienne"
+    },
+    {
+        "bio": "L1 Info-Com, je veux travailler dans la pub.",
+        "educationLevel": "Licence 1",
+        "university": "Université Lyon 2"
+    },
+    {
+        "bio": "Master Big Data & IA, je parle aux robots.",
+        "educationLevel": "Master 2",
+        "university": "Télécom SudParis"
+    },
+    {
+        "bio": "Orthophoniste en formation, j'adore la linguistique.",
+        "educationLevel": "Master 1",
+        "university": "CFUO Tours"
+    },
+    {
+        "bio": "BTS Opticien-Lunetier, je vous ai à l'œil.",
+        "educationLevel": "BTS",
+        "university": "ISO Paris"
+    },
+    {
+        "bio": "En double diplôme Droit français / Droit allemand.",
+        "educationLevel": "Licence 2",
+        "university": "Université de Cologne / Paris 1"
+    },
+    {
+        "bio": "Ingénieur Agronome, passionné par l'agroécologie.",
+        "educationLevel": "Master 2",
+        "university": "AgroParisTech"
+    },
+    {
+        "bio": "L2 Mathématiques, je vois des chiffres partout.",
+        "educationLevel": "Licence 2",
+        "university": "Université de Lille"
+    },
+    {
+        "bio": "Responsable communication du Gala de l'école.",
+        "educationLevel": "Master 1",
+        "university": "NEOMA Business School"
+    },
+    {
+        "bio": "En formation éducateur spécialisé.",
+        "educationLevel": "Licence 3",
+        "university": "IRTS Parmentier"
+    },
+    {
+        "bio": "Géographie, cartographe du dimanche.",
+        "educationLevel": "Licence 1",
+        "university": "Université Paris 8"
+    },
+    {
+        "bio": "Master Management du Sport, le business du foot.",
+        "educationLevel": "Master 1",
+        "university": "Amos Sport Business School"
+    },
+    {
+        "bio": "Dentaire (Odontologie), bientôt la roulette !",
+        "educationLevel": "Licence 3",
+        "university": "Université de Lorraine"
+    },
+    {
+        "bio": "Prépa ECG, objectif top 3 écoles de co.",
+        "educationLevel": "Classe Préparatoire",
+        "university": "Lycée Chateaubriand"
+    },
+    {
+        "bio": "Master Droit Pénal, futur avocat à la cour.",
+        "educationLevel": "Master 2",
+        "university": "Université de Bordeaux"
+    },
+    {
+        "bio": "Étudiante en mode, je prépare ma première collection.",
+        "educationLevel": "Bachelor 3",
+        "university": "Esmod"
+    },
+    {
+        "bio": "BUT Chimie, blouse blanche et lunettes de protection.",
+        "educationLevel": "BUT 1",
+        "university": "IUT d'Orsay"
+    },
+    {
+        "bio": "En stage de fin d'études chez un constructeur auto.",
+        "educationLevel": "Master 2",
+        "university": "ESTACA"
+    },
+    {
+        "bio": "L1 Philosophie, je doute donc je suis.",
+        "educationLevel": "Licence 1",
+        "university": "Université de Poitiers"
+    },
+    {
+        "bio": "Master E-commerce, spécialiste SEO/SEA.",
+        "educationLevel": "Master 1",
+        "university": "Université Paris-Est Créteil"
+    },
+    {
+        "bio": "Pharmacien 5ème année, industrie ou officine ?",
+        "educationLevel": "Master 2",
+        "university": "Faculté de Pharmacie de Lyon"
+    },
+    {
+        "bio": "Sportif de haut niveau, études aménagées.",
+        "educationLevel": "Licence 2",
+        "university": "INSEP"
+    },
+    {
+        "bio": "BTS Notariat, rigueur et organisation.",
+        "educationLevel": "BTS",
+        "university": "Lycée Gregor Mendel"
+    },
+    {
+        "bio": "Doctorante en Sociologie du travail.",
+        "educationLevel": "Doctorat",
+        "university": "CNRS / EHESS"
+    },
+    {
+        "bio": "Ingénieur Aéronautique, la tête dans les nuages.",
+        "educationLevel": "Master 1",
+        "university": "ISAE-SUPAERO"
+    },
+    {
+        "bio": "L3 Sciences de l'éducation, futur prof des écoles.",
+        "educationLevel": "Licence 3",
+        "university": "Université de Rouen"
+    },
+    {
+        "bio": "Cherche alternance en community management, créatif et réactif.",
+        "educationLevel": "Licence Pro",
+        "university": "IUT de Cergy"
+    },
+    {
+        "bio": "Master Biotechnologies, l'innovation au service de la santé.",
+        "educationLevel": "Master 2",
+        "university": "ESBS Strasbourg"
+    },
+    {
+        "bio": "Hypokhâgne, j'ai lu 50 livres cet été.",
+        "educationLevel": "Classe Préparatoire",
+        "university": "Lycée Lakanal"
+    },
+    {
+        "bio": "L2 Histoire de l'Art, je vis au Louvre.",
+        "educationLevel": "Licence 2",
+        "university": "École du Louvre"
+    },
+    {
+        "bio": "Étudiant entrepreneur, j'ai lancé ma boîte de livraison.",
+        "educationLevel": "Master 1",
+        "university": "Pépite France"
+    },
+    {
+        "bio": "BUT Carrières Sociales, aider les autres est ma vocation.",
+        "educationLevel": "BUT 2",
+        "university": "IUT de Bobigny"
+    },
+    {
+        "bio": "En Master Cyberdéfense, white hat hacker 💻.",
+        "educationLevel": "Master 2",
+        "university": "ENSIBS"
+    },
+    {
+        "bio": "L1 AES, touche à tout : éco, droit, socio.",
+        "educationLevel": "Licence 1",
+        "university": "Université de Montpellier"
+    },
+    {
+        "bio": "Cinéaste animalier en formation, passion nature.",
+        "educationLevel": "Master 1",
+        "university": "IFFCAM"
+    },
+    {
+        "bio": "BTS Commerce International, speak english fluently.",
+        "educationLevel": "BTS",
+        "university": "Lycée Ozenne"
+    },
+    {
+        "bio": "Élève Conservateur de bibliothèque.",
+        "educationLevel": "Bac +6",
+        "university": "ENSSIB"
+    },
+    {
+        "bio": "Ingénieur en Génie Civil, béton armé lover.",
+        "educationLevel": "Master 2",
+        "university": "INSA Toulouse"
+    },
+    {
+        "bio": "L3 Sciences Politiques, débatteur infatigable.",
+        "educationLevel": "Licence 3",
+        "university": "Université de Versailles"
+    },
+    {
+        "bio": "Master Entrepreneuriat Social, du sens avant l'argent.",
+        "educationLevel": "Master 2",
+        "university": "HEC Paris"
+    },
+    {
+        "bio": "En école d'ostéopathie, je fais craquer les dos.",
+        "educationLevel": "Master 1",
+        "university": "ESO Paris"
+    },
+    {
+        "bio": "CAPES d'Anglais en poche, stagiaire l'an prochain.",
+        "educationLevel": "Master 2",
+        "university": "INSPE de Paris"
+    },
+    {
+        "bio": "L2 Physique-Chimie, future chercheuse.",
+        "educationLevel": "Licence 2",
+        "university": "Université Claude Bernard Lyon 1"
+    },
+    {
+        "bio": "Alternant Webmarketing, certifié Google Ads.",
+        "educationLevel": "Master 1",
+        "university": "Sup de Pub"
+    },
+    {
+        "bio": "BTS Audiovisuel option Son, 1-2 test micro.",
+        "educationLevel": "BTS",
+        "university": "Lycée Carnot Cannes"
+    },
+    {
+        "bio": "Master Géopolitique, je regarde Arte en boucle.",
+        "educationLevel": "Master 1",
+        "university": "IRIS Sup'"
+    },
+    {
+        "bio": "École hôtelière, service impeccable exigé.",
+        "educationLevel": "Licence 3",
+        "university": "Institut Paul Bocuse"
+    },
+    {
+        "bio": "L1 Sciences de la Terre, géologie passion.",
+        "educationLevel": "Licence 1",
+        "university": "Université de Clermont-Auvergne"
+    },
+    {
+        "bio": "Ingénieur Data Scientist, Python & R master.",
+        "educationLevel": "Master 2",
+        "university": "ENSAE Paris"
+    },
+    {
+        "bio": "En prépa ATS pour rejoindre une école d'ingé.",
+        "educationLevel": "Prépa",
+        "university": "Lycée Branly"
+    },
+    {
+        "bio": "Master Droit des Affaires, DJCE goal.",
+        "educationLevel": "Master 1",
+        "university": "Université de Nancy"
+    },
+    {
+        "bio": "BUT MMI (Multimédia), je design et je code.",
+        "educationLevel": "BUT 1",
+        "university": "IUT de Toulon"
+    },
+    {
+        "bio": "Étudiante en théologie protestante.",
+        "educationLevel": "Licence 3",
+        "university": "Université de Strasbourg"
+    },
+    {
+        "bio": "Master Ressources Humaines, focus QVT et recrutement.",
+        "educationLevel": "Master 2",
+        "university": "CIFFOP"
+    },
+    {
+        "bio": "L2 Musicologie, je connais solfège par cœur.",
+        "educationLevel": "Licence 2",
+        "university": "Université de Tours"
+    },
+    {
+        "bio": "En stage ouvrier de première année d'ingénieur.",
+        "educationLevel": "Licence 3",
+        "university": "Mines de Saint-Étienne"
+    },
+    {
+        "bio": "Formation Télépilote de Drone professionnel.",
+        "educationLevel": "Certificat",
+        "university": "Civil Aviation School"
+    },
+    {
+        "bio": "Master Biologie Marine, sauver les océans 🐬.",
+        "educationLevel": "Master 1",
+        "university": "Université de Brest (UBO)"
+    },
+    {
+        "bio": "École de la Magistrature, la justice avant tout.",
+        "educationLevel": "Bac +7",
+        "university": "ENM Bordeaux"
+    },
+    {
+        "bio": "BTS Gestion de la PME, polyvalent et autonome.",
+        "educationLevel": "BTS",
+        "university": "Lycée Jean Mermoz"
+    },
+    {
+        "bio": "Recherche job étudiant soirs et weekends.",
+        "educationLevel": "Licence 1",
+        "university": "Université d'Avignon"
+    },
+    {
+        "bio": "L3 LLCE Espagnol, ¡Hola qué tal!",
+        "educationLevel": "Licence 3",
+        "university": "Université Bordeaux Montaigne"
+    },
+    {
+        "bio": "Doctorant en Intelligence Artificielle.",
+        "educationLevel": "Doctorat",
+        "university": "INRIA / Université de Nice"
+    },
+    {
+        "bio": "Juste là pour la cafétéria du CROUS.",
+        "educationLevel": "Licence 1",
+        "university": "Université de Limoges"
     }
 ]

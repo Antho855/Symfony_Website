@@ -8,7 +8,6 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 
@@ -26,7 +25,6 @@ class UserCrudController extends AbstractCrudController
             ->setEntityLabelInPlural('Utilisateurs')
         ;
     }
-
 
     public function configureFields(string $pageName): iterable
     {
@@ -58,7 +56,6 @@ class UserCrudController extends AbstractCrudController
                 ->setLabel('Niveau d\'étude'),
             ArrayField::new('roles')
                 ->setLabel('Rôles'),
-
         ];
     }
 }

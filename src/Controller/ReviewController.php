@@ -18,7 +18,7 @@ final class ReviewController extends AbstractController
 {
     #[Route('/review', name: 'app_review')]
     public function index(
-        ReviewRepository $reviewRepository
+        ReviewRepository $reviewRepository,
     ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
@@ -39,7 +39,7 @@ final class ReviewController extends AbstractController
         $user = $this->getUser();
 
         if ($review->getReservation()->getUser() !== $user) {
-            throw $this->createAccessDeniedException("Vous ne pouvez pas modifier cet avis.");
+            throw $this->createAccessDeniedException('Vous ne pouvez pas modifier cet avis.');
         }
 
         $currentHousing = $review->getReservation()->getHousing();
@@ -81,7 +81,7 @@ final class ReviewController extends AbstractController
 
         $existingReservation = $reservationRepository->findOneBy([
             'user' => $user,
-            'housing' => $housing
+            'housing' => $housing,
         ]);
 
         if (!$existingReservation) {

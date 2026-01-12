@@ -16,13 +16,31 @@ class HousingRepository extends ServiceEntityRepository
         parent::__construct($registry, Housing::class);
     }
 
-    public function findRecommendation(array $cities): array
+    public function findRecommendation(): array
     {
+        // Étape 1 : Trouver les 3 villes avec le plus de logements
+        $topCities = $this->createQueryBuilder('h_count')
+            ->select('h_count.city, COUNT(h_count.id) as c_count')
+            ->groupBy('h_count.city')
+            ->orderBy('c_count', 'DESC')
+            ->setMaxResults(3)
+            ->getQuery()
+            ->getScalarResult();
+
+        // On extrait juste les noms des villes (ex: ['Paris', 'Lyon', 'Marseille'])
+        $targetCities = array_column($topCities, 'city');
+
+        // Sécurité : si aucune ville n'est trouvée, on retourne un tableau vide
+        if (empty($targetCities)) {
+            return [];
+        }
+
         $results = [];
 
+        // Étape 2 : Récupérer les logements pour ces villes spécifiques
         $allResults = $this->createQueryBuilder('h')
             ->where('h.city IN (:cities)')
-            ->setParameter('cities', $cities)
+            ->setParameter('cities', $targetCities)
             ->leftJoin('h.reservations', 'r')
             ->addSelect('r')
             ->leftJoin('r.reviews', 'rv')
@@ -30,9 +48,11 @@ class HousingRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
 
+        // Étape 3 : Structurer le retour (identique à votre fonction originale)
         foreach ($allResults as $housing) {
             $city = $housing->getCity();
 
+            // On garde la limite de 15 logements par ville pour l'affichage
             if (!isset($results[$city]) || count($results[$city]) < 15) {
                 $results[$city][] = $housing;
             }

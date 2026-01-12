@@ -20,7 +20,10 @@
 
                     <div class="overflow-auto flex-grow-1">
                         <div class="list-group list-group-flush">
-                            {% for contact in contacts %}
+                            {% for item in contactsData %}
+                                {% set contact = item.user %}
+                                {% set lastMsg = item.lastMessage %}
+
                                 {% if contact.id != app.user.id %}
                                     <a href="{{ path('app_messaging', {'id': contact.id}) }}"
                                        class="list-group-item list-group-item-action border-0 py-3 {{ selectedUser and selectedUser.id == contact.id ? 'bg-white border-start border-4 border-warning' : 'bg-transparent' }}"
@@ -33,9 +36,24 @@
                                             <div class="flex-fill overflow-hidden">
                                                 <div class="d-flex justify-content-between align-items-center">
                                                     <h6 class="mb-0 text-truncate">{{ contact.firstname }} {{ contact.lastname }}</h6>
-                                                    <small class="text-muted small">12:30</small>
+
+                                                    <small class="text-muted small">
+                                                        {% if lastMsg %}
+                                                            {% if lastMsg.sentDate|date('Y-m-d') == "now"|date('Y-m-d') %}
+                                                                {{ lastMsg.sentDate|date('H:i', 'Europe/Paris') }}
+                                                            {% else %}
+                                                                {{ lastMsg.sentDate|date('d/m', 'Europe/Paris') }}
+                                                            {% endif %}
+                                                        {% endif %}
+                                                    </small>
                                                 </div>
-                                                <p class="text-muted small mb-0 text-truncate">Cliquez pour voir les messages</p>
+                                                <p class="text-muted small mb-0 text-truncate">
+                                                    {% if lastMsg %}
+                                                        {{ lastMsg.sender == app.user ? 'Vous : ' : '' }}{{ lastMsg.content }}
+                                                    {% else %}
+                                                        <span class="text-primary">Nouvelle discussion</span>
+                                                    {% endif %}
+                                                </p>
                                             </div>
                                         </div>
                                     </a>
@@ -43,7 +61,7 @@
                             {% else %}
                                 <div class="p-4 text-center text-muted">
                                     <span class="material-symbols-outlined fs-1 opacity-50">group_off</span>
-                                    <p class="mt-2">Aucun contact trouvé.</p>
+                                    <p class="mt-2">Aucun message.</p>
                                 </div>
                             {% endfor %}
                         </div>
@@ -54,7 +72,7 @@
 
                     {% if selectedUser %}
                         <div class="p-3 border-bottom d-flex align-items-center bg-white shadow-sm z-1">
-                            <a href="{{ path('app_messaging', {'id': 0}) }}" class="btn btn-sm btn-light d-md-none me-2">
+                            <a href="{{ path('app_messaging') }}" class="btn btn-sm btn-light d-md-none me-2">
                                 <span class="material-symbols-outlined align-middle">arrow_back</span>
                             </a>
 
@@ -70,13 +88,24 @@
                             </div>
                         </div>
 
-                        <div id="chat-messages" class="flex-grow-1 overflow-auto p-4 bg-light" style="transform: rotate(0);">
+                        <div id="chat-messages" class="flex-grow-1 overflow-auto p-4 bg-light">
+                            {% set lastDate = null %}
+
                             {% for message in messages %}
                                 {% set isMe = message.sender.id == app.user.id %}
+                                {% set currentDate = message.sentDate|date('d/m/Y') %}
+
+                                {% if lastDate != currentDate %}
+                                    <div class="text-center my-3">
+                                        <span class="badge bg-secondary bg-opacity-10 text-muted fw-normal border">
+                                            {{ currentDate }}
+                                        </span>
+                                    </div>
+                                    {% set lastDate = currentDate %}
+                                {% endif %}
 
                                 <div class="d-flex mb-3 {{ isMe ? 'justify-content-end' : 'justify-content-start' }}">
 
-                                    {# Avatar de l'autre personne à gauche #}
                                     {% if not isMe %}
                                         <div class="me-2 align-self-end pb-1">
                                             {{ include('user/_avatar.html.twig', {avatarName: message.sender.avatarName, taille: '28px'}) }}
@@ -89,7 +118,7 @@
                                             {{ message.content|nl2br }}
                                         </div>
                                         <small class="text-muted mt-1" style="font-size: 0.7rem;">
-                                            {{ message.sentDate|date('H:i') }}
+                                            {{ message.sentDate|date('H:i', 'Europe/Paris') }}
                                         </small>
                                     </div>
 
@@ -109,6 +138,7 @@
                             <div class="input-group">
                                 {{ form_widget(form.content, {
                                     'attr': {
+                                        'id': 'message_content',
                                         'class': 'form-control border-0 bg-light rounded-start-pill ps-4 py-3 shadow-none',
                                         'placeholder': 'Écrivez votre message ici...',
                                         'rows': '1',
@@ -136,8 +166,12 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const textarea = document.getElementById("message_content");
+            const chatContainer = document.getElementById("chat-messages");
+            if (chatContainer) {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
 
+            const textarea = document.getElementById("message_content");
             if (textarea) {
                 textarea.addEventListener("keydown", function(event) {
                     if (event.key === "Enter" && !event.shiftKey) {
@@ -145,11 +179,6 @@
                         this.form.submit();
                     }
                 });
-            }
-
-            const chatContainer = document.getElementById("chat-messages");
-            if (chatContainer) {
-                chatContainer.scrollTop = chatContainer.scrollHeight;
             }
         });
     </script>

@@ -25,15 +25,19 @@ final class HousingController extends AbstractController
         HousingRepository $housingRepository,
         #[MapQueryParameter] ?string $search,
         #[MapQueryParameter] ?string $sort,
-        #[MapQueryParameter] ?string $order
+        #[MapQueryParameter] ?string $order,
+        #[MapQueryParameter] ?string $minPrice,
+        #[MapQueryParameter] ?string $maxPrice,
     ): Response {
-        $housings = $housingRepository->search($search, $sort, $order ?? 'ASC');
+        $housings = $housingRepository->search($search, $sort, $minPrice, $maxPrice, $order ?? 'ASC');
 
         return $this->render('housing/index.html.twig', [
             'housings' => $housings,
             'search' => $search,
             'sort' => $sort ?? '',
             'order' => $order ?? 'ASC',
+            'minPrice' => $minPrice ?? '',
+            'maxPrice' => $maxPrice ?? '',
         ]);
     }
 
@@ -41,7 +45,7 @@ final class HousingController extends AbstractController
     public function show(
         Housing $housing,
         ReviewRepository $reviewRepository,
-        ReservationRepository $reservationRepository
+        ReservationRepository $reservationRepository,
     ): Response {
         $canReview = false;
         $user = $this->getUser();
@@ -49,7 +53,7 @@ final class HousingController extends AbstractController
         if ($user) {
             $reservation = $reservationRepository->findOneBy([
                 'user' => $user,
-                'housing' => $housing
+                'housing' => $housing,
             ]);
 
             $alreadyReviewed = $reviewRepository->hasUserReviewedHousing($user, $housing);
@@ -170,7 +174,7 @@ final class HousingController extends AbstractController
         foreach ($images as $image) {
             $originalFilename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
             $safeFilename = $slugger->slug($originalFilename);
-            $newFilename = $safeFilename . '-' . uniqid() . '.' . $image->guessExtension();
+            $newFilename = $safeFilename.'-'.uniqid().'.'.$image->guessExtension();
 
             try {
                 $image->move(

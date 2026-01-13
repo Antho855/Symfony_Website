@@ -41,6 +41,23 @@ class HousingRepository extends ServiceEntityRepository
         return $results;
     }
 
+    public function findHousingWithDetails(Housing $housing): ?Housing
+    {
+        return $this->createQueryBuilder('h')
+            ->leftJoin('h.owner', 'u')
+            ->addSelect('u')
+            ->leftJoin('h.photos', 'p')
+            ->addSelect('p')
+            ->leftJoin('h.reservations', 'rs')
+            ->addSelect('rs')
+            ->leftJoin('rs.reviews', 'rev')
+            ->addSelect('rev')
+            ->where('h.id = :id')
+            ->setParameter('id', $housing->getId())
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     public function search(
         ?string $search,
         ?string $sort,

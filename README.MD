@@ -47,11 +47,11 @@ Naviguez alors à partir de cette adresse : <http://localhost:8000/>
 Le code suit la recommandation [Symfony](https://symfony.com/doc/current/contributing/code/standards.html) :
 - il peut être contrôlé avec
     ```bash
-    composer test:cs
+    composer test
     ```
 - il peut être reformaté automatiquement avec
     ```bash
-    composer fix:cs
+    composer fix
     ```
 
 ## Dashboard & User administrateur

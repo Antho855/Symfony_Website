@@ -133,7 +133,7 @@
                         <a href="{{ path('app_review_create', {id: housing.id}) }}" class="btn btn-outline-primary">Ajouter un avis</a>
                     {% endif %}
                 </div>
-                <p>{{ include('index/_review-recommendation.html.twig', {reviews: reviews, title: false}) }}</p>
+                <p>{{ include('index/_review-recommendation.html.twig', {reviews: reviews, title: false, housing_title: false}) }}</p>
 
             </div>
 

@@ -43,12 +43,12 @@ final class HousingController extends AbstractController
 
     #[Route('/housing/{id}', name: 'app_housing_show', requirements: ['id' => '\d+'])]
     public function show(
-        Housing $housing,
+        int $id,
         HousingRepository $housingRepository,
         ReviewRepository $reviewRepository,
         ReservationRepository $reservationRepository,
     ): Response {
-        $housingWithDetails = $housingRepository->findHousingWithDetails($housing);
+        $housingWithDetails = $housingRepository->findHousingWithDetails($id);
 
         $canReview = false;
         $user = $this->getUser();
@@ -56,10 +56,10 @@ final class HousingController extends AbstractController
         if ($user) {
             $reservation = $reservationRepository->findOneBy([
                 'user' => $user,
-                'housing' => $housing,
+                'housing' => $housingWithDetails,
             ]);
 
-            $alreadyReviewed = $reviewRepository->hasUserReviewedHousing($user, $housing);
+            $alreadyReviewed = $reviewRepository->hasUserReviewedHousing($user, $housingWithDetails);
 
             if ($reservation
                 && $reservation->getEndDate() < new \DateTime()
@@ -68,7 +68,7 @@ final class HousingController extends AbstractController
             }
         }
 
-        $reviews = $reviewRepository->findReviewsByHousing($housing);
+        $reviews = $reviewRepository->findReviewsByHousing($housingWithDetails);
 
         return $this->render('housing/show.html.twig', [
             'housing' => $housingWithDetails,

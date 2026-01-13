@@ -124,3 +124,12 @@
     max-width: 1000px;
 }
 
+.link-type-city {
+    color: #747474 !important;
+    transition: 0.3s ease-in-out;
+}
+.link-type-city:hover{
+    opacity: 70%;
+    transition: 0.3s ease-in-out;
+}
+

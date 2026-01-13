@@ -22,18 +22,18 @@ final class NotificationController extends AbstractController
         );
 
         return $this->render('notification/_notifications.html.twig', [
-            'notifications' => $notifications
+            'notifications' => $notifications,
         ]);
     }
 
     #[Route('/notification/{id}/delete', name: 'app_notification_delete')]
     public function delete(Notification $notification, EntityManagerInterface $entityManager, Request $request): Response
     {
-
         $entityManager->remove($notification);
         $entityManager->flush();
 
         $referer = $request->headers->get('referer');
+
         return $this->redirect($referer);
     }
 }

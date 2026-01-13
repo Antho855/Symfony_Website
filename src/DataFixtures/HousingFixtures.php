@@ -7,6 +7,7 @@ use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+
 use function Zenstruck\Foundry\faker;
 
 class HousingFixtures extends Fixture implements DependentFixtureInterface

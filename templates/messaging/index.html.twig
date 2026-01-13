@@ -14,7 +14,7 @@
                         <span class="input-group-text bg-light border-end-0">
                             <span class="material-symbols-outlined fs-5">search</span>
                         </span>
-                            <input type="text" class="form-control bg-light border-start-0 shadow-none" placeholder="Rechercher...">
+                            <input type="text" id="search-contact" class="form-control bg-light border-start-0 shadow-none" placeholder="Rechercher...">
                         </div>
                     </div>
 
@@ -26,7 +26,7 @@
 
                                 {% if contact.id != app.user.id %}
                                     <a href="{{ path('app_messaging', {'id': contact.id}) }}"
-                                       class="list-group-item list-group-item-action border-0 py-3 {{ selectedUser and selectedUser.id == contact.id ? 'bg-white border-start border-4 border-warning' : 'bg-transparent' }}"
+                                       class="contact-item list-group-item list-group-item-action border-0 py-3 {{ selectedUser and selectedUser.id == contact.id ? 'bg-white border-start border-4 border-warning' : 'bg-transparent' }}"
                                        style="{{ selectedUser and selectedUser.id == contact.id ? 'border-color: #F97316 !important;' : '' }}">
 
                                         <div class="d-flex align-items-center">
@@ -35,7 +35,7 @@
                                             </div>
                                             <div class="flex-fill overflow-hidden">
                                                 <div class="d-flex justify-content-between align-items-center">
-                                                    <h6 class="mb-0 text-truncate">{{ contact.firstname }} {{ contact.lastname }}</h6>
+                                                    <h6 class="contact-name mb-0 text-truncate">{{ contact.firstname }} {{ contact.lastname }}</h6>
 
                                                     <small class="text-muted small">
                                                         {% if lastMsg %}
@@ -81,10 +81,6 @@
                             </div>
                             <div>
                                 <h6 class="mb-0 fw-bold">{{ selectedUser.firstname }} {{ selectedUser.lastname }}</h6>
-                                <small class="text-success fw-semibold">
-                                    <span class="d-inline-block bg-success rounded-circle" style="width: 8px; height: 8px;"></span>
-                                    En ligne
-                                </small>
                             </div>
                         </div>
 
@@ -178,6 +174,26 @@
                         event.preventDefault();
                         this.form.submit();
                     }
+                });
+            }
+
+            const searchInput = document.getElementById('search-contact');
+            const contactItems = document.querySelectorAll('.contact-item');
+
+            if (searchInput) {
+                searchInput.addEventListener('keyup', function(e) {
+                    const term = e.target.value.toLowerCase();
+
+                    contactItems.forEach(function(item) {
+                        const name = item.querySelector('.contact-name').textContent.toLowerCase();
+                        if (name.includes(term)) {
+                            item.classList.remove('d-none');
+                            item.classList.add('d-block');
+                        } else {
+                            item.classList.add('d-none');
+                            item.classList.remove('d-block');
+                        }
+                    });
                 });
             }
         });

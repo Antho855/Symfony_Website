@@ -3,12 +3,10 @@
 namespace App\Repository;
 
 use App\Entity\Message;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Message>
- */
 class MessageRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,28 +14,48 @@ class MessageRepository extends ServiceEntityRepository
         parent::__construct($registry, Message::class);
     }
 
-    //    /**
-    //     * @return Message[] Returns an array of Message objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('m')
-    //            ->andWhere('m.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('m.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findConversation(User $user1, User $user2): array
+    {
+        return $this->createQueryBuilder('m')
+            ->where('
+                (m.sender = :user1 AND m.receiver = :user2)
+                OR
+                (m.sender = :user2 AND m.receiver = :user1)
+            ')
+            ->setParameter('user1', $user1)
+            ->setParameter('user2', $user2)
+            ->orderBy('m.sentDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
-    //    public function findOneBySomeField($value): ?Message
-    //    {
-    //        return $this->createQueryBuilder('m')
-    //            ->andWhere('m.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    public function findSideBarContacts(User $currentUser): array
+    {
+        $messages = $this->createQueryBuilder('m')
+            ->where('m.sender = :user OR m.receiver = :user')
+            ->setParameter('user', $currentUser)
+            ->orderBy('m.sentDate', 'DESC')
+            ->addOrderBy('m.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+
+        $data = [];
+        $seenUserIds = [];
+
+        foreach ($messages as $message) {
+            $otherUser = ($message->getSender()->getId() === $currentUser->getId())
+                ? $message->getReceiver()
+                : $message->getSender();
+
+            if (!in_array($otherUser->getId(), $seenUserIds)) {
+                $data[] = [
+                    'user' => $otherUser,
+                    'lastMessage' => $message,
+                ];
+                $seenUserIds[] = $otherUser->getId();
+            }
+        }
+
+        return $data;
+    }
 }

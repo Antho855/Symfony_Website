@@ -17,8 +17,8 @@ class Message
     #[ORM\Column(length: 255)]
     private ?string $content = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $sentDate = null;
+    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    private ?\DateTimeInterface $sentDate = null;
 
     #[ORM\Column(length: 255)]
     private ?string $status = null;
@@ -48,12 +48,12 @@ class Message
         return $this;
     }
 
-    public function getSentDate(): ?\DateTime
+    public function getSentDate(): ?\DateTimeInterface
     {
         return $this->sentDate;
     }
 
-    public function setSentDate(\DateTime $sentDate): static
+    public function setSentDate(\DateTimeInterface $sentDate): static
     {
         $this->sentDate = $sentDate;
 

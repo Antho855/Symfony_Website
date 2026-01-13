@@ -41,7 +41,7 @@ class HousingRepository extends ServiceEntityRepository
         return $results;
     }
 
-    public function findHousingWithDetails(Housing $housing): ?Housing
+    public function findHousingWithDetails(int $id): ?Housing
     {
         return $this->createQueryBuilder('h')
             ->leftJoin('h.owner', 'u')
@@ -53,7 +53,7 @@ class HousingRepository extends ServiceEntityRepository
             ->leftJoin('rs.reviews', 'rev')
             ->addSelect('rev')
             ->where('h.id = :id')
-            ->setParameter('id', $housing->getId())
+            ->setParameter('id', $id)
             ->getQuery()
             ->getOneOrNullResult();
     }

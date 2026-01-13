@@ -44,9 +44,12 @@ final class HousingController extends AbstractController
     #[Route('/housing/{id}', name: 'app_housing_show', requirements: ['id' => '\d+'])]
     public function show(
         Housing $housing,
+        HousingRepository $housingRepository,
         ReviewRepository $reviewRepository,
         ReservationRepository $reservationRepository,
     ): Response {
+        $housingWithDetails = $housingRepository->findHousingWithDetails($housing);
+
         $canReview = false;
         $user = $this->getUser();
 
@@ -68,7 +71,7 @@ final class HousingController extends AbstractController
         $reviews = $reviewRepository->findReviewsByHousing($housing);
 
         return $this->render('housing/show.html.twig', [
-            'housing' => $housing,
+            'housing' => $housingWithDetails,
             'reviews' => $reviews,
             'canReview' => $canReview,
         ]);

@@ -27,6 +27,6 @@
     {% for city, housing_city_list in recommendations_lists %}
         {{ include('index/_housing-recommendation.html.twig', {housing_city_list: housing_city_list, city: city}) }}
     {% endfor %}
-    {{ include('index/_review-recommendation.html.twig', {reviews: reviews, title: true}) }}
+    {{ include('index/_review-recommendation.html.twig', {reviews: reviews, title: true, housing_title: true}) }}
 
 {% endblock %}

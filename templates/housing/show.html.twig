@@ -77,7 +77,18 @@
 
                 <div class="d-flex flex-column">
                     <p class="text-muted d-flex flex-column">
-                        <span>{{ housing.type }} - {{ housing.city }} - {{ housing.postalCode }} - {{ housing.address }}</span>
+                        <span>
+                            <a href="{{ path('app_housing', {'search': housing.type}) }}"
+                               class="link-type-city text-decoration-none">
+                                {{ housing.type }}
+                            </a>
+                            -
+                            <a href="{{ path('app_housing', {'search': housing.city}) }}"
+                                class="link-type-city text-decoration-none link-opacity-100">
+                                {{ housing.city }}
+                            </a>
+                            - {{ housing.postalCode }} - {{ housing.address }}
+                        </span>
                         <span>{{ housing.nbBedrooms }} personnes - {{ housing.nbRooms }} pièces - {{ housing.surfaceArea }}m²</span>
                     </p>
                 </div>

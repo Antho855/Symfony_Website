@@ -8,7 +8,9 @@
     <p class="m-0 text-muted mb-auto small">
         {{ review.comment }}
     </p>
-    <p class="m-0 fw-semibold small">
-        {{ review.reservation.housing.title }}
-    </p>
+    {% if housing_title %}
+        <p class="m-0 fw-semibold small">
+            {{ review.reservation.housing.title }}
+        </p>
+    {% endif %}
 </div>

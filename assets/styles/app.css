@@ -75,6 +75,12 @@
     color: white;
 }
 
+.form-errors-style ul {
+    margin-bottom: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
 /*Twig view : base layout*/
 .title {
     font-family: "Instrument Sans", sans-serif;

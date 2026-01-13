@@ -1,6 +1,6 @@
 # SAE3.01 - Développement d’une application
 
-## Auteurs : Floriant BARDIN (bard0049), Thomas DENOYELLE (deno0021, ToMaTo), Anthony LOR (lor0041), Constantin LYFOUNG (lyfo0002),  Matheo SEURAT (seur0021)
+## Auteurs : Florian BARDIN (bard0049), Thomas DENOYELLE (deno0021, ToMaTo), Anthony LOR (lor0041), Constantin LYFOUNG (lyfo0002),  Matheo SEURAT (seur0021)
 
 ## Présentation du projet : CoLive
 

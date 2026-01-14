@@ -48,17 +48,14 @@
                                 </ul>
                             </div>
 
-                            <div class="dropdown me-1 profile-link position-static">
+                            <div class="dropdown me-1 profile-link position-static position-lg-block">
                                 <button class="secondary-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <span class="material-symbols-outlined align-middle">notifications</span>
                                 </button>
 
-                                <ul class="dropdown-menu dropdown-menu-end border-1 mt-2 bg-white shadow border-0"
-                                    style="min-width: 280px; max-width: 94vw; right: 10px; left: auto;">
+                                <ul class="dropdown-menu dropdown-menu-end border-1 mt-2 bg-white shadow border-0 dropdown-menu-mobile">
                                     <li><h6 class="dropdown-header fw-bold">NOTIFICATIONS</h6></li>
-
                                     {{ render(controller('App\\Controller\\NotificationController::userNotifications', { max: 3 })) }}
-
                                 </ul>
                             </div>
 

@@ -42,7 +42,11 @@
         <div class="mt-4">
             <div class="p-4 gap-2 d-flex flex-column">
                 <h4 class="fw-bold">Réservations</h4>
-                {{ include('reservation/_reservations.html.twig',{reservations: user.reservations}) }}
+                {% if user.reservations is not empty %}
+                    {{ include('reservation/_reservations.html.twig',{reservations: user.reservations}) }}
+                {% else %}
+                    <p class="text-muted">Aucune réservation !</p>
+                {% endif %}
             </div>
         </div>
         <div class="mt-4">

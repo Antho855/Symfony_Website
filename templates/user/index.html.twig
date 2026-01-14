@@ -39,5 +39,17 @@
                 <p class="mt-3">{{ user.bio }}</p>
             </div>
         </div>
+        <div class="mt-4">
+            <div class="p-4 gap-2 d-flex flex-column">
+                <h4 class="fw-bold">Réservations</h4>
+                {{ include('reservation/_reservations.html.twig',{reservations: user.reservations}) }}
+            </div>
+        </div>
+        <div class="mt-4">
+            <div class="p-4 gap-2 d-flex flex-column">
+                <h4 class="fw-bold">Avis</h4>
+                {{ include('review/_reviews.html.twig',{reviews: reviews}) }}
+            </div>
+        </div>
     </div>
 {% endblock %}

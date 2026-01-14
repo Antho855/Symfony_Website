@@ -46,8 +46,8 @@ final class HousingShowCest
 
         $I->see('Villa avec Piscine', 'h2.title');
         $I->see('Villa avec piscine');
-        $I->see('Maison - Lyon', '.text-muted span');
-        $I->see('4 personnes - 5 pièces - 150m²', '.text-muted span');
+        $I->see('Maison • Lyon', '.text-muted span');
+        $I->see('4 Chambre(s) disponible(s) • 5 pièce(s) • 150m²', '.text-muted span');
     }
 
     public function showPageDisplaysOwnerInfo(ControllerTester $I): void
@@ -118,8 +118,9 @@ final class HousingShowCest
         ]);
 
         $I->amOnPage('/housing/'.$housingId);
-        $I->see('2 500 € / mois', '.card h4');
-        $I->see('2 500 € / mois', '.fixed-bottom h5'); // Vue mobile
+        $I->see('2 500 €', '.card h4');
+        $I->see('/ Mois', '.card p');
+        $I->see('2 500 € / mois', '.fixed-bottom h5');
         $I->see('Réserver', '.primary-button');
     }
 

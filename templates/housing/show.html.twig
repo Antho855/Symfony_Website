@@ -98,7 +98,11 @@
                         <span class="material-symbols-outlined text-primary">
                             event
                         </span>
+                        {% if housing.reservations|length > 0 %}
                         <p class="m-0">Réservé <span class="fw-bold text-primary"> {{ housing.reservations|length }} </span> fois</p>
+                        {% else %}
+                        <p class="m-0">Aucune réservation</p>
+                        {% endif %}
                     </div>
                 </div>
 

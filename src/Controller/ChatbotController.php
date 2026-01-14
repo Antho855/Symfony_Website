@@ -34,9 +34,15 @@ final class ChatbotController extends AbstractController
             'disponible' => 'Les disponibilités sont indiquées sur chaque annonce.',
             'visite' => 'Vous pouvez demander une visite directement depuis une annonce.',
 
-            'inscription' => 'Vous pouvez créer un compte gratuitement depuis la page inscription.',
+            'inscription' => 'Vous pouvez créer un compte depuis la page
+                <a href="'.$this->generateUrl('app_user_create').'" class="text-primary fw-bold" style="text-decoration: none">
+                    Inscription
+                </a>.',
             'compte' => 'Votre compte vous permet de gérer vos favoris et candidatures.',
-            'connexion' => 'Vous pouvez vous connecter depuis le bouton "Se connecter".',
+            'connexion' => 'Vous pouvez vous connecter depuis la page
+                <a href="'.$this->generateUrl('app_login').'" class="text-primary fw-bold"  style="text-decoration: none">
+                    Se connecter
+                </a>.',
             'mot de passe' => 'Vous pouvez réinitialiser votre mot de passe depuis la page de connexion.',
             'profil' => 'Votre profil est accessible depuis le menu en haut à droite.',
 

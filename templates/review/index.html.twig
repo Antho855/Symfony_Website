@@ -20,43 +20,7 @@
             </div>
         {% else %}
             <div class="d-flex flex-column gap-3">
-                {% for review in reviews %}
-                    <div class="border rounded-3 p-3">
-                        <div class="row">
-
-                            <div class="col-md-4 mb-3 mb-md-0 border-end-md">
-                                <h5 class="mb-1">
-                                    <a href="{{ path('app_housing_show', {'id': review.reservation.housing.id}) }}" class="text-decoration-none text-black">
-                                        {{ review.reservation.housing.title }}
-                                    </a>
-                                </h5>
-                                <div class="d-flex align-items-center gap-1 mb-2">
-                                    <img src="{{ asset('review-star.svg') }}" alt="Logo étoile">
-                                    <span class="fw-bold">{{ review.rating }}/5</span>
-                                </div>
-                                <p class="text-muted small mb-0">
-                                    Publié le {{ review.reviewDate|date('d/m/Y') }}
-                                </p>
-                            </div>
-
-                            <div class="col-md-6 mb-3 mb-md-0 d-flex flex-column">
-                                <span class="small text-uppercase fw-bold mb-1">VOTRE COMMENTAIRE</span>
-                                <p class="m-0 text-muted fst-italic text-break">
-                                    "{{ review.comment }}"
-                                </p>
-                            </div>
-
-                            <div class="col-md-2 d-flex flex-column justify-content-center align-items-md-end gap-2">
-                                <a href="{{ path('app_review_update', {'id': review.id}) }}" class="btn btn-outline-secondary w-100">
-                                    Modifier
-                                </a>
-                                <a href="{{ path('app_review_delete', {'id': review.id}) }}" class="btn btn-outline-danger w-100">
-                                    Supprimer
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
+                {{ include('review/_reviews.html.twig') }}
             </div>
         {% endif %}
     </div>

@@ -41,6 +41,12 @@ final class ReservationController extends AbstractController
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
         $user = $this->getUser();
+
+        if ($user === $housing->getOwner()) {
+            return $this->redirectToRoute('app_housing_show', ['id' => $housing->getId()]);
+        }
+
+        $user = $this->getUser();
         $reservation = new Reservation();
 
         $reservation->setHousing($housing);

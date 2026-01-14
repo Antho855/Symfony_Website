@@ -12,13 +12,14 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class NotificationController extends AbstractController
 {
-    public function userNotifications(NotificationRepository $notificationRepository): Response
+    public function userNotifications(int $max, NotificationRepository $notificationRepository): Response
     {
         $user = $this->getUser();
 
         $notifications = $notificationRepository->findBy(
             ['user' => $user],
             ['id' => 'DESC'],
+            $max,
         );
 
         return $this->render('notification/_notifications.html.twig', [

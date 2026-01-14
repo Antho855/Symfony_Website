@@ -77,7 +77,7 @@
                 </div>
 
                 <div class="d-flex flex-column">
-                    <p class="text-muted d-flex flex-column"><span>{{ housing.type }} - {{ housing.city }} - {{ housing.status }}</span>
+                    <p class="text-muted d-flex flex-column"><span>{{ housing.type }} - <a class="fw-bold" style="color: dimgrey; text-decoration: none" href="{{ path('app_housing') }}?search={{ housing.city }}">{{ housing.city }}</a></span>
                         <span>{{ housing.nbBedrooms }} personnes - {{ housing.nbRooms }} pièces - {{ housing.surfaceArea }}m²</span> </p>
                 </div>
 

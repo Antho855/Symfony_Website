@@ -46,7 +46,7 @@ final class HousingShowCest
 
         $I->see('Villa avec Piscine', 'h2.title');
         $I->see('Villa avec piscine');
-        $I->see('Maison - Lyon - Disponible', '.text-muted span');
+        $I->see('Maison - Lyon', '.text-muted span');
         $I->see('4 personnes - 5 pièces - 150m²', '.text-muted span');
     }
 

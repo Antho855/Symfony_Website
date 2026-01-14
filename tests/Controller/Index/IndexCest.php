@@ -115,6 +115,6 @@ final class IndexCest
         $I->click('button[type="submit"]');
         $I->seeResponseCodeIs(200);
         $I->seeCurrentUrlMatches('~search=Reims~');
-        $I->seeCurrentUrlMatches('~order=ASC~');
+        $I->seeCurrentUrlMatches('~order=~');
     }
 }

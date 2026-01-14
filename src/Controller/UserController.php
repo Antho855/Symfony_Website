@@ -5,6 +5,8 @@ namespace App\Controller;
 use App\Entity\Notification;
 use App\Entity\User;
 use App\Form\UserType;
+use App\Repository\ReviewRepository;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psy\Readline\Hoa\FileException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,10 +19,16 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 final class UserController extends AbstractController
 {
     #[Route('/user/{id<\d+>}', name: 'app_user')]
-    public function index(User $user): Response
+    public function index(int $id, UserRepository $userRepository,ReviewRepository $reviewRepository): Response
     {
+        $user = $userRepository->findOneUser($id);
+        $reviews = $reviewRepository->findReviewsByUser($user);
+        if (!$user) {
+            throw $this->createNotFoundException('Utilisateur non trouvé');
+        }
         return $this->render('user/index.html.twig', [
             'user' => $user,
+            'reviews' => $reviews,
         ]);
     }
 

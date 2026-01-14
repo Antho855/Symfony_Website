@@ -1,6 +1,8 @@
 <div class="d-flex flex-column border rounded-4 p-4 gap-2 flex-shrink-0 mb-5" style="width: 350px;">
     <div class="d-flex justify-content-between align-items-center">
-        <h6 class="m-0 fw-semibold">{{ review.reservation.user.lastName }} {{ review.reservation.user.firstName }}</h6>
+        <h6 class="m-0 fw-semibold">
+            <a href="{{ path("app_user", {'id' : review.reservation.user.id}) }}">{{ review.reservation.user.lastName }} {{ review.reservation.user.firstName }}</a>
+        </h6>
         <span class="small d-flex align-items-center gap-1  fw-semibold">
                 <img src="{{ asset('review-star.svg') }}" alt="Logo étoile"> {{ review.rating }}
         </span>

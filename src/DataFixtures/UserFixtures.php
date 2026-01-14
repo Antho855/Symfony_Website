@@ -22,7 +22,7 @@ class UserFixtures extends Fixture
             'bio' => 'Je suis un admin',
             'phone' => '0123456789',
             'university' => 'IUT Reims',
-            'educationLevel' => '1er année',
+            'educationLevel' => '1ère année',
         ]);
         UserFactory::createMany(
             120,

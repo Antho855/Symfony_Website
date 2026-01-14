@@ -34,7 +34,7 @@ final class IndexCest
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
         $I->seeElement('header img.d-none.d-lg-block');
-        $I->seeElement('header img', ['alt' => 'Image de presentation']);
+        $I->seeElement('header img', ['alt' => 'Présentation CoLive']);
     }
 
     public function housingRecommendationsAreVisible(ControllerTester $I): void

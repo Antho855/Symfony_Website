@@ -109,7 +109,7 @@ final class UserController extends AbstractController
 
             $notification = new Notification();
             $notification->setTitle('Bienvenue sur CoLive');
-            $notification->setMessage('Votre profil a bie été créé, vous pouvez désormais réserver ou proposer un logement !');
+            $notification->setMessage('Votre profil a bien été créé, vous pouvez désormais réserver ou proposer un logement !');
             $notification->setUser($user);
             $entityManager->persist($notification);
 

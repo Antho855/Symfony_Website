@@ -3,21 +3,23 @@
 {% block title %}CoLive - Donnez votre avis{% endblock %}
 
 {% block main %}
-    <div class="container mt-4">
-        <div class="row justify-content-center">
-            <div class="col-md-8 col-lg-6">
+    <div class="d-flex align-items-center justify-content-center mt-5 mb-5">
 
-                <div class="border-bottom pb-3 mb-4">
-                    <h1 class="title mb-1">Donner votre avis</h1>
-                    <p class="text-muted m-0">
-                        Concernant votre séjour au logement :
-                        <span class="fw-bold text-black">{{ housing.title }}</span>
-                    </p>
-                </div>
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5" style="max-width: 800px; width: 100%;">
 
-                {{ include('review/_form.html.twig', {form:form, button:'Ajouter', update:false}) }}
+            <div class="text-center mb-4">
+
+                <h1 class="title mb-1">Donner votre avis</h1>
+                <p class="text-muted m-0">
+                    Concernant votre séjour au logement :
+                    <a href="{{ path('app_housing_show', {'id': housing.id}) }}" class="fw-bold link-type-city text-decoration-none">{{ housing.title }}</a>
+                </p>
 
             </div>
+
+            {{ include('review/_form.html.twig', {form:form, button:'Ajouter', update:false}) }}
+
         </div>
+
     </div>
 {% endblock %}

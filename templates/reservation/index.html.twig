@@ -19,39 +19,7 @@
             </div>
         {% else %}
             <div class="d-flex flex-column gap-3">
-                {% for reservation in reservations %}
-                    <div class="border rounded-3 p-3">
-                        <div class="row align-items-center">
-                            <div class="col-md-6 mb-3 mb-md-0">
-                                <h5 class="mb-1">
-                                    <a href="{{ path('app_housing_show', {'id': reservation.housing.id}) }}" class="text-decoration-none text-black">
-                                        {{ reservation.housing.title }}
-                                    </a>
-                                </h5>
-                                <p class="text-muted small mb-0">
-                                    📍{{ reservation.housing.address }}, {{ reservation.housing.city }}, {{ reservation.housing.postalCode }}
-                                </p>
-                            </div>
-                            <div class="col-md-3 mb-3 mb-md-0">
-                                <div class="small text-muted">Dates du séjour</div>
-                                <div class="fw-bold">
-                                    {{ reservation.startDate|date('d/m/Y') }} → {{ reservation.endDate|date('d/m/Y') }}
-                                </div>
-                            </div>
-                            <div class="col-md-3 text-md-end">
-                                {% if date(reservation.startDate) > date() %}
-                                    <a href="{{ path('app_reservation_delete', {'id': reservation.id}) }}" class="btn btn-outline-danger">
-                                        Annuler
-                                    </a>
-                                {% elseif date(reservation.endDate) > date() and date(reservation.startDate) < date() %}
-                                    <span class="badge bg-warning">En cours</span>
-                                {% else %}
-                                    <span class="badge bg-success">Terminé</span>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
+                {{ include('reservation/_reservations.html.twig') }}
             </div>
         {% endif %}
     </div>

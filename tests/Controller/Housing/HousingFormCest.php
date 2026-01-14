@@ -44,7 +44,7 @@ final class HousingFormCest
         $I->fillField('Code Postal', '75001');
         $I->fillField('Ville', 'Paris');
         $I->fillField('Description détaillée', 'Description');
-        $I->click('Ajouter votre logement');
+        $I->click('Ajouter');
 
         $I->seeResponseCodeIsSuccessful();
         $I->seeInRepository(Housing::class, [
@@ -80,7 +80,7 @@ final class HousingFormCest
         $I->fillField("Titre de l'annonce", 'Maison 4 Piece');
         $I->fillField('Loyer mensuel (€)', '500');
 
-        $I->click('Modifier votre logement');
+        $I->click('Modifier');
 
         $I->seeInRepository(Housing::class, [
             'id' => $housingId,

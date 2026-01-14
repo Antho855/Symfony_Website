@@ -34,9 +34,15 @@ final class ChatbotController extends AbstractController
             'disponible' => 'Les disponibilités sont indiquées sur chaque annonce.',
             'visite' => 'Vous pouvez demander une visite directement depuis une annonce.',
 
-            'inscription' => 'Vous pouvez créer un compte gratuitement depuis la page inscription.',
+            'inscription' => 'Vous pouvez créer un compte depuis la page
+                <a href="'.$this->generateUrl('app_user_create').'" class="text-primary fw-bold" style="text-decoration: none">
+                    Inscription
+                </a>.',
             'compte' => 'Votre compte vous permet de gérer vos favoris et candidatures.',
-            'connexion' => 'Vous pouvez vous connecter depuis le bouton "Se connecter".',
+            'connexion' => 'Vous pouvez vous connecter depuis la page
+                <a href="'.$this->generateUrl('app_login').'" class="text-primary fw-bold"  style="text-decoration: none">
+                    Se connecter
+                </a>.',
             'mot de passe' => 'Vous pouvez réinitialiser votre mot de passe depuis la page de connexion.',
             'profil' => 'Votre profil est accessible depuis le menu en haut à droite.',
 
@@ -50,10 +56,22 @@ final class ChatbotController extends AbstractController
             'week-end' => 'Le support est fermé le week-end.',
 
             'ville' => 'Nous proposons des logements dans plusieurs villes étudiantes.',
-            'paris' => 'Nous avons plusieurs logements disponibles à Paris.',
-            'lyon' => 'Des colocations sont disponibles à Lyon.',
-            'lille' => 'CoLive propose des logements à Lille.',
-            'toulouse' => 'Vous pouvez trouver des logements à Toulouse.',
+            'paris' => 'Nous avons plusieurs logements disponibles à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'paris']).'" class="text-primary fw-bold"  style="text-decoration: none">
+                    Paris
+                </a>.',
+            'lyon' => 'Des colocations sont disponibles à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'lyon']).'" class="text-primary fw-bold"  style="text-decoration: none">
+                    Lyon
+                </a>.',
+            'lille' => 'CoLive propose des logements à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'lille']).'" class="text-primary fw-bold"  style="text-decoration: none">
+                    Lille
+                </a>.',
+            'toulouse' => 'Vous pouvez trouver des logements à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'toulouse']).'" class="text-primary fw-bold"  style="text-decoration: none">
+                    Toulouse
+                </a>.',
 
             'garantie' => 'Une garantie peut être demandée selon le logement.',
             'caution' => 'Une caution est généralement demandée à l’entrée.',

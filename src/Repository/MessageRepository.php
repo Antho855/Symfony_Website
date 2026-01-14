@@ -32,6 +32,9 @@ class MessageRepository extends ServiceEntityRepository
     public function findSideBarContacts(User $currentUser): array
     {
         $messages = $this->createQueryBuilder('m')
+            ->leftJoin('m.sender', 's')
+            ->leftJoin('m.receiver', 'r')
+            ->addSelect('s', 'r')
             ->where('m.sender = :user OR m.receiver = :user')
             ->setParameter('user', $currentUser)
             ->orderBy('m.sentDate', 'DESC')

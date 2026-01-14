@@ -3,11 +3,11 @@
 {% block title %}Messagerie - CoLive{% endblock %}
 
 {% block main %}
-    <div class="container py-4" style="height: calc(100vh - 80px);">
+    <div class="container py-3" style="height: calc(100vh - 160px); min-height: 500px;">
         <div class="card shadow h-100 overflow-hidden border-0">
             <div class="row g-0 h-100">
 
-                <div class="col-md-4 col-lg-3 border-end h-100 d-flex flex-column bg-light">
+                <div class="col-md-4 col-lg-3 border-end h-100 flex-column bg-light {{ selectedUser ? 'd-none d-md-flex' : 'd-flex' }}">
 
                     <div class="p-3 bg-white border-bottom">
                         <div class="input-group">
@@ -68,7 +68,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-8 col-lg-9 h-100 d-flex flex-column bg-white">
+                <div class="col-md-8 col-lg-9 h-100 flex-column bg-white {{ selectedUser ? 'd-flex' : 'd-none d-md-flex' }}">
 
                     {% if selectedUser %}
                         <div class="p-3 border-bottom d-flex align-items-center bg-white shadow-sm z-1">
@@ -141,7 +141,7 @@
                                         'style': 'resize: none;'
                                     }
                                 }) }}
-                                <button type="submit" class="btn btn-warning text-white rounded-end-pill px-4" style="background-color: #F97316; border-color: #F97316;">
+                                <button type="submit" id="send-button" class="btn btn-warning text-white rounded-end-pill px-4" style="background-color: #F97316; border-color: #F97316;">
                                     <span class="material-symbols-outlined align-middle">send</span>
                                 </button>
                             </div>
@@ -168,11 +168,16 @@
             }
 
             const textarea = document.getElementById("message_content");
-            if (textarea) {
+            const sendButton = document.getElementById("send-button");
+
+            if (textarea && sendButton) {
                 textarea.addEventListener("keydown", function(event) {
                     if (event.key === "Enter" && !event.shiftKey) {
                         event.preventDefault();
-                        this.form.submit();
+
+                        if (this.value.trim() !== "") {
+                            sendButton.click();
+                        }
                     }
                 });
             }

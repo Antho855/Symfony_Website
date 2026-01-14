@@ -1,6 +1,6 @@
 # SAE3.01 - Développement d’une application
 
-## Auteurs : Floriant BARDIN (bard0049), Thomas DENOYELLE (deno0021, ToMaTo), Anthony LOR (lor0041), Constantin LYFOUNG (lyfo0002),  Matheo SEURAT (seur0021)
+## Auteurs : Florian BARDIN (bard0049), Thomas DENOYELLE (deno0021, ToMaTo), Anthony LOR (lor0041), Constantin LYFOUNG (lyfo0002),  Matheo SEURAT (seur0021)
 
 ## Présentation du projet : CoLive
 
@@ -47,11 +47,11 @@ Naviguez alors à partir de cette adresse : <http://localhost:8000/>
 Le code suit la recommandation [Symfony](https://symfony.com/doc/current/contributing/code/standards.html) :
 - il peut être contrôlé avec
     ```bash
-    composer test:cs
+    composer test
     ```
 - il peut être reformaté automatiquement avec
     ```bash
-    composer fix:cs
+    composer fix
     ```
 
 ## Dashboard & User administrateur

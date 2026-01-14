@@ -41,6 +41,23 @@ class HousingRepository extends ServiceEntityRepository
         return $results;
     }
 
+    public function findHousingWithDetails(int $id): ?Housing
+    {
+        return $this->createQueryBuilder('h')
+            ->leftJoin('h.owner', 'u')
+            ->addSelect('u')
+            ->leftJoin('h.photos', 'p')
+            ->addSelect('p')
+            ->leftJoin('h.reservations', 'rs')
+            ->addSelect('rs')
+            ->leftJoin('rs.reviews', 'rev')
+            ->addSelect('rev')
+            ->where('h.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     public function search(
         ?string $search,
         ?string $sort,
@@ -64,7 +81,7 @@ class HousingRepository extends ServiceEntityRepository
                 ->setParameter('search', "%$search%");
         }
 
-        if($minPrice && $maxPrice) {
+        if ($minPrice && $maxPrice) {
             $qb->orWhere('h.price between :minPrice and :maxPrice')
                 ->setParameter('minPrice', $minPrice)
                 ->setParameter('maxPrice', $maxPrice);

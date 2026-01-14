@@ -60,7 +60,7 @@ final class IndexCest
         $I->see('800 € / Mois');
         $I->see('600 € / Mois');
         $I->see('3 pièces');
-        $I->seeNumberOfElements('a[href*="/housing/"]', 5);
+        $I->seeNumberOfElements('a.test-housing-card', 5);
     }
 
     public function reviewsSectionIsVisible(ControllerTester $I): void

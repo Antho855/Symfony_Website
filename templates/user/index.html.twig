@@ -48,7 +48,11 @@
         <div class="mt-4">
             <div class="p-4 gap-2 d-flex flex-column">
                 <h4 class="fw-bold">Avis</h4>
-                {{ include('review/_reviews.html.twig',{reviews: reviews}) }}
+                {% if reviews is not empty %}
+                    {{ include('review/_reviews.html.twig',{reviews: reviews}) }}
+                {% else %}
+                    <p class="text-muted">Aucun avis !</p>
+                {% endif %}
             </div>
         </div>
     </div>

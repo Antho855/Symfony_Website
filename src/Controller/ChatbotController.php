@@ -50,10 +50,22 @@ final class ChatbotController extends AbstractController
             'week-end' => 'Le support est fermé le week-end.',
 
             'ville' => 'Nous proposons des logements dans plusieurs villes étudiantes.',
-            'paris' => 'Nous avons plusieurs logements disponibles à Paris.',
-            'lyon' => 'Des colocations sont disponibles à Lyon.',
-            'lille' => 'CoLive propose des logements à Lille.',
-            'toulouse' => 'Vous pouvez trouver des logements à Toulouse.',
+            'paris' => 'Nous avons plusieurs logements disponibles à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'paris']).'" class="text-primary fw-bold">
+                    Paris
+                </a>.',
+            'lyon' => 'Des colocations sont disponibles à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'lyon']).'" class="text-primary fw-bold">
+                    Lyon
+                </a>.',
+            'lille' => 'CoLive propose des logements à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'lille']).'" class="text-primary fw-bold">
+                    Lille
+                </a>.',
+            'toulouse' => 'Vous pouvez trouver des logements à
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'toulouse']).'" class="text-primary fw-bold">
+                    Toulouse
+                </a>.',
 
             'garantie' => 'Une garantie peut être demandée selon le logement.',
             'caution' => 'Une caution est généralement demandée à l’entrée.',

@@ -57,19 +57,19 @@ final class ChatbotController extends AbstractController
 
             'ville' => 'Nous proposons des logements dans plusieurs villes étudiantes.',
             'paris' => 'Nous avons plusieurs logements disponibles à
-                <a href="'.$this->generateUrl('app_housing', ['search' => 'paris']).'" class="text-primary fw-bold">
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'paris']).'" class="text-primary fw-bold"  style="text-decoration: none">
                     Paris
                 </a>.',
             'lyon' => 'Des colocations sont disponibles à
-                <a href="'.$this->generateUrl('app_housing', ['search' => 'lyon']).'" class="text-primary fw-bold">
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'lyon']).'" class="text-primary fw-bold"  style="text-decoration: none">
                     Lyon
                 </a>.',
             'lille' => 'CoLive propose des logements à
-                <a href="'.$this->generateUrl('app_housing', ['search' => 'lille']).'" class="text-primary fw-bold">
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'lille']).'" class="text-primary fw-bold"  style="text-decoration: none">
                     Lille
                 </a>.',
             'toulouse' => 'Vous pouvez trouver des logements à
-                <a href="'.$this->generateUrl('app_housing', ['search' => 'toulouse']).'" class="text-primary fw-bold">
+                <a href="'.$this->generateUrl('app_housing', ['search' => 'toulouse']).'" class="text-primary fw-bold"  style="text-decoration: none">
                     Toulouse
                 </a>.',
 

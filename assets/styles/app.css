@@ -113,6 +113,19 @@
     border-color: #e1e1e1;
 }
 
+@media (max-width: 480px) {
+    .profile-link {
+        position: static;
+    }
+
+    .dropdown-menu-mobile {
+        width: 94vw;
+        min-width: 280px;
+        right: 10px !important;
+        left: auto !important;
+    }
+}
+
 /*Twig view : index/index.html.twig */
 .full-width-breakout {
     width: 100vw;
@@ -138,4 +151,3 @@
     opacity: 70%;
     transition: 0.3s ease-in-out;
 }
-

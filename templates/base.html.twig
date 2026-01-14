@@ -30,18 +30,30 @@
                     <div class="d-flex align-items-center">
                         {% if app.user %}
                             <div class="dropdown me-2 profile-link d-none d-lg-block">
-                                <button class="secondary-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <button
+                                    class="secondary-button"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
                                     <span class="material-symbols-outlined align-middle">mail</span>
                                 </button>
 
-                                <ul class="dropdown-menu dropdown-menu-end border-1 mt-2 bg-white shadow border-0" style="width: 300px;">
-                                    <li><h6 class="dropdown-header fw-bold text-uppercase text-muted small">Derniers messages</h6></li>
+                                <ul
+                                    class="dropdown-menu dropdown-menu-end border-1 mt-2 bg-white shadow border-0"
+                                    style="width: 300px;">
+                                    <li>
+                                        <h6 class="dropdown-header fw-bold text-uppercase text-muted small">
+                                            Derniers messages
+                                        </h6>
+                                    </li>
 
                                     {{ render(controller('App\\Controller\\MessagingController::recentMessages', { max: 3 })) }}
 
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
-                                        <a class="dropdown-item text-center text-primary small fw-bold" href="{{ path('app_messaging') }}">
+                                        <a
+                                            class="dropdown-item text-center text-primary small fw-bold"
+                                            href="{{ path('app_messaging') }}">
                                             Voir toutes les discussions
                                         </a>
                                     </li>
@@ -49,19 +61,24 @@
                             </div>
 
                             <div class="dropdown me-1 profile-link">
-                                <button class="secondary-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <button
+                                    class="secondary-button"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
                                     <span class="material-symbols-outlined align-middle">notifications</span>
                                 </button>
 
-                                <ul class="dropdown-menu dropdown-menu-end border-1 mt-2 bg-white shadow border-0 ">
+                                <ul
+                                    class="dropdown-menu dropdown-menu-end border-1 mt-2 bg-white shadow border-0 dropdown-menu-mobile">
                                     <li><h6 class="dropdown-header fw-bold">NOTIFICATIONS</h6></li>
-
-                                    {{ render(controller('App\\Controller\\NotificationController::userNotifications', { max: 5 })) }}
-
+                                    {{ render(controller('App\\Controller\\NotificationController::userNotifications', { max: 3 })) }}
                                 </ul>
                             </div>
 
-                            <a href="{{ path('app_user', {'id' : app.user.id})}}" class="secondary-button profile-link me-2 text-decoration-none text-dark p-2 d-inline-block">
+                            <a
+                                href="{{ path('app_user', {'id' : app.user.id})}}"
+                                class="secondary-button profile-link me-2 text-decoration-none text-dark p-2 d-inline-block">
                                 <div class="d-flex gap-2 align-items-center">
                                 {{ include('/user/_avatar.html.twig', {avatarName: app.user.avatarName, taille: '30px'}) }}
                                     <div class="d-flex flex-column small lh-sm d-none d-lg-block">
@@ -83,7 +100,14 @@
 
                         {% endif %}
 
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <button
+                            class="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#navbarNav"
+                            aria-controls="navbarNav"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
                     </div>
@@ -91,7 +115,13 @@
 
                     <div class="collapse navbar-collapse mt-2" id="navbarNav">
                         <form action="{{ path('app_housing') }}" class="d-flex gap-1" role="search">
-                            <input class="form-control flex-grow-1 me-2" type="search" placeholder="Rechercher ?" aria-label="Search" name="search" value="{{ search|default('') }}">
+                            <input
+                                class="form-control flex-grow-1 me-2"
+                                type="search"
+                                placeholder="Rechercher ?"
+                                aria-label="Search"
+                                name="search"
+                                value="{{ search|default('') }}">
                             <input type="hidden" name="sort" value="{{ app.request.query.get('sort') }}">
                             <input type="hidden" name="nbPers" value="{{ app.request.query.get('nbPers') }}">
                             <input type="hidden" name="order" value="{{ app.request.query.get('order') }}">

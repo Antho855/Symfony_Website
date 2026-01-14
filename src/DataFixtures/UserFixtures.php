@@ -6,8 +6,6 @@ use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
-use function Zenstruck\Foundry\faker;
-
 set_include_path(__DIR__.'/data');
 class UserFixtures extends Fixture
 {
@@ -24,22 +22,9 @@ class UserFixtures extends Fixture
             'university' => 'IUT Reims',
             'educationLevel' => '1ère année',
         ]);
-        UserFactory::createMany(
-            120,
-            static function () {
-                $profils = json_decode(file_get_contents('userData.json', true), true);
-                $profil = faker()->randomElement($profils);
-
-                return
-                    [
-                        'bio' => $profil['bio'],
-                        'educationLevel' => $profil['educationLevel'],
-                        'university' => $profil['university'],
-                        'roles' => ['ROLE_USER'],
-                    ];
-            }
-        );
-
-        $manager->flush();
+        $profils = json_decode(file_get_contents('userData.json', true), true);
+        shuffle($profils);
+        $selection = array_slice($profils, 0, 150);
+        UserFactory::createSequence($selection);
     }
 }

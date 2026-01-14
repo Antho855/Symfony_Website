@@ -113,7 +113,11 @@
     border-color: #e1e1e1;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 480px) {
+    .profile-link {
+        position: static;
+    }
+
     .dropdown-menu-mobile {
         width: 94vw;
         min-width: 280px;

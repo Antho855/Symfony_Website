@@ -36,7 +36,7 @@ final class ReviewFactory extends PersistentObjectFactory
         return [
             'comment' => self::faker()->text(255),
             'rating' => self::faker()->randomFloat(1, 1, 5),
-            'reservation' => ReservationFactory::new(),
+            'reservation' => self::faker()->randomNumber(),
             'reviewDate' => self::faker()->dateTime(),
         ];
     }

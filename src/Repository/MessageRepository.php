@@ -31,7 +31,13 @@ class MessageRepository extends ServiceEntityRepository
 
     public function findSideBarContacts(User $currentUser): array
     {
+        // On récupère les messages ET les utilisateurs associés en une seule fois
         $messages = $this->createQueryBuilder('m')
+            // --- OPTIMISATION ICI ---
+            ->leftJoin('m.sender', 's')   // On joint l'expéditeur
+            ->leftJoin('m.receiver', 'r') // On joint le receveur
+            ->addSelect('s', 'r')         // On dit à Doctrine de charger leurs données TOUT DE SUITE
+            // ------------------------
             ->where('m.sender = :user OR m.receiver = :user')
             ->setParameter('user', $currentUser)
             ->orderBy('m.sentDate', 'DESC')

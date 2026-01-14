@@ -22,8 +22,8 @@ final class UserCest
         $I->fillField('Mot de Passe', '123456');
         $I->fillField('N° Tel', '0651466178');
         $I->fillField('Université', 'IUT Reims');
-        $I->fillField('Niveau d etude', 'BUT Info');
-        $I->fillField('Biographie', 'Je suis le goat');
+        $I->fillField('Niveau d\'étude', 'BUT Info');
+        $I->fillField('Description', 'Je suis le goat');
 
         $I->click('Créer');
         $I->seeInRepository(User::class, [
@@ -57,7 +57,7 @@ final class UserCest
         $I->see('Édition de Florian Bardin', 'h1');
 
         $I->fillField('Prénom', 'Thomas');
-        $I->fillField('Biographie', 'Nouvelle Bio');
+        $I->fillField('Description', 'Nouvelle Bio');
         $I->fillField('Université', 'IUT Reims');
         $I->fillField('Niveau d\'étude', 'BUT Info 2');
 

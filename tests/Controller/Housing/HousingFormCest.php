@@ -60,7 +60,7 @@ final class HousingFormCest
 
         $housingId = $I->haveInRepository(Housing::class, [
             'creationDate' => new \DateTime('1993-02-05'),
-            'title' => 'Hibitat 4 Piece',
+            'title' => 'Habitat 4 Piece',
             'owner' => $user,
             'price' => 700,
             'city' => 'Paris',
@@ -75,7 +75,7 @@ final class HousingFormCest
         ]);
 
         $I->amOnPage('/housing/'.$housingId.'/update');
-        $I->see('Modification de votre logement', 'h1');
+        $I->see('Modification de votre logement Habitat 4 Piece', 'h1');
 
         $I->fillField("Titre de l'annonce", 'Maison 4 Piece');
         $I->fillField('Loyer mensuel (€)', '500');

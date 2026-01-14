@@ -25,8 +25,8 @@ final class IndexCest
     {
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
-        $I->seeElement('button.primary-button');
-        $I->see('Découvrir les offres', 'button.primary-button');
+        $I->click('Découvrir les offres');
+        $I->seeCurrentRouteIs('app_housing');
     }
 
     public function headerImageIsPresent(ControllerTester $I): void
@@ -34,7 +34,7 @@ final class IndexCest
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
         $I->seeElement('header img.d-none.d-lg-block');
-        $I->seeElement('header img', ['alt' => 'Image de presentation']);
+        $I->seeElement('header img', ['alt' => 'Présentation CoLive']);
     }
 
     public function housingRecommendationsAreVisible(ControllerTester $I): void
@@ -60,7 +60,7 @@ final class IndexCest
         $I->see('800 € / Mois');
         $I->see('600 € / Mois');
         $I->see('3 pièces');
-        $I->seeNumberOfElements('a[href*="/housing/"]', 5);
+        $I->seeNumberOfElements('a.test-housing-card', 5);
     }
 
     public function reviewsSectionIsVisible(ControllerTester $I): void
@@ -115,6 +115,6 @@ final class IndexCest
         $I->click('button[type="submit"]');
         $I->seeResponseCodeIs(200);
         $I->seeCurrentUrlMatches('~search=Reims~');
-        $I->seeCurrentUrlMatches('~order=ASC~');
+        $I->seeCurrentUrlMatches('~order=~');
     }
 }

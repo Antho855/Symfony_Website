@@ -77,29 +77,33 @@
                 </div>
 
                 <div class="d-flex flex-column">
-                    <p class="text-muted d-flex flex-column"><span>{{ housing.type }} - <a class="fw-bold" style="color: dimgrey; text-decoration: none" href="{{ path('app_housing') }}?search={{ housing.city }}">{{ housing.city }}</a></span>
-                        <span>{{ housing.nbBedrooms }} personnes - {{ housing.nbRooms }} pièces - {{ housing.surfaceArea }}m²</span> </p>
+                    <p class="text-muted d-flex flex-column"><span>{{ housing.type }} • <a class="fw-bold" style="color: dimgrey; text-decoration: none" href="{{ path('app_housing') }}?search={{ housing.city }}">{{ housing.city }}</a></span>
+                        <span>{{ housing.nbBedrooms }} Chambre(s) disponible(s) • {{ housing.nbRooms }} pièce(s) • {{ housing.surfaceArea }}m²</span> </p>
                 </div>
 
-                <div class="d-flex p-3 justify-content-between align-items-start">
+                <div class="d-flex p-3 justify-content-between align-items-center">
                     <p class="mb-0 d-flex align-items-center flex-column">
 
                         <span class="material-symbols-outlined text-warning">
                         kid_star
                         </span>
                         {% if housing.averageRating %}
-                            <span class="fw-bold">{{ housing.averageRating }} / 5</span>
+                            <span class="m-0"><span class="fw-bold">{{ housing.averageRating }} </span>/ 5</span>
                         {% else %}
-                            <span class="fw-bold">Aucun avis</span>
+                            <span>Aucun avis</span>
                         {% endif %}
 
                     </p>
-                    <p class="mb-0 d-flex flex-column text-center">
-                        <span class="fw-bold text-primary">
-                            {{ housing.reservations|length }}
+                    <div class="mb-0 d-flex flex-column text-center">
+                        <span class="material-symbols-outlined text-primary">
+                            event
                         </span>
-                        <span>Nombre de réservations</span>
-                    </p>
+                        {% if housing.reservations|length > 0 %}
+                        <p class="m-0">Réservé <span class="fw-bold text-primary"> {{ housing.reservations|length }} </span> fois</p>
+                        {% else %}
+                        <p class="m-0">Aucune réservation</p>
+                        {% endif %}
+                    </div>
                 </div>
 
                 <div class="my-4 p-3 border-top border-bottom rounded-1 d-flex justify-content-between align-items-center">
@@ -138,8 +142,12 @@
             </div>
 
             <div class="col-lg-4 d-none d-lg-block mt-5">
-                <div class="card p-4 shadow-sm position-sticky" style="top: 100px;">
-                    <h4 class="mb-3 text-decoration-underline">{{ housing.price|number_format(0, ',', ' ') }} € / mois</h4>
+                <div class="card p-4 position-sticky" style="top: 100px;">
+                    <div class="d-flex align-items-baseline gap-2">
+                        <h4 class="mb-3">{{ housing.price|number_format(0, ',', ' ') }} €</h4>
+                        <p class="text-muted fw-bold">/ Mois</p>
+                    </div>
+
 
                     {% if app.user and app.user == housing.owner %}
 

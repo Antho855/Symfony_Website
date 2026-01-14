@@ -5,11 +5,22 @@
 {% form_theme form 'bootstrap_5_layout.html.twig' %}
 
 {% block main %}
-    <div class="mx-auto mb-4 col-12 col-md-10">
-        <h1 class="my-4 text-center title">
-            Modification de votre logement
-        </h1>
-        {{ include('housing/_form.html.twig', {submit_label: 'Modifier votre logement'}) }}
+    <div class="d-flex align-items-center justify-content-center mt-5 mb-5">
+
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5" style="max-width: 800px; width: 100%;">
+
+            <div class="text-center mb-4">
+
+                <h1 class="h1 fw-bold text-dark">
+                    Modification de votre logement {{ housing.title }}
+                </h1>
+                <p class="text-muted small">Mettez à jour les informations de votre logement</p>
+
+            </div>
+
+            {{ include('/housing/_form.html.twig', {submit_label: 'Modifier', form: form}, with_context: false) }}
+
+        </div>
 
     </div>
 {% endblock %}

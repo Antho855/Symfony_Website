@@ -25,8 +25,8 @@ final class IndexCest
     {
         $I->amOnPage('/');
         $I->seeResponseCodeIs(200);
-        $I->seeElement('button.primary-button');
-        $I->see('Découvrir les offres', 'button.primary-button');
+        $I->click('Découvrir les offres');
+        $I->seeCurrentRouteIs('app_housing');
     }
 
     public function headerImageIsPresent(ControllerTester $I): void

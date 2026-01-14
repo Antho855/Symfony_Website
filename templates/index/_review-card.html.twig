@@ -13,8 +13,8 @@
         {{ review.comment }}
     </p>
     {% if housing_title %}
-        <p class="m-0 fw-semibold small">
+        <a href="{{ path('app_housing_show', {'id': review.reservation.housing.id}) }}" class="fw-bold" style="color: dimgrey; text-decoration: none">
             {{ review.reservation.housing.title }}
-        </p>
+        </a>
     {% endif %}
 </div>

@@ -33,6 +33,19 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
+    public function findOneUser(int $id): ?User
+    {
+        return $this->createQueryBuilder('u')
+            ->leftJoin('u.reservations', 'res')
+            ->addSelect('res')
+            ->leftJoin('res.reviews', 'rev')
+            ->addSelect('rev')
+            ->where('u.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     //    /**
     //     * @return User[] Returns an array of User objects
     //     */

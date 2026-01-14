@@ -27,17 +27,13 @@ class HousingRepository extends ServiceEntityRepository
             ->getQuery()
             ->getScalarResult();
 
-        // On extrait juste les noms des villes (ex: ['Paris', 'Lyon', 'Marseille'])
         $targetCities = array_column($topCities, 'city');
 
-        // Sécurité : si aucune ville n'est trouvée, on retourne un tableau vide
         if (empty($targetCities)) {
             return [];
         }
 
         $results = [];
-
-        // Étape 2 : Récupérer les logements pour ces villes spécifiques
         $allResults = $this->createQueryBuilder('h')
             ->where('h.city IN (:cities)')
             ->setParameter('cities', $targetCities)
@@ -48,11 +44,8 @@ class HousingRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
 
-        // Étape 3 : Structurer le retour (identique à votre fonction originale)
         foreach ($allResults as $housing) {
             $city = $housing->getCity();
-
-            // On garde la limite de 15 logements par ville pour l'affichage
             if (!isset($results[$city]) || count($results[$city]) < 15) {
                 $results[$city][] = $housing;
             }

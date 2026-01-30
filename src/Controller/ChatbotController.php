@@ -6,6 +6,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\String\Slugger\AsciiSlugger;
+
+
 
 final class ChatbotController extends AbstractController
 {
@@ -15,6 +18,10 @@ final class ChatbotController extends AbstractController
         // 1er Version du chatbot
         $data = $request->toArray();
         $message = strtolower($data['message'] ?? '');
+        $message = $data['message'] ?? '';
+        $message = strip_tags($message);
+        $message = strtolower(trim($message));
+
 
         $responses = [
             'bonjour' => 'Bonjour 👋 Comment puis-je vous aider ?',
